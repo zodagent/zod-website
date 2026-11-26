@@ -17,6 +17,7 @@
     <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Table of contents</h2>
     <ul class="text-sm text-theme-text-sec space-y-2">
       <li><a href="#local-first" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Local-first architecture</a></li>
+      <li><a href="#accounts-phones" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Sign-in, Teams and phones</a></li>
       <li><a href="#data" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Your data</a></li>
       <li><a href="#credentials" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">API keys and credentials</a></li>
       <li><a href="#providers" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Requests to providers</a></li>
@@ -30,12 +31,26 @@
 <section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text" id="local-first">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
     <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Local-first architecture</h2>
-    <p class="text-sm text-theme-text-sec leading-relaxed">Zod is a local-first application. There is no Zod server and no account. Chats, routines, connectors, provider configuration and preferences are saved in files on your computer, in the data folder of each vault (by default <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">~/.zodagent</code> ). Closing the app never sends your data anywhere.</p>
+    <p class="text-sm text-theme-text-sec leading-relaxed">Zod is a local-first application. There is no Zod server that holds your work. Chats, routines, connectors, provider configuration and preferences are saved in files on your computer, in the data folder of each vault (by default <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">~/.zodagent</code> ). Closing the app never sends your data anywhere. You sign in with a Zod account, which is held by an account service and also carries Teams; it holds your account details and Teams data, never your workspace.</p>
+  </div>
+</section>
+
+<!-- Sign-in, Teams and phones -->
+<section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text" id="accounts-phones">
+  <div class="w-full mx-auto px-g2 max-w-[720px]">
+    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Sign-in, Teams and phones</h2>
+    <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-1 mb-v1">
+      <li>While the sign-in screen is up, nothing behind it can be reached: the app is inert and no shortcut, menu or search opens anything.</li>
+      <li>Passwords are handled by the account service and are never stored on your device. Teams uses row-level rules on the account service so you can only read your own connections, groups and messages.</li>
+      <li>Zod only listens on your own computer. <strong>Phone access</strong> in Settings opens one private address for your phone, protected by a one-time key carried in a QR code. A phone can read the app and chat; it cannot change settings, run tools, read files, use vaults or use Teams. It switches itself off after 30 minutes without use, and whenever you turn it off.</li>
+      <li>The local server refuses web pages that are not Zod, so a site open in your browser cannot drive the app.</li>
+      <li>Updates are signed. An installed app runs downloaded code only when its checksum and its signature match the release key, and a snapshot of your data is taken before an update changes the database, then put back automatically if the update fails to start.</li>
+    </ul>
   </div>
 </section>
 
 <!-- Your data -->
-<section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text" id="data">
+<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text" id="data">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
     <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Your data</h2>
     <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-1">
@@ -48,7 +63,7 @@
 </section>
 
 <!-- Credentials -->
-<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text" id="credentials">
+<section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text" id="credentials">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
     <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">API keys and credentials</h2>
     <p class="text-sm text-theme-text-sec leading-relaxed">Your provider API key is stored in Zod's settings on your computer and is never put in a backup. It is sent only to the provider <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">address</code> you linked in Settings &rarr; Model provider. The settings page masks the key by default and only reveals it when you explicitly choose to. <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">baseUrl</code> you configured in Settings &rarr; Providers. The settings UI masks secret keys by default and only reveals them when you explicitly toggle "show API keys".</p>

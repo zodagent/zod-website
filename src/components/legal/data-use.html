@@ -21,12 +21,33 @@
         <h2 class="text-xl font-semibold tracking-tight leading-snug">Local-first by default</h2>
       </div>
     </div>
-    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Zod runs on your computer. There is no account and no Zod server that stores or processes your data. All workspace data lives on your device:</p>
+    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Zod runs on your computer. There is no Zod server that stores or processes your work. All workspace data lives on your device:</p>
     <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-1">
       <li>Chats, routines, connectors, provider configuration and preferences are stored in files on your computer, in your vault&rsquo;s data folder (by default <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">~/.zodagent</code>)</li>
       <li>Routines run while the app is running and keep each run&rsquo;s result in the same files</li>
       <li>We do not collect telemetry, analytics, or any usage data</li>
       <li>You can back up your vault and restore it on another computer; a backup never contains keys or passwords</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Account and Teams -->
+<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text">
+  <div class="w-full mx-auto px-g2 max-w-[720px]">
+    <div class="flex items-start gap-3 mb-v1">
+      <div class="w-10 h-10 rounded-lg bg-theme-card border border-theme-border-02 flex items-center justify-center shrink-0">
+        <i data-lucide="users" class="w-5 h-5 text-accent" aria-hidden="true"></i>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold tracking-tight leading-snug">Your account and Teams</h2>
+      </div>
+    </div>
+    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">You sign in to Zod with an account. The account service (Supabase, in the European Union) holds what an account and Teams need, and nothing from your workspace:</p>
+    <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-1">
+      <li>Your email address, name and, if you add them, a profile photo and handle; your plan and free-trial status. Your password is never kept on your device and cannot be recovered.</li>
+      <li>Teams: your connections, groups and members, invitations and notifications.</li>
+      <li>Teams messages go directly between computers when both people are online. When someone is offline they wait in a mailbox until delivered and are deleted within 30 days at the latest.</li>
+      <li>A device you have signed in on remembers you, so a remembered account can also open Zod without a connection.</li>
     </ul>
   </div>
 </section>
@@ -57,7 +78,7 @@
   <div class="w-full mx-auto px-g2 max-w-[720px]">
     <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Who can see your data</h2>
     <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-2">
-      <li><strong>Zod:</strong> We cannot see your data. There is no server on our side to receive it.</li>
+      <li><strong>Zod:</strong> We cannot see your workspace: your chats, routines, files and settings never reach us. We do hold your account details and, briefly, Teams messages that have not been delivered yet (see below).</li>
       <li><strong>Your AI provider:</strong> Only the specific content you send in a request, per their policy.</li>
       <li><strong>Your browser/device:</strong> Data persists locally until you delete the vault folder or uninstall the app together with its data.</li>
       <li><strong>Extension and desktop surfaces:</strong> The Chrome extension and desktop app act on your browser tabs and desktop only with your opt-in, and nothing is transmitted beyond the model and connector requests you trigger.</li>

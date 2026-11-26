@@ -6,8 +6,7 @@ The earlier version of this file described a browser-only app that kept everythi
 ## What it is
 
 Zod is a **local-first agent workspace**: one app for chat, search, routines and connectors. It runs on your computer (an Electrobun desktop app, a
-browser tab served by Bun, or a container) and works offline except for the linked chat model. There is no account, no sign-in and no Zod
-server. Whoever opens it is the owner. Data lives in files on this computer (`~/.zodagent/` by default), in a **vault** you can back up.
+browser tab served by Bun, or a container) and works offline except for the linked chat model. Zod asks for a free account (name, email, password) at first launch, used for sign-in and Teams (the accounts and Teams service is separate; chats, files and API keys never leave the computer). Whoever opens it on the computer is the owner. On a phone, via Settings > Phone (QR pairing, same Wi-Fi, 30-minute idle off), a remote caller can read and chat only; vaults and Teams are computer-only. Data lives in files on this computer (`~/.zodagent/` by default), in a **vault** you can back up.
 
 Under the shell is an engine: a system-intelligence and supervised-execution layer. It models how a system works (components, resources,
 constraints), discovers what can really be done through declared capability contracts, plans, asks a person to approve restricted actions,
@@ -69,5 +68,5 @@ the extension.
 
 ## Positioning (for copy)
 
-A local-first agent workspace: chat, search, routines and connectors in one app, on your computer, with any model and no account.
+A local-first agent workspace: chat, search, routines and connectors in one app, on your computer, with any model, on your computer.
 Honest limits: a beta; the model must be linked for chat; Books is not bundled; some screenshots on the site predate the latest changes.
