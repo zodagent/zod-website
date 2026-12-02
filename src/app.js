@@ -239,16 +239,6 @@ Alpine.data('contactForm', () => ({
   }
 }))
 
-Alpine.data('demoForm', () => ({
-  name: '', email: '', company: '', teamSize: '', date: '', time: '10:00', zone: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''), message: '', topics: ['The whole product'], submitted: false,
-  get today() { return new Date().toISOString().slice(0, 10) },
-  submit() {
-    const body = 'Please book me a Zod demo.\n\nName: ' + this.name + '\nEmail: ' + this.email + (this.company ? '\nCompany or school: ' + this.company : '') + (this.teamSize ? '\nTeam size: ' + this.teamSize : '') + '\nPreferred time: ' + this.date + ' ' + this.time + ' (' + this.zone + ')\nI would like to see: ' + this.topics.join(', ') + (this.message ? '\n\n' + this.message : '')
-    window.location.href = 'mailto:contact@zodagent.com?subject=' + encodeURIComponent('Zod demo request: ' + this.name) + '&body=' + encodeURIComponent(body)
-    this.submitted = true
-  }
-}))
-
 Alpine.data('versionSelect', () => ({
   open: null,
   toggle(id) { this.open = this.open === id ? null : id },
