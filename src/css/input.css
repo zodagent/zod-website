@@ -397,6 +397,16 @@ button.rounded-full.bg-theme-button-bg:hover, .rounded-full.bg-theme-button-bg.w
 /* the screenshot name chip sat on top of the app's sidebar: the page already names each screen */
 .ui-label { display: none; }
 /* feature jump bar: plain words like the app's sidebar, the current one softly lit with a gold line */
-[data-chip] { border-color: transparent !important; border-radius: 8px !important; padding: 0.4rem 0.7rem !important; font-size: 13px !important; font-weight: 400 !important; background: transparent; }
-[data-chip]:hover { background: color-mix(in srgb, var(--color-theme-text) 6%, transparent); }
-[data-chip].bg-theme-text { background: color-mix(in srgb, var(--color-theme-text) 8%, transparent) !important; color: var(--color-theme-text) !important; box-shadow: inset 0 -2px 0 var(--color-accent); }
+[data-chip] { border-color: transparent !important; border-radius: 0 !important; padding: 0.5rem 0.65rem !important; font-size: 13px !important; font-weight: 400 !important; background: transparent !important; box-shadow: none !important; }
+[data-chip]:hover { color: var(--color-theme-text) !important; }
+[data-chip].bg-theme-text { color: var(--color-accent) !important; }
+
+/* ===== inner pages: the app's ideology everywhere =====
+   one column width (the header's), no coloured bands, no heavy cards, one heading style */
+main section.px-g2 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.max-w-\[1200px\].px-g2 { padding-left: 0; padding-right: 0; }
+main section.bg-theme-card, main section[class*="bg-theme-card"] { background: transparent; border-top: 1px solid var(--color-theme-border-02); }
+main section h1 { font-size: clamp(2rem, 4.2vw, 3.25rem) !important; font-weight: 500 !important; letter-spacing: -0.02em !important; line-height: 1.08 !important; }
+main section h2 { font-weight: 500; letter-spacing: -0.015em; }
+main :is(div, article, a, li)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md) { background: transparent; border: 1px solid var(--color-theme-border-02); border-radius: 12px; transition: background-color .15s ease; }
+main :is(a, article)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md):hover { background: color-mix(in srgb, var(--color-theme-text) 4%, transparent); }
