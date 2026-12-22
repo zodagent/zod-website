@@ -68,7 +68,7 @@
   --color-theme-bg: #f7f7f4;
   --color-theme-fg: #26251e;
   --color-theme-fg-02: #33322b;
-  --color-theme-accent: #9a6a0a;
+  --color-theme-accent: #17748a;
   --color-theme-card-hex: #efede6;
   --color-theme-card-01-hex: #e7e5dd;
   --color-theme-card-02-hex: #dfddd4;
@@ -89,7 +89,7 @@
 
 [data-theme="dark"] {
   --color-theme-bg: #1b1b1a;
-  --color-theme-accent: #e8b84a;
+  --color-theme-accent: #6cc4d9;
   --color-theme-fg: #f1efe9;
   --color-theme-fg-02: #c8c7c5;
   --color-theme-card-hex: #232322;
@@ -111,7 +111,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --color-theme-bg: #1b1b1a;
-  --color-theme-accent: #e8b84a;
+  --color-theme-accent: #6cc4d9;
     --color-theme-fg: #f1efe9;
     --color-theme-fg-02: #c8c7c5;
     --color-theme-card-hex: #232322;
@@ -350,7 +350,7 @@ img[data-wallpaper] { animation: wall-drift 26s ease-in-out infinite alternate; 
 [data-slide-shot] img.tour-frame.is-prev { transform: translateX(-7%) scale(0.965); }
 [data-slide-shot] img.tour-frame.is-on { opacity: 1; transform: translateX(0) scale(1); animation: ui-drift 8s ease-out both; }
 .tour-progress { height: 3px; border-radius: 2px; background: color-mix(in srgb, currentColor 12%, transparent); overflow: hidden; margin-top: 14px; }
-.tour-progress i { display: block; height: 100%; width: 100%; background: var(--color-accent, #e8b84a); transform-origin: left center; transform: scaleX(0); animation: ui-progress var(--tour-ms, 6500ms) linear both; }
+.tour-progress i { display: block; height: 100%; width: 100%; background: var(--color-accent, #6cc4d9); transform-origin: left center; transform: scaleX(0); animation: ui-progress var(--tour-ms, 6500ms) linear both; }
 .tour-progress.is-paused i { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   [data-ui-example] img.ui-shot-gif, [data-slide-shot] img { transition: opacity 0.2s ease; }
@@ -437,3 +437,51 @@ main :is(.text-xs, .text-sm).uppercase:not([class*="text-accent"]) { color: var(
 /* round outlined icon buttons and tags become quiet */
 main button.w-9.h-9.rounded-full, main a.w-9.h-9.rounded-full { border-color: transparent !important; }
 main span.rounded-full.border, main a.rounded-full.border.text-xs { border-radius: 8px; }
+
+/* ===== no buttons, no cards: the app has neither =====
+   every button is its words in the accent colour; every card is a plain block under one hairline */
+.rounded-full.bg-theme-button-bg, button.rounded-full.bg-theme-button-bg, .rounded-full.bg-theme-button-bg.w-full {
+  background: transparent !important; color: var(--color-accent) !important; border: 0 !important; border-radius: 0 !important;
+  padding: 0.25rem 0 !important; width: auto !important; font-weight: 500; box-shadow: none !important;
+}
+.rounded-full.bg-theme-button-bg:hover { background: transparent !important; opacity: .75; }
+main input[type="submit"], main button[type="submit"] { background: transparent; color: var(--color-accent); border: 0; padding: .25rem 0; cursor: pointer; font-weight: 500; }
+main :is(div, article, a, li)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md),
+main :is(div, article, a, li)[class*="bg-theme-bg"].border.rounded-sm {
+  background: transparent !important; border: 0 !important; border-top: 1px solid var(--color-theme-border-02) !important; border-radius: 0 !important; box-shadow: none !important;
+}
+main :is(a, article)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md):hover { background: transparent !important; }
+main :is(a, article)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md):hover :is(h2, h3) { color: var(--color-accent); }
+
+/* ===== one rhythm, both axes =====
+   every section the same height of air above and below, every page header centred on the page's middle line, every grid in equal columns */
+main section { padding-top: 6rem !important; padding-bottom: 6rem !important; }
+main > section:first-child, main section:first-of-type { padding-top: 5rem !important; }
+main section .grid { align-items: stretch; }
+main section .grid > * { min-width: 0; }
+
+/* ===== the last boxes: tags, filters, fields =====
+   a tag is a dim word; a filter is a word that lights when chosen; a field is a line to type on (as in the app) */
+main span.rounded-full:not(.h-1\.5):not([class*="bg-emerald"]):not([class*="bg-amber"]):not([class*="bg-red"]), footer span.rounded-full {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--color-theme-text-tertiary) !important; font-weight: 400;
+}
+main span.rounded-full[class*="text-accent"] { color: var(--color-accent) !important; }
+main button.rounded-full.border, main a.rounded-full.border:not(.w-9) {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0.35rem 0.1rem !important; margin-right: 0.9rem;
+  color: var(--color-theme-text-sec); font-size: 13px;
+}
+main button.rounded-full.border:hover { color: var(--color-theme-text); }
+main button.rounded-full.border[class*="bg-theme-text"], main button.rounded-full.border[aria-pressed="true"], main button.rounded-full.border.is-active { color: var(--color-accent) !important; }
+main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea) {
+  background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--color-theme-border-02) !important; border-radius: 0 !important; padding-left: 0 !important; box-shadow: none !important;
+}
+main :is(input, select, textarea):focus { border-bottom-color: var(--color-accent) !important; outline: none; }
+main input[type="search"].pl-10 { padding-left: 1.75rem !important; }
+
+
+/* the header's logo: always there on inner pages; on the home page it appears only once the big one in the hero has scrolled away,
+   and the links slide left to give it room */
+#site-logo { max-width: 8rem; margin-right: 2rem; overflow: hidden; white-space: nowrap; transition: max-width .45s cubic-bezier(.2,.7,.2,1), margin-right .45s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
+#site-logo.logo-hidden { max-width: 0; margin-right: 0; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #site-logo { transition: none; } }

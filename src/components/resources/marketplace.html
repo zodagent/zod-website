@@ -87,7 +87,7 @@
       <template x-for="r in rshown" :key="r.key">
         <div class="bg-theme-card-hex rounded-sm p-g1.75">
           <div class="flex items-start gap-3">
-            <div class="w-10 h-10 shrink-0 rounded-[10px] bg-theme-bg flex items-center justify-center text-accent"><i :data-lucide="r.icon" class="w-5 h-5" aria-hidden="true"></i></div>
+            
             <div class="min-w-0 flex-1">
               <h3 class="text-sm font-semibold" x-text="r.title"></h3>
               <p class="text-xs text-theme-text-sec mt-v0.5"><span x-text="r.cat"></span> · <span x-text="r.kind"></span></p>
@@ -114,42 +114,42 @@
     <div class="grid gap-g1.5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
       
       <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="list-checks" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
+        
         <h3 class="text-sm font-semibold mb-v0.5">to-do</h3>
         <p class="text-xs text-theme-text-sec leading-relaxed">A list the agent keeps and ticks off as it works.</p>
       </div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="calculator" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
+        
         <h3 class="text-sm font-semibold mb-v0.5">search</h3>
         <p class="text-xs text-theme-text-sec leading-relaxed">Find chats, pages, settings, docs and records from one bar.</p>
       </div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="clipboard" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
+        
         <h3 class="text-sm font-semibold mb-v0.5">files</h3>
         <p class="text-xs text-theme-text-sec leading-relaxed">Read and write files in your working folder, and download what it makes.</p>
       </div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="timer" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
+        
         <h3 class="text-sm font-semibold mb-v0.5">routines</h3>
         <p class="text-xs text-theme-text-sec leading-relaxed">Make, test, schedule and run work that repeats.</p>
       </div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="code" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
+        
         <h3 class="text-sm font-semibold mb-v0.5">browser</h3>
         <p class="text-xs text-theme-text-sec leading-relaxed">Read pages and act in your Chrome tabs, with the extension.</p>
       </div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="shield-question" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
+        
         <h3 class="text-sm font-semibold mb-v0.5">approvals</h3>
         <p class="text-xs text-theme-text-sec leading-relaxed">Allow or Deny before anything that changes something.</p>
       </div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="dices" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
+        
         <h3 class="text-sm font-semibold mb-v0.5">web</h3>
         <p class="text-xs text-theme-text-sec leading-relaxed">Search the web and read a page.</p>
       </div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="clock" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
+        
         <h3 class="text-sm font-semibold mb-v0.5">code</h3>
         <p class="text-xs text-theme-text-sec leading-relaxed">Read, search, edit and test a project, and run commands when the terminal is on.</p>
       </div>
@@ -158,7 +158,7 @@
       </div>
     </div>
     <div class="text-center mt-v2">
-      <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/resources/docs/tools">Explore all tools<i data-lucide="arrow-right" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a>
+      <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/resources/docs/tools">Explore all tools</a>
     </div>
   </div>
 </section>
@@ -170,7 +170,7 @@
         <div class="max-w-prose">
           <h2 class="text-xl font-semibold tracking-tight leading-snug text-balance mb-v1">Connectors — bring your own apps</h2>
           <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2">Open Connectors and paste a GitHub link or a folder. Zod installs it, starts it and shows its tools. There are four kinds: built in, app, server and pack. You can also press Add your own with a <code class="text-xs font-mono bg-theme-card-hex px-1 py-0.5 rounded">command</code>that starts an MCP server. Each tool then gets a permission: <code class="text-xs font-mono bg-theme-card-hex px-1 py-0.5 rounded">off</code>, persistent <code class="text-xs font-mono bg-theme-card-hex px-1 py-0.5 rounded">ask</code> or <code class="text-xs font-mono bg-theme-card-hex px-1 py-0.5 rounded">allow</code>. The agent can add, write and remove connectors for you, asking first.</p>
-          <a class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/75 transition-colors duration-150" href="/resources/docs/tools">Read the connectors docs<i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
+          <a class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/75 transition-colors duration-150" href="/resources/docs/tools">Read the connectors docs</a>
         </div>
       </div>
       <div class="w-full lg:w-2/3">
@@ -192,7 +192,7 @@ args: -y @modelcontextprotocol/server-filesystem ~/Documents</code></pre>
         <div class="max-w-prose">
           <h2 class="text-xl font-semibold tracking-tight leading-snug text-balance mb-v1">MCP, both ways</h2>
           <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2">Zod is an MCP client to every connector, and an MCP server of its own, so tools like Claude Code can operate Zod: reads are free, a change needs confirm, and over a network it is read-only. <code class="text-xs font-mono bg-theme-card-hex px-1 py-0.5 rounded"></code> / <code class="text-xs font-mono bg-theme-card-hex px-1 py-0.5 rounded"></code> / <code class="text-xs font-mono bg-theme-card-hex px-1 py-0.5 rounded"></code></p>
-          <a class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/75 transition-colors duration-150" href="/resources/docs/connectors">Read the connectors docs<i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
+          <a class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/75 transition-colors duration-150" href="/resources/docs/connectors">Read the connectors docs</a>
         </div>
       </div>
       <div class="w-full lg:w-2/3">
@@ -211,8 +211,8 @@ args: -y @modelcontextprotocol/server-filesystem ~/Documents</code></pre>
       <h2 class="text-2xl md:text-4xl font-normal tracking-tight text-balance mx-auto mb-v1">Extend in the docs</h2>
       <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-xl mx-auto">Everything is configured in the app and saved on your computer.</p>
       <div class="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 sm:gap-x-g2 w-full max-w-xs sm:max-w-none mx-auto">
-        <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/resources/docs/tools">Tools docs<i data-lucide="arrow-right" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a>
-        <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex" href="/resources/docs/connectors">Connectors docs<i data-lucide="arrow-right" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a>
+        <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/resources/docs/tools">Tools docs</a>
+        <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex" href="/resources/docs/connectors">Connectors docs</a>
       </div>
     </div>
   </div>

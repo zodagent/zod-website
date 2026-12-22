@@ -42,7 +42,7 @@ let hidden = false
 let needsCommit = false
 
 // The page tells it the colours (the plate and the mark), so the tab icon follows the theme like everything else.
-let colors = () => ({ bg: '#1d1c1b', fg: '#e8b84a' })
+let colors = () => ({ bg: '#1d1c1b', fg: '#6cc4d9' })
 
 function ensureCanvas() {
   if (canvas) return

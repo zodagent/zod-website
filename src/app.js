@@ -2,7 +2,6 @@ import { markPathD, runMarkLoop } from './logoMorph.js'
 import { startFaviconAnimation } from './favicon.js'
 import Alpine from 'alpinejs'
 import collapse from '@alpinejs/collapse'
-import { createIcons, icons } from 'lucide'
 
 Alpine.plugin(collapse)
 
@@ -66,7 +65,6 @@ Alpine.data('marketplace', () => ({
       this.failed = true
     }
     this.loading = false
-    this.$nextTick(() => createIcons({ icons }))
   },
   logo(c) {
     return c.logo ? `${this.base}/${c.logo}` : ''
@@ -87,7 +85,6 @@ Alpine.data('marketplace', () => ({
   show(tab) {
     this.tab = tab
     this.q = ''
-    this.$nextTick(() => createIcons({ icons }))
   },
   get cats() {
     const n = {}
@@ -175,7 +172,6 @@ Alpine.data('download', () => ({
     }
     this.loading = false
     this.items.sort((a, b) => (b.id === this.mine) - (a.id === this.mine))
-    this.$nextTick(() => createIcons({ icons }))
   },
 }))
 
@@ -334,7 +330,7 @@ function animateLogos() {
   // the tab icon plays the same mark animation, in the page's own colours (as the app's tab icon does)
   startFaviconAnimation(() => {
     const cs = getComputedStyle(document.documentElement)
-    return { bg: cs.getPropertyValue('--color-theme-bg').trim() || '#1b1b1a', fg: cs.getPropertyValue('--color-theme-accent').trim() || '#e8b84a' }
+    return { bg: cs.getPropertyValue('--color-theme-bg').trim() || '#1b1b1a', fg: cs.getPropertyValue('--color-theme-accent').trim() || '#6cc4d9' }
   })
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   document.querySelectorAll('path.zlm').forEach((mark) => {
@@ -350,18 +346,17 @@ function animateLogos() {
   })
 }
 
-// the app has no arrows beside words: a link is its words. Only icon-only buttons (a carousel's back and next) keep theirs.
-function quietArrows() {
-  document.querySelectorAll('i[data-lucide^="arrow-"]').forEach((i) => {
-    const host = i.parentElement
-    if (host && (host.textContent || '').trim().length > 0) i.remove()
-  })
+// on the home page the header's logo waits until the big one in the hero has gone off the top
+function heroLogo() {
+  const big = document.getElementById('hero-logo'), small = document.getElementById('site-logo')
+  if (!big || !small || !('IntersectionObserver' in window)) return
+  small.classList.add('logo-hidden')
+  new IntersectionObserver((es) => small.classList.toggle('logo-hidden', es[0].isIntersecting), { rootMargin: '-56px 0px 0px 0px' }).observe(big)
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  quietArrows()
+  heroLogo()
   animateLogos()
   initScrollAnimations()
   initSkipNav()
-  createIcons({ icons })
 })

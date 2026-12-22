@@ -8,10 +8,10 @@
     <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-2xl">Zod is in beta. Download the desktop app for your system; it updates itself each time it starts.</p>
     <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-start items-stretch sm:items-center max-w-xs sm:max-w-none">
       <template x-if="primary">
-        <a :href="primary.url" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg"><i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>Download for <span x-text="primary.name"></span></a>
+        <a :href="primary.url" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">Download for <span x-text="primary.name"></span></a>
       </template>
       <template x-if="!primary">
-        <a href="#download" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">Choose your system<i data-lucide="arrow-down" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a>
+        <a href="#download" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">Choose your system</a>
       </template>
       <a x-show="primary" x-cloak href="#download" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">All systems</a>
     </div>
@@ -35,7 +35,7 @@
       <template x-for="it in items" :key="it.id">
         <div class="bg-theme-card-hex rounded-lg p-6 md:p-8 flex flex-col" :class="it.id === mine && 'ring-1 ring-accent'">
           <div class="flex items-center justify-between mb-5">
-            <div class="w-10 h-10 rounded-lg bg-theme-card border border-theme-border-02 flex items-center justify-center"><i :data-lucide="it.icon" class="w-5 h-5 text-accent" aria-hidden="true"></i></div>
+            
             <span x-show="it.id === mine" x-cloak class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-03-hex text-accent">Your system</span>
           </div>
           <h3 class="text-lg font-semibold tracking-tight leading-snug mb-v0.5" x-text="it.name"></h3>
@@ -46,12 +46,12 @@
               <div>
                 <template x-if="v.url">
                   <div>
-                    <a :href="v.url" class="w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg"><i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i><span x-text="it.variants.length > 1 ? v.label : 'Download'"></span><span class="opacity-70" x-text="v.size"></span></a>
+                    <a :href="v.url" class="w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg"><span x-text="it.variants.length > 1 ? v.label : 'Download'"></span><span class="opacity-70" x-text="v.size"></span></a>
                     <p class="text-xs text-theme-text-sec mt-2 text-center break-all"><span x-text="'v' + v.version"></span><span x-show="v.version !== version"> (latest for this system)</span> · <span x-text="v.file"></span></p>
                   </div>
                 </template>
                 <template x-if="!v.url && failed">
-                  <a :href="releases" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex"><span x-text="v.label"></span><i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i></a>
+                  <a :href="releases" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex"><span x-text="v.label"></span></a>
                 </template>
                 <template x-if="!v.url && !failed">
                   <span class="inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none border border-theme-border-01 text-theme-text-sec"><span x-text="v.label"></span> · Not built yet</span>
@@ -77,29 +77,23 @@
     </div>
     <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-3 items-stretch">
       <div class="bg-theme-bg border border-theme-border-01 rounded-lg p-6 md:p-8 flex flex-col">
-        <div class="w-10 h-10 rounded-lg bg-theme-card border border-theme-border-02 flex items-center justify-center mb-5">
-          <i data-lucide="monitor" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
+        
         <h3 class="text-base font-semibold mb-v0.5">1. Download and install</h3>
         <p class="text-sm text-theme-text-sec leading-relaxed">Pick your system above and run the installer. Prefer help? Book a demo and we will set it up with you.</p>
       </div>
       <div class="bg-theme-bg border border-theme-border-01 rounded-lg p-6 md:p-8 flex flex-col">
-        <div class="w-10 h-10 rounded-lg bg-theme-card border border-theme-border-02 flex items-center justify-center mb-5">
-          <i data-lucide="settings" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
+        
         <h3 class="text-base font-semibold mb-v0.5">2. Link a model</h3>
         <p class="text-sm text-theme-text-sec leading-relaxed">Open Settings, then Model provider, add an OpenAI-compatible API (OpenAI, OpenRouter, Ollama, LM Studio and more), press Test connection and pick a model.</p>
       </div>
       <div class="bg-theme-bg border border-theme-border-01 rounded-lg p-6 md:p-8 flex flex-col">
-        <div class="w-10 h-10 rounded-lg bg-theme-card border border-theme-border-02 flex items-center justify-center mb-5">
-          <i data-lucide="message-square" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
+        
         <h3 class="text-base font-semibold mb-v0.5">3. Chat, then make it yours</h3>
         <p class="text-sm text-theme-text-sec leading-relaxed">Start on Home. Ask for something, make a routine, say &ldquo;remember that&hellip;&rdquo;.</p>
       </div>
     </div>
     <div class="text-center mt-v2">
-      <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/resources/docs/getting-started">Read the quickstart<i data-lucide="arrow-right" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a>
+      <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/resources/docs/getting-started">Read the quickstart</a>
     </div>
   </div>
 </section>
@@ -112,9 +106,9 @@
       <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-2xl mx-auto">Link a model and your agent is ready, on your desktop. Scan a code in Settings to open it on your phone too.</p>
       <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 items-stretch sm:items-center max-w-xs sm:max-w-none mx-auto">
         <div>
-          <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/book-a-demo">Book a demo<i data-lucide="arrow-right" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a>
+          <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/book-a-demo">Book a demo</a>
         </div>
-        <div><a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex" href="#download">Download Zod<i data-lucide="arrow-up" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a></div>
+        <div><a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex" href="#download">Download Zod</a></div>
       </div>
     </div>
   </div>
