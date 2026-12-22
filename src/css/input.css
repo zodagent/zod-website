@@ -419,3 +419,21 @@ main .-mx-g2 { margin-left: -1.5rem; margin-right: -1.5rem; }
 main .-mx-g2 > .flex.w-max { padding-left: 1.5rem; padding-right: 1.5rem; }
 @media (min-width: 1024px) { main .-mx-g2 > .flex.w-max { padding-left: 0; padding-right: 0; } }
 html, body { overflow-x: clip; }
+
+/* ===== icons: the app's way =====
+   a small quiet line icon in the text colour at low strength; never a coloured tile, never a big centred glyph */
+main svg.lucide, footer svg.lucide { width: 16px; height: 16px; stroke-width: 1.6; color: var(--color-theme-text-tertiary) !important; }
+main :is(a, button):hover svg.lucide { color: var(--color-theme-text-sec) !important; }
+main svg.lucide.mx-auto { margin-left: 0; margin-right: 0; }
+main :is(div, span):has(> svg.lucide:only-child):not(button):not(a) { background: transparent !important; border: 0 !important; box-shadow: none !important; width: auto !important; height: auto !important; min-width: 0; min-height: 0; padding: 0 !important; justify-content: flex-start !important; margin-bottom: 0.75rem; border-radius: 0; }
+main li svg.lucide { margin-top: 0.15rem; }
+/* the logo in the header keeps its colour; icon-only buttons keep their size */
+main button:has(> svg.lucide:only-child) svg.lucide { color: var(--color-theme-text-sec) !important; }
+main .rounded-full.bg-theme-button-bg svg.lucide { color: currentColor !important; }
+
+/* small labels: the app's group labels, quiet and small, never loud capitals */
+main .uppercase, footer .uppercase { font-size: 11px !important; letter-spacing: 0.08em !important; font-weight: 400 !important; }
+main :is(.text-xs, .text-sm).uppercase:not([class*="text-accent"]) { color: var(--color-theme-text-tertiary); }
+/* round outlined icon buttons and tags become quiet */
+main button.w-9.h-9.rounded-full, main a.w-9.h-9.rounded-full { border-color: transparent !important; }
+main span.rounded-full.border, main a.rounded-full.border.text-xs { border-radius: 8px; }

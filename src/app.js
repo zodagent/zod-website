@@ -1,4 +1,5 @@
 import { markPathD, runMarkLoop } from './logoMorph.js'
+import { startFaviconAnimation } from './favicon.js'
 import Alpine from 'alpinejs'
 import collapse from '@alpinejs/collapse'
 import { createIcons, icons } from 'lucide'
@@ -330,6 +331,11 @@ Alpine.start()
 
 // the logo moves the way it does in the app: the hexagon and its cutout now and then turn into another regular shape and back
 function animateLogos() {
+  // the tab icon plays the same mark animation, in the page's own colours (as the app's tab icon does)
+  startFaviconAnimation(() => {
+    const cs = getComputedStyle(document.documentElement)
+    return { bg: cs.getPropertyValue('--color-theme-bg').trim() || '#1b1b1a', fg: cs.getPropertyValue('--color-theme-accent').trim() || '#e8b84a' }
+  })
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   document.querySelectorAll('path.zlm').forEach((mark) => {
     let seen = true
@@ -344,7 +350,16 @@ function animateLogos() {
   })
 }
 
+// the app has no arrows beside words: a link is its words. Only icon-only buttons (a carousel's back and next) keep theirs.
+function quietArrows() {
+  document.querySelectorAll('i[data-lucide^="arrow-"]').forEach((i) => {
+    const host = i.parentElement
+    if (host && (host.textContent || '').trim().length > 0) i.remove()
+  })
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  quietArrows()
   animateLogos()
   initScrollAnimations()
   initSkipNav()
