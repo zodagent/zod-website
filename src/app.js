@@ -351,6 +351,12 @@ function heroLogo() {
   const big = document.getElementById('hero-logo'), small = document.getElementById('site-logo')
   if (!big || !small || !('IntersectionObserver' in window)) return
   small.classList.add('logo-hidden')
+  const bar = document.getElementById('site-header')
+  if (bar) {
+    const sync = () => bar.classList.toggle('header-hidden', window.scrollY < 60)
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+  }
   new IntersectionObserver((es) => small.classList.toggle('logo-hidden', es[0].isIntersecting), { rootMargin: '-56px 0px 0px 0px' }).observe(big)
 }
 

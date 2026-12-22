@@ -485,3 +485,8 @@ main input[type="search"].pl-10 { padding-left: 1.75rem !important; }
 #site-logo { max-width: 8rem; margin-right: 2rem; overflow: hidden; white-space: nowrap; transition: max-width .45s cubic-bezier(.2,.7,.2,1), margin-right .45s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
 #site-logo.logo-hidden { max-width: 0; margin-right: 0; opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { #site-logo { transition: none; } }
+
+/* home page: the bar is not there until the page is scrolled */
+#site-header { transition: transform .4s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
+#site-header.header-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #site-header { transition: none; } }

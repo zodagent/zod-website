@@ -1,5 +1,5 @@
 <!-- Hero: the app's splash screen. A flat panel with the words, one big picture beside it. -->
-<section class="pt-14 bg-theme-bg text-theme-text" x-data="{
+<section class="bg-theme-bg text-theme-text" x-data="{
   i: 0, k: 0, spin: '⠋', done: '', rest: '⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀',
   shots: ['home', 'chat-allow', 'search', 'routines', 'connectors', 'settings-theme', 'wallpaper'],
   caps: ['Home', 'A chat that does the work', 'Search', 'Routines', 'Connectors', 'Eighteen colour themes', 'Wallpapers'],
@@ -15,7 +15,7 @@
     draw()
     if (!still) setInterval(() => { if (document.hidden) return; this.spin = F[++this.k % 10]; draw() }, 80)
   } }"> 
-  <div class="grid lg:grid-cols-[5fr_7fr] gap-0 p-2 lg:min-h-[calc(100svh-3.5rem)]">
+  <div class="grid lg:grid-cols-[5fr_7fr] gap-0 p-2 min-h-screen">
     <div class="flex flex-col justify-center px-6 lg:px-12 py-14 lg:py-0 order-2 lg:order-1">
       <div class="max-w-md">
         <svg id="hero-logo" class="h-8 w-auto text-accent mb-8" xmlns="http://www.w3.org/2000/svg" viewBox="4.0365 3.7214 478 174.3693" aria-label="Zod" role="img"><!-- @import "../partials/logo.html" --></svg>
