@@ -46,6 +46,21 @@
   <div class="mx-auto max-w-[1200px]"><p class="max-w-3xl text-xl md:text-2xl leading-snug tracking-tight text-theme-text-sec text-pretty">Your chats, routines, settings and connectors live in files on your computer, in a folder you can back up. The only traffic that leaves is what you send to the model you link and the connectors you add.</p></div>
 </section>
 
+<!-- Data security -->
+<section class="px-6 py-16 bg-theme-bg text-theme-text">
+  <div class="mx-auto max-w-[1200px]">
+    <h2 class="text-2xl md:text-3xl tracking-tight font-medium mb-3">Your data stays yours.</h2>
+    <p class="max-w-2xl text-base text-theme-text-sec text-pretty mb-8">There is no Zod server and no account. Here is what that means in practice.</p>
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <div class="border-t border-theme-border-02 pt-5"><h3 class="text-base font-medium">Local files</h3><p class="mt-2 text-sm leading-relaxed text-theme-text-sec text-pretty">Chats, notes and settings are files in your browser. Backups go to a folder you choose, never with your keys.</p></div>
+      <div class="border-t border-theme-border-02 pt-5"><h3 class="text-base font-medium">Your key stays put</h3><p class="mt-2 text-sm leading-relaxed text-theme-text-sec text-pretty">It lives in your browser and goes only to the model you linked. No analytics, no tracking in the app.</p></div>
+      <div class="border-t border-theme-border-02 pt-5"><h3 class="text-base font-medium">It asks first</h3><p class="mt-2 text-sm leading-relaxed text-theme-text-sec text-pretty">Changes wait for your yes. Secrets, destructive commands and instructions hidden in web pages are caught by fixed rules before any model.</p></div>
+      <div class="border-t border-theme-border-02 pt-5"><h3 class="text-base font-medium">Open to inspection</h3><p class="mt-2 text-sm leading-relaxed text-theme-text-sec text-pretty">The app, the daemon and the extension are MIT licensed on GitHub, and the daemon updates only to signed releases.</p></div>
+    </div>
+    <p class="mt-8"><a href="/legal/security" class="text-accent underline">Read what leaves your browser, and what this does not protect against</a></p>
+  </div>
+</section>
+
 <!-- Built different -->
 <section class="px-6 py-16 bg-theme-bg text-theme-text">
   <div class="mx-auto max-w-[1200px]">
@@ -53,7 +68,7 @@
     <p class="max-w-2xl text-base text-theme-text-sec text-pretty mb-8">Two choices make Zod feel and cost unlike other AI chat apps.</p>
     <div class="grid gap-8 md:grid-cols-2">
       <div class="border-t border-theme-border-02 pt-5"><h3 class="text-base font-medium">Drawn like a game</h3><p class="mt-2 text-sm leading-relaxed text-theme-text-sec text-pretty">The whole interface is one three.js canvas: the sidebar, the chat, the settings and the wallpaper are drawn by a small render loop, the way a game engine draws a scene. That is why it looks like nothing else and stays smooth, even with a video wallpaper.</p></div>
-      <div class="border-t border-theme-border-02 pt-5"><h3 class="text-base font-medium">A decision model chooses each step</h3><p class="mt-2 text-sm leading-relaxed text-theme-text-sec text-pretty">A small decision model picks the next step from a closed list, with probabilities, and your big chat model only writes the words. In an <a class="text-accent underline" href="https://www.vals.ai/blogs/independent-evaluation-of-jev" target="_blank" rel="noopener">independent test by Vals AI</a>, a Jev decision cost $0.02 per 1,000, against $4.95 to $18.00 for frontier chat models (1/138 to 1/498), and took about 0.1 seconds. It is not the best at hard reasoning, so Zod only asks it closed questions. <a class="text-accent underline" href="https://github.com/zodagent/zod-pwa#benchmarks-why-a-decision-model" target="_blank" rel="noopener">See the numbers and their catches</a>.</p></div>
+      <div class="border-t border-theme-border-02 pt-5"><h3 class="text-base font-medium">A decision model chooses each step</h3><p class="mt-2 text-sm leading-relaxed text-theme-text-sec text-pretty">A small decision model picks the next step from a closed list, with probabilities, and your big chat model only writes the words. In an <a class="text-accent underline" href="https://www.vals.ai/blogs/independent-evaluation-of-jev" target="_blank" rel="noopener">independent test by Vals AI</a>, a Jev decision cost $0.02 per 1,000, against $4.95 to $18.00 for frontier chat models: <strong class="text-theme-text font-medium">more than 99% cheaper per decision</strong>, and about 0.1 seconds. We do not claim a Zod-wide figure, because it depends on how much of a run is decisions and which chat model you use; against small cheap chat models the saving is far smaller. Jev is not the best at hard reasoning, so Zod only asks it closed questions. <a class="text-accent underline" href="https://github.com/zodagent/zod-pwa#benchmarks-why-a-decision-model" target="_blank" rel="noopener">See the numbers and their catches</a>.</p></div>
     </div>
   </div>
 </section>
