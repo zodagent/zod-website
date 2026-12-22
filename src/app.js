@@ -252,7 +252,7 @@ Alpine.data('modelSelect', () => ({
 }))
 
 Alpine.data('themeToggle', () => ({
-  theme: localStorage.getItem('marketing-theme') || 'light',
+  theme: localStorage.getItem('zod-theme-v2') || 'light',
   init() {
     this.applyTheme()
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
@@ -263,7 +263,7 @@ Alpine.data('themeToggle', () => ({
   },
   setTheme(val) {
     this.theme = val
-    localStorage.setItem('marketing-theme', val)
+    localStorage.setItem('zod-theme-v2', val)
     this.applyTheme()
   },
   applyTheme() {
