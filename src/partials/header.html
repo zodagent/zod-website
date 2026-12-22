@@ -30,41 +30,11 @@
       </button>
     </div>
   </div>
-  <div x-show="mobileOpen" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="bg-theme-bg fixed inset-x-0 z-50 overscroll-contain lg:hidden top-14">
-    <header class="flex h-14 items-center justify-end px-6">
-      <button @click="mobileOpen=false" class="!bg-transparent border-none cursor-pointer text-theme-text" aria-label="Close navigation">
-        <i data-lucide="x" class="w-6 h-6" aria-hidden="true"></i>
-      </button>
-    </header>
-    <ul class="flex flex-col px-6 pt-4 list-none">
-      <li class="border-b border-theme-border-02">
-        <button @click="openProduct=!openProduct" class="flex w-full items-center py-3 !bg-transparent border-none cursor-pointer text-theme-text">Product<i data-lucide="chevron-right" class="w-4 h-4 ml-auto transition-transform duration-200" :class="openProduct && 'rotate-90'" aria-hidden="true"></i></button>
-        <ul x-show="openProduct" x-collapse class="flex flex-col list-none pl-4 pb-3" x-cloak>
-          <li><a href="/product" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">The workspace</a></li>
-          <li><a href="/product/web" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Web &amp; self-hosted (soon)</a></li>
-          <li><a href="/product/extension" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Chrome extension</a></li>
-          <li><a href="/product/desktop" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Desktop app</a></li>
-        </ul>
-      </li>
-      <li class="border-b border-theme-border-02"><a href="/product/enterprise" class="block py-3 text-theme-text">Enterprise (soon)</a></li>
-      <li class="border-b border-theme-border-02"><a href="/resources/download" class="block py-3 text-theme-text">Download</a></li>
-      <li class="border-b border-theme-border-02"><a href="/product/features" class="block py-3 text-theme-text">Features</a></li>
-      <li class="border-b border-theme-border-02"><a href="/resources/docs" class="block py-3 text-theme-text">Docs</a></li>
-      <li class="border-b border-theme-border-02"><a href="/book-a-demo" class="block py-3 text-theme-text">Book a demo</a></li>
-      <li class="border-b border-theme-border-02">
-        <button @click="openResources=!openResources" class="flex w-full items-center py-3 !bg-transparent border-none cursor-pointer text-theme-text">Resources<i data-lucide="chevron-right" class="w-4 h-4 ml-auto transition-transform duration-200" :class="openResources && 'rotate-90'" aria-hidden="true"></i></button>
-        <ul x-show="openResources" x-collapse class="flex flex-col list-none pl-4 pb-3" x-cloak>
-          <li><a href="/resources/changelog" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Changelog</a></li>
-          <li><a href="/resources/blog" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Blog</a></li>
-          <li><a href="/resources/learn" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Learn</a></li>
-          <li><a href="/resources/marketplace" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Marketplace</a></li>
-          <li><a href="/resources/help" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Help</a></li>
-          <li><a href="/resources/community" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Community</a></li>
-          <li><a href="/resources/forum" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Forum</a></li>
-          <li><a href="/resources/research" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Research</a></li>
-          <li><a href="/resources/status" class="block py-2 text-sm text-theme-text/60 hover:text-theme-text">Status</a></li>
-        </ul>
-      </li>
-    </ul>
+  <div x-show="mobileOpen" x-cloak x-transition.opacity.duration.150ms class="lg:hidden fixed inset-x-0 top-14 bottom-0 z-50 bg-theme-bg overflow-y-auto px-3 pb-10">
+    <ul class="list-none p-0 m-0 pt-2"><p class="text-[11px] tracking-[0.08em] uppercase text-theme-text-tertiary px-3 mt-7 mb-1.5">Product</p><li><a href="/product" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">The workspace</a></li><li><a href="/product/desktop" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Desktop app</a></li><li><a href="/product/extension" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Chrome extension</a></li><li><a href="/product/web" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Web &amp; self-hosted (soon)</a></li><li><a href="/product/features" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Features</a></li><p class="text-[11px] tracking-[0.08em] uppercase text-theme-text-tertiary px-3 mt-7 mb-1.5">Learn</p><li><a href="/resources/docs" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Docs</a></li><li><a href="/resources/learn" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Learn</a></li><li><a href="/resources/help" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Help</a></li><li><a href="/resources/changelog" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Changelog</a></li><li><a href="/resources/blog" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Blog</a></li><p class="text-[11px] tracking-[0.08em] uppercase text-theme-text-tertiary px-3 mt-7 mb-1.5">Community</p><li><a href="/resources/marketplace" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Marketplace</a></li><li><a href="/resources/community" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Community</a></li><li><a href="/resources/forum" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Forum</a></li><li><a href="/resources/status" class="block px-3 py-2 rounded-lg text-[15px] text-theme-text-sec hover:text-theme-text hover:bg-white/[0.06] no-underline">Status</a></li></ul>
+    <div class="mt-8 px-3 flex items-center gap-7 text-[15px]">
+      <a href="/resources/download" class="text-accent font-medium no-underline">Download</a>
+      <a href="/book-a-demo" class="text-theme-text-sec no-underline">Book a demo</a>
+    </div>
   </div>
 </header>
