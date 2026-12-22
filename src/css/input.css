@@ -559,17 +559,3 @@ main > .max-w-\[1200px\].px-g2 { padding-left: 0; padding-right: 0; }
 main > .max-w-\[1200px\] > .max-w-\[1280px\] { max-width: 1200px; }
 main aside a.bg-theme-card-hex { background: color-mix(in srgb, var(--color-theme-text) 7%, transparent); box-shadow: inset 2px 0 0 var(--color-accent); }
 main aside a { transition: background-color .15s ease, color .15s ease; }
-
-/* ===== download page: the three parts, bigger than the quiet scale on purpose ===== */
-main .dl-title { font-size: clamp(2.1rem, 4.4vw, 3.25rem) !important; line-height: 1.08 !important; font-weight: 500 !important; letter-spacing: -0.02em; }
-main .dl-lead { font-size: 1.1875rem !important; line-height: 1.55 !important; }
-main .dl-meta { font-size: .9375rem !important; line-height: 1.55 !important; }
-main .dl-meta a { font-size: inherit !important; }
-main .dl-step h4 { font-size: 1.25rem !important; line-height: 1.3 !important; font-weight: 500 !important; color: var(--color-theme-text); }
-main .dl-step p { font-size: 1.0625rem !important; line-height: 1.65 !important; }
-main .dl-step a { font-size: inherit !important; }
-main .dl-code { font-size: .9375rem !important; }
-main .dl-btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: .95rem 1.75rem; border-radius: 10px; font-size: 1.0625rem !important; font-weight: 500 !important; line-height: 1.2; background: var(--color-accent); color: #1b1b1a !important; border: 1px solid var(--color-accent); text-decoration: none; transition: opacity .15s; }
-main .dl-btn:hover { opacity: .88; }
-main .dl-btn.dl-btn-2 { background: transparent; color: var(--color-theme-text) !important; border-color: var(--color-theme-border-01); }
-main .dl-btn.dl-btn-2:hover { background: var(--color-theme-card-03-hex); opacity: 1; }

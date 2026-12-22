@@ -108,6 +108,67 @@ Alpine.data('marketplace', () => ({
   },
 }))
 
+// The downloads (resources/download.html): the app (from source), the Chrome extension and the daemon. Every link works without the lookup (each points at its
+// repository's latest release); the public GitHub API only adds sizes, versions and dates.
+Alpine.data('download', () => ({
+  version: '',
+  date: '',
+  releases: 'https://github.com/zodagent/zod-daemon/releases',
+  items: [
+    { id: 'app', name: 'The Zod app',
+      note: 'Chat, search, routines and connectors on your computer, installed from your browser as a web app. Your work stays in files on your computer; there is no account. Needs Bun. The source is public to read and all rights are reserved.',
+      variants: [{ label: 'Source and instructions', url: 'https://github.com/zodagent/zod-pwa#run', meta: 'zodagent/zod-pwa' }],
+      code: [{ label: 'Build and start it', text: 'git clone --recurse-submodules https://github.com/zodagent/zod-pwa\ncd zod-pwa\nbun install && bun run build\nbun src/server/browser-server.js' }],
+      foot: 'Then open http://127.0.0.1:8790 and use the Install icon in Chrome or Edge to add it as an app.' },
+    { id: 'extension', name: 'The Chrome extension',
+      note: 'Zod Browser puts a chat beside any page and lets the agent use your own Chrome: tabs, pages and forms, logged in as you. It works with the app and the daemon. Open source (MIT), for Chrome 116 or newer.',
+      variants: [{ label: 'Chrome', url: 'https://github.com/zodagent/zod-browser-extension/releases/latest', meta: 'zod-browser-extension.zip', api: 'zodagent/zod-browser-extension', pick: /\.zip$/i }],
+      foot: 'Unzip it, open chrome://extensions, switch on Developer mode, press Load unpacked and choose the folder. It finds the app or the daemon by itself.' },
+    { id: 'daemon', name: 'The daemon',
+      note: 'A small program for your computer or a server: a command line, an MCP server, your browser, your files and a terminal, and JavaScript routines on a schedule. One file with nothing else to install. Open source (MIT). Early release, tested on Linux.',
+      variants: [
+        { label: 'Linux x64', url: 'https://github.com/zodagent/zod-daemon/releases/latest/download/zod-daemon_linux_amd64', meta: 'zod-daemon_linux_amd64', pick: /^zod-daemon_linux_amd64$/ },
+        { label: 'Linux ARM64', url: 'https://github.com/zodagent/zod-daemon/releases/latest/download/zod-daemon_linux_arm64', meta: 'zod-daemon_linux_arm64', pick: /^zod-daemon_linux_arm64$/ },
+        { label: 'macOS Apple Silicon', url: 'https://github.com/zodagent/zod-daemon/releases/latest/download/zod-daemon_darwin_arm64', meta: 'zod-daemon_darwin_arm64', pick: /^zod-daemon_darwin_arm64$/ },
+        { label: 'macOS Intel', url: 'https://github.com/zodagent/zod-daemon/releases/latest/download/zod-daemon_darwin_amd64', meta: 'zod-daemon_darwin_amd64', pick: /^zod-daemon_darwin_amd64$/ },
+        { label: 'Windows x64', url: 'https://github.com/zodagent/zod-daemon/releases/latest/download/zod-daemon_windows_amd64.exe', meta: 'zod-daemon_windows_amd64.exe', pick: /^zod-daemon_windows_amd64\.exe$/ },
+      ],
+      code: [
+        { label: 'Or one command, Linux and macOS', text: 'curl -fsSL https://github.com/zodagent/zod-daemon/releases/latest/download/install.sh | sh' },
+        { label: 'Windows (PowerShell)', text: 'irm https://github.com/zodagent/zod-daemon/releases/latest/download/install.ps1 | iex' },
+        { label: 'Docker, on a server', text: 'git clone https://github.com/zodagent/zod-daemon && cd zod-daemon\nexport ZOD_DAEMON_TOKEN=$(openssl rand -hex 24)\ndocker compose up -d' },
+      ],
+      foot: 'The macOS and Windows builds are published but not yet run by us, and the downloads are not signed, so expect a warning on first run.',
+      docs: '/resources/docs/daemon' },
+  ],
+  async init() {
+    const get = (repo) =>
+      fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { accept: 'application/vnd.github+json' } })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+    const mb = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(n >= 1.048576e7 ? 0 : 1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`)
+    const fmt = (d) => (d ? new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '')
+    const [dm, ex] = await Promise.all([get('zodagent/zod-daemon'), get('zodagent/zod-browser-extension')])
+    const fill = (item, rel) => {
+      if (!rel) return
+      const ver = String(rel.tag_name || '').replace(/^v/, '')
+      for (const v of item.variants) {
+        const a = (rel.assets || []).find((x) => v.pick && v.pick.test(x.name))
+        if (!a) continue
+        v.url = a.browser_download_url
+        v.size = mb(a.size)
+        v.meta = `v${ver} · ${a.name}`
+      }
+    }
+    fill(this.items.find((i) => i.id === 'daemon'), dm)
+    fill(this.items.find((i) => i.id === 'extension'), ex)
+    if (dm) {
+      this.version = String(dm.tag_name || '').replace(/^v/, '')
+      this.date = fmt(dm.published_at)
+    }
+  },
+}))
+
 // The changelog (resources/changelog.html): the notes of each release on the public builds repo, newest first. The notes are the version's
 // section of the app's CHANGELOG.md, attached by `bun run release`, so this page is up to date the moment a version is published.
 Alpine.data('changelog', () => ({

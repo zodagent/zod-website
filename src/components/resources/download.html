@@ -1,159 +1,101 @@
 <main id="main">
 
+<div x-data="download">
 <!-- Hero -->
-<section class="px-g2 pt-10 pb-10 md:pb-16 bg-theme-bg text-theme-text">
+<section class="px-g2 pt-10 pb-4 bg-theme-bg text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[1200px] text-left">
-    <h1 class="text-3xl md:text-6xl font-normal tracking-tight leading-[1.1] mb-5 mt-6">Get Zod</h1>
-    <p class="text-lg md:text-xl leading-normal text-theme-text-sec text-pretty mb-v2 max-w-3xl">Zod is in beta and comes in three parts, each in its own public repository. Start with the app. Add the Chrome extension to let it use your browser, and the daemon for files, a terminal and scheduled routines.</p>
+    <h1 class="text-2xl md:text-5xl font-normal tracking-tight leading-[1.15] mb-4 mt-6">Get Zod</h1>
+    <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-2xl">Zod is in beta and comes in three parts, each in its own public repository: the app, the Chrome extension and the daemon. Start with the app, and add the others when you want your browser, your files and a terminal.</p>
     <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-start items-stretch sm:items-center max-w-xs sm:max-w-none">
-      <a href="#app" class="dl-btn">1 &middot; The app</a>
-      <a href="#extension" class="dl-btn dl-btn-2">2 &middot; Chrome extension</a>
-      <a href="#daemon" class="dl-btn dl-btn-2">3 &middot; Daemon</a>
+      <a href="#download" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">Choose a part</a>
     </div>
   </div>
 </section>
 
-<section id="app" class="px-g2 py-14 md:py-28 bg-theme-bg text-theme-text scroll-mt-16">
-  <div class="w-full mx-auto max-w-[1200px] px-g2 flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
-    <div class="w-full lg:w-5/12 lg:sticky lg:top-24">
-      <div class="text-sm font-medium text-accent mb-3">Part 1 of 3</div>
-      <h2 class="dl-title tracking-tight text-balance mb-5">The Zod app</h2>
-      <div class="dl-lead text-theme-text-sec text-pretty mb-5">Chat, search, routines and connectors in one app that runs on your computer and installs from your browser as a web app. Your work stays in files on your computer, and there is no Zod account.</div>
-      <div class="dl-meta text-theme-text-sec mb-8">Public to read, not open source: all rights reserved. <a class="text-accent underline" rel="noopener" href="https://github.com/zodagent/zod-pwa">zodagent/zod-pwa</a></div>
-      <div class="flex flex-wrap gap-3"><a class="dl-btn" href="https://github.com/zodagent/zod-pwa#run">Full instructions</a><a class="dl-btn dl-btn-2" href="/resources/docs/getting-started">Quickstart</a></div>
-    </div>
-    <div class="w-full lg:w-7/12 rounded-lg bg-theme-card-hex border border-theme-border-01 p-6 md:p-10">
-      <ol class="list-none p-0 m-0 space-y-9 text-theme-text-sec"><li class="dl-step flex gap-4">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-theme-card-03-hex flex items-center justify-center text-base font-semibold text-accent">1</div>
-          <div class="min-w-0 grow"><h4 class="mb-1.5">Install Bun</h4><p class="text-base text-theme-text-sec leading-relaxed mb-3">Bun runs the app. Get it from <a class="text-accent underline" rel="noopener" href="https://bun.sh">bun.sh</a>.</p></div>
-        </li><li class="dl-step flex gap-4">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-theme-card-03-hex flex items-center justify-center text-base font-semibold text-accent">2</div>
-          <div class="min-w-0 grow"><h4 class="mb-1.5">Get the app and build it</h4><div x-data="{c:false}" class="relative mb-4">
-            <pre x-ref="t" class="dl-code rounded-lg border border-theme-border-01 bg-theme-bg p-4 pr-24 leading-relaxed font-mono overflow-x-auto whitespace-pre-wrap break-all"><code>git clone --recurse-submodules https://github.com/zodagent/zod-pwa
-cd zod-pwa
-bun install
-bun run build</code></pre>
-            <button type="button" @click="navigator.clipboard &amp;&amp; navigator.clipboard.writeText($refs.t.innerText.trim()).then(()=>{c=true;setTimeout(()=>c=false,1600)})" class="absolute top-2.5 right-2.5 text-xs px-2.5 py-1 rounded-full border border-theme-border-01 bg-theme-card-hex text-theme-text-sec hover:text-theme-text cursor-pointer" x-text="c ? 'Copied' : 'Copy'">Copy</button>
-          </div></div>
-        </li><li class="dl-step flex gap-4">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-theme-card-03-hex flex items-center justify-center text-base font-semibold text-accent">3</div>
-          <div class="min-w-0 grow"><h4 class="mb-1.5">Start it</h4><div x-data="{c:false}" class="relative mb-4">
-            <pre x-ref="t" class="dl-code rounded-lg border border-theme-border-01 bg-theme-bg p-4 pr-24 leading-relaxed font-mono overflow-x-auto whitespace-pre-wrap break-all"><code>bun src/server/browser-server.js</code></pre>
-            <button type="button" @click="navigator.clipboard &amp;&amp; navigator.clipboard.writeText($refs.t.innerText.trim()).then(()=>{c=true;setTimeout(()=>c=false,1600)})" class="absolute top-2.5 right-2.5 text-xs px-2.5 py-1 rounded-full border border-theme-border-01 bg-theme-card-hex text-theme-text-sec hover:text-theme-text cursor-pointer" x-text="c ? 'Copied' : 'Copy'">Copy</button>
-          </div><p class="text-base text-theme-text-sec leading-relaxed mb-3">Open the address it prints, usually <span class="font-mono text-sm">http://127.0.0.1:8790</span>.</p></div>
-        </li><li class="dl-step flex gap-4">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-theme-card-03-hex flex items-center justify-center text-base font-semibold text-accent">4</div>
-          <div class="min-w-0 grow"><h4 class="mb-1.5">Install it as an app</h4><p class="text-base text-theme-text-sec leading-relaxed mb-3">In Chrome or Edge use the Install icon in the address bar, then open Settings, link a model, and say hello.</p></div>
-        </li></ol>
-    </div>
-  </div>
-</section>
-
-<section id="extension" class="px-g2 py-14 md:py-28 bg-theme-card text-theme-text text-theme-text scroll-mt-16">
-  <div class="w-full mx-auto max-w-[1200px] px-g2 flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
-    <div class="w-full lg:w-5/12 lg:sticky lg:top-24">
-      <div class="text-sm font-medium text-accent mb-3">Part 2 of 3</div>
-      <h2 class="dl-title tracking-tight text-balance mb-5">The Chrome extension</h2>
-      <div class="dl-lead text-theme-text-sec text-pretty mb-5">Zod Browser puts a chat beside any page and lets the agent use your own Chrome: tabs, pages and forms, logged in as you. It works with the app and the daemon, and is made for Chrome 116 or newer.</div>
-      <div class="dl-meta text-theme-text-sec mb-8">Open source (MIT). <a class="text-accent underline" rel="noopener" href="https://github.com/zodagent/zod-browser-extension">zodagent/zod-browser-extension</a></div>
-      <div class="flex flex-wrap gap-3"><a class="dl-btn" href="https://github.com/zodagent/zod-browser-extension/releases/latest">Download the extension</a><a class="dl-btn dl-btn-2" href="/resources/docs/extension">Extension docs</a></div>
-    </div>
-    <div class="w-full lg:w-7/12 rounded-lg bg-theme-card-hex border border-theme-border-01 p-6 md:p-10">
-      <ol class="list-none p-0 m-0 space-y-9 text-theme-text-sec"><li class="dl-step flex gap-4">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-theme-card-03-hex flex items-center justify-center text-base font-semibold text-accent">1</div>
-          <div class="min-w-0 grow"><h4 class="mb-1.5">Download it</h4><p class="text-base text-theme-text-sec leading-relaxed mb-3">Get the zip from the latest release and unzip it.</p></div>
-        </li><li class="dl-step flex gap-4">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-theme-card-03-hex flex items-center justify-center text-base font-semibold text-accent">2</div>
-          <div class="min-w-0 grow"><h4 class="mb-1.5">Load it in Chrome</h4><p class="text-base text-theme-text-sec leading-relaxed mb-3">Open <span class="font-mono text-sm">chrome://extensions</span>, switch on <strong class="text-theme-text">Developer mode</strong>, press <strong class="text-theme-text">Load unpacked</strong> and choose the unzipped folder.</p></div>
-        </li><li class="dl-step flex gap-4">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-theme-card-03-hex flex items-center justify-center text-base font-semibold text-accent">3</div>
-          <div class="min-w-0 grow"><h4 class="mb-1.5">That is all</h4><p class="text-base text-theme-text-sec leading-relaxed mb-3">It finds the Zod app or the daemon on this computer by itself within seconds, and the icon shows <strong class="text-theme-text">ON</strong>.</p></div>
-        </li></ol>
-    </div>
-  </div>
-</section>
-
-<section id="daemon" class="px-g2 py-14 md:py-28 bg-theme-bg text-theme-text scroll-mt-16">
-  <div class="w-full mx-auto max-w-[1200px] px-g2 flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
-    <div class="w-full lg:w-5/12 lg:sticky lg:top-24">
-      <div class="text-sm font-medium text-accent mb-3">Part 3 of 3</div>
-      <h2 class="dl-title tracking-tight text-balance mb-5">The daemon</h2>
-      <div class="dl-lead text-theme-text-sec text-pretty mb-5">A small program for your computer or a server: a command line, an MCP server, your browser, your files and a terminal, and JavaScript routines on a schedule. One file of about 7 MB with nothing else to install.</div>
-      <div class="dl-meta text-theme-text-sec mb-8">Open source (MIT). Early release, tested on Linux; the macOS and Windows builds are published but not yet run by us. <a class="text-accent underline" rel="noopener" href="https://github.com/zodagent/zod-daemon">zodagent/zod-daemon</a></div>
-      <div class="flex flex-wrap gap-3"><a class="dl-btn" href="/resources/docs/daemon">Daemon docs</a><a class="dl-btn dl-btn-2" href="https://github.com/zodagent/zod-daemon/releases">All downloads</a></div>
-    </div>
-    <div class="w-full lg:w-7/12 rounded-lg bg-theme-card-hex border border-theme-border-01 p-6 md:p-10">
-      <ol class="list-none p-0 m-0 space-y-9 text-theme-text-sec"><li class="dl-step flex gap-4">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-theme-card-03-hex flex items-center justify-center text-base font-semibold text-accent">1</div>
-          <div class="min-w-0 grow"><h4 class="mb-1.5">Install it</h4><p class="text-sm text-theme-text-sec mb-1.5">Linux and macOS</p><div x-data="{c:false}" class="relative mb-4">
-            <pre x-ref="t" class="dl-code rounded-lg border border-theme-border-01 bg-theme-bg p-4 pr-24 leading-relaxed font-mono overflow-x-auto whitespace-pre-wrap break-all"><code>curl -fsSL https://github.com/zodagent/zod-daemon/releases/latest/download/install.sh | sh</code></pre>
-            <button type="button" @click="navigator.clipboard &amp;&amp; navigator.clipboard.writeText($refs.t.innerText.trim()).then(()=>{c=true;setTimeout(()=>c=false,1600)})" class="absolute top-2.5 right-2.5 text-xs px-2.5 py-1 rounded-full border border-theme-border-01 bg-theme-card-hex text-theme-text-sec hover:text-theme-text cursor-pointer" x-text="c ? 'Copied' : 'Copy'">Copy</button>
-          </div><p class="text-sm text-theme-text-sec mb-1.5">Windows (PowerShell)</p><div x-data="{c:false}" class="relative mb-4">
-            <pre x-ref="t" class="dl-code rounded-lg border border-theme-border-01 bg-theme-bg p-4 pr-24 leading-relaxed font-mono overflow-x-auto whitespace-pre-wrap break-all"><code>irm https://github.com/zodagent/zod-daemon/releases/latest/download/install.ps1 | iex</code></pre>
-            <button type="button" @click="navigator.clipboard &amp;&amp; navigator.clipboard.writeText($refs.t.innerText.trim()).then(()=>{c=true;setTimeout(()=>c=false,1600)})" class="absolute top-2.5 right-2.5 text-xs px-2.5 py-1 rounded-full border border-theme-border-01 bg-theme-card-hex text-theme-text-sec hover:text-theme-text cursor-pointer" x-text="c ? 'Copied' : 'Copy'">Copy</button>
-          </div><p class="text-base text-theme-text-sec leading-relaxed mb-3">It checks the download against its checksum, sets itself to start at login and starts.</p></div>
-        </li><li class="dl-step flex gap-4">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-theme-card-03-hex flex items-center justify-center text-base font-semibold text-accent">2</div>
-          <div class="min-w-0 grow"><h4 class="mb-1.5">Check it</h4><div x-data="{c:false}" class="relative mb-4">
-            <pre x-ref="t" class="dl-code rounded-lg border border-theme-border-01 bg-theme-bg p-4 pr-24 leading-relaxed font-mono overflow-x-auto whitespace-pre-wrap break-all"><code>zod-daemon status</code></pre>
-            <button type="button" @click="navigator.clipboard &amp;&amp; navigator.clipboard.writeText($refs.t.innerText.trim()).then(()=>{c=true;setTimeout(()=>c=false,1600)})" class="absolute top-2.5 right-2.5 text-xs px-2.5 py-1 rounded-full border border-theme-border-01 bg-theme-card-hex text-theme-text-sec hover:text-theme-text cursor-pointer" x-text="c ? 'Copied' : 'Copy'">Copy</button>
-          </div></div>
-        </li><li class="dl-step flex gap-4">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-theme-card-03-hex flex items-center justify-center text-base font-semibold text-accent">3</div>
-          <div class="min-w-0 grow"><h4 class="mb-1.5">Or run it in Docker on a server</h4><div x-data="{c:false}" class="relative mb-4">
-            <pre x-ref="t" class="dl-code rounded-lg border border-theme-border-01 bg-theme-bg p-4 pr-24 leading-relaxed font-mono overflow-x-auto whitespace-pre-wrap break-all"><code>git clone https://github.com/zodagent/zod-daemon &amp;&amp; cd zod-daemon
-export ZOD_DAEMON_TOKEN=$(openssl rand -hex 24)
-docker compose up -d</code></pre>
-            <button type="button" @click="navigator.clipboard &amp;&amp; navigator.clipboard.writeText($refs.t.innerText.trim()).then(()=>{c=true;setTimeout(()=>c=false,1600)})" class="absolute top-2.5 right-2.5 text-xs px-2.5 py-1 rounded-full border border-theme-border-01 bg-theme-card-hex text-theme-text-sec hover:text-theme-text cursor-pointer" x-text="c ? 'Copied' : 'Copy'">Copy</button>
-          </div><p class="text-base text-theme-text-sec leading-relaxed mb-3">Put TLS in front before it leaves your network. Files and shell tools are off on a server until you switch them on.</p></div>
-        </li></ol>
-    </div>
-  </div>
-</section>
-
-<!-- The retired desktop installers -->
-<section class="px-g2 py-10 bg-theme-card text-theme-text">
+<!-- The three parts: read from each repository's latest release -->
+<section id="download" class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text scroll-mt-20">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
-    <p class="text-sm text-theme-text-sec max-w-3xl">The earlier desktop installers (macOS, Windows, Linux) are retired and no longer offered here. Older builds stay on <a class="text-accent underline" rel="noopener" href="https://github.com/zodagent/zod-releases/releases">GitHub</a>.</p>
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Download Zod</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">
+        <span x-show="version" x-cloak>Latest daemon <span x-text="version"></span><span x-show="date"> &middot; <span x-text="date"></span></span>. </span>Each part has its own repository and its own releases.
+      </p>
+    </div>
+
+    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-3 items-stretch">
+      <template x-for="it in items" :key="it.id">
+        <div class="bg-theme-card-hex rounded-lg p-6 md:p-8 flex flex-col">
+          <h3 class="text-lg font-semibold tracking-tight leading-snug mb-v0.5" x-text="it.name"></h3>
+          <p class="text-sm text-theme-text-sec leading-relaxed mb-v1 md:min-h-[10.5rem]" x-text="it.note"></p>
+          <div class="flex flex-col gap-3 mb-v1">
+            <template x-for="v in it.variants" :key="v.label">
+              <div>
+                <a :href="v.url" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg"><span x-text="v.label"></span><span class="opacity-70" x-text="v.size"></span></a>
+                <p class="text-xs text-theme-text-sec mt-2 break-all" x-text="v.meta"></p>
+              </div>
+            </template>
+          </div>
+          <template x-for="c in (it.code || [])" :key="c.label">
+            <div x-data="{ done: false }" class="mb-v1">
+              <div class="flex items-center justify-between mb-1.5">
+                <p class="text-xs text-theme-text-sec" x-text="c.label"></p>
+                <button type="button" class="text-xs text-accent cursor-pointer" @click="navigator.clipboard && navigator.clipboard.writeText(c.text).then(() => { done = true; setTimeout(() => done = false, 1600) })" x-text="done ? 'Copied' : 'Copy'">Copy</button>
+              </div>
+              <pre class="rounded-md border border-theme-border-02 bg-theme-card-hex p-3 text-xs font-mono leading-relaxed overflow-x-auto whitespace-pre-wrap break-all" x-text="c.text"></pre>
+            </div>
+          </template>
+          <p class="text-xs text-theme-text-sec leading-relaxed grow" x-text="it.foot"></p>
+          <p x-show="it.docs" x-cloak class="text-sm mt-v1"><a class="text-accent underline" :href="it.docs">Read the daemon docs</a></p>
+        </div>
+      </template>
+    </div>
+
+    <p class="text-xs text-theme-text-sec mt-g1.5 max-w-prose">The earlier desktop installers are retired and no longer offered; older builds stay on <a class="text-accent underline" href="https://github.com/zodagent/zod-releases/releases" rel="noopener">GitHub</a>. Sources: <a class="text-accent underline" href="https://github.com/zodagent/zod-pwa" rel="noopener">zod-pwa</a>, <a class="text-accent underline" href="https://github.com/zodagent/zod-browser-extension" rel="noopener">zod-browser-extension</a> and <a class="text-accent underline" href="https://github.com/zodagent/zod-daemon" rel="noopener">zod-daemon</a>.</p>
   </div>
 </section>
+</div>
 
 <!-- First run -->
-<section class="px-g2 py-14 md:py-24 bg-theme-bg text-theme-text">
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="text-left mb-v2">
-      <h2 class="text-3xl md:text-5xl font-normal tracking-tight leading-[1.1] text-balance">Your first run</h2>
-      <p class="text-lg text-theme-text-sec text-pretty mt-v0.5">Getting started takes a few minutes.</p>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug text-balance">Your first run</h2>
+      <p class="text-base text-theme-text-sec text-pretty mt-v0.5">Getting started takes a few minutes.</p>
     </div>
     <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-3 items-stretch">
-      <div class="bg-theme-card-hex border border-theme-border-01 rounded-lg p-6 md:p-8 flex flex-col">
-        <h3 class="text-lg font-semibold mb-v0.5">1. Start the app</h3>
-        <p class="text-base text-theme-text-sec leading-relaxed">Follow part 1 above, then add the extension and the daemon when you want them. Prefer help? Book a demo and we will set it up with you.</p>
+      <div class="bg-theme-bg border border-theme-border-01 rounded-lg p-6 md:p-8 flex flex-col">
+        
+        <h3 class="text-base font-semibold mb-v0.5">1. Start the app</h3>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Follow the first column above, then add the extension and the daemon when you want them. Prefer help? Book a demo and we will set it up with you.</p>
       </div>
-      <div class="bg-theme-card-hex border border-theme-border-01 rounded-lg p-6 md:p-8 flex flex-col">
-        <h3 class="text-lg font-semibold mb-v0.5">2. Link a model</h3>
-        <p class="text-base text-theme-text-sec leading-relaxed">Open Settings, then Model provider, add an OpenAI-compatible API (OpenAI, OpenRouter, Ollama, LM Studio and more), press Test connection and pick a model.</p>
+      <div class="bg-theme-bg border border-theme-border-01 rounded-lg p-6 md:p-8 flex flex-col">
+        
+        <h3 class="text-base font-semibold mb-v0.5">2. Link a model</h3>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Open Settings, then Model provider, add an OpenAI-compatible API (OpenAI, OpenRouter, Ollama, LM Studio and more), press Test connection and pick a model.</p>
       </div>
-      <div class="bg-theme-card-hex border border-theme-border-01 rounded-lg p-6 md:p-8 flex flex-col">
-        <h3 class="text-lg font-semibold mb-v0.5">3. Chat, then make it yours</h3>
-        <p class="text-base text-theme-text-sec leading-relaxed">Start on Home. Ask for something, make a routine, say &ldquo;remember that&hellip;&rdquo;.</p>
+      <div class="bg-theme-bg border border-theme-border-01 rounded-lg p-6 md:p-8 flex flex-col">
+        
+        <h3 class="text-base font-semibold mb-v0.5">3. Chat, then make it yours</h3>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Start on Home. Ask for something, make a routine, say &ldquo;remember that&hellip;&rdquo;.</p>
       </div>
     </div>
-    <div class="mt-v2">
-      <a class="dl-btn" href="/resources/docs/getting-started">Read the quickstart</a>
+    <div class="text-center mt-v2">
+      <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/resources/docs/getting-started">Read the quickstart</a>
     </div>
   </div>
 </section>
 
 <!-- Final CTA -->
-<section class="px-g2 bg-theme-card text-theme-text py-20 md:py-40">
+<section class="px-g2 bg-theme-bg text-theme-text py-20 md:py-40">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="text-center mx-auto max-w-prose-medium-wide">
       <h2 class="text-4xl md:text-7xl font-normal tracking-tighter text-balance mx-auto mb-v2">Make it yours.</h2>
       <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-2xl mx-auto">Link a model and your agent is ready, on your computer. Scan a code in Settings to open it on your phone too.</p>
       <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 items-stretch sm:items-center max-w-xs sm:max-w-none mx-auto">
-        <a class="dl-btn" href="/book-a-demo">Book a demo</a>
-        <a class="dl-btn dl-btn-2" href="#app">Get Zod</a>
+        <div>
+          <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/book-a-demo">Book a demo</a>
+        </div>
+        <div><a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex" href="#download">Get Zod</a></div>
       </div>
     </div>
   </div>
