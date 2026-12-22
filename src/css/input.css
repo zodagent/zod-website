@@ -553,3 +553,9 @@ main section .px-g2 { padding-left: 0; padding-right: 0; }
 
 /* menus: plain words on the page's own background, in both colour modes */
 .nav-row:hover { background: color-mix(in srgb, var(--color-theme-text) 7%, transparent); }
+
+/* docs: the same box as the main bar, so the logo, the sidebar and the article start on one edge */
+main > .max-w-\[1200px\].px-g2 { padding-left: 0; padding-right: 0; }
+main > .max-w-\[1200px\] > .max-w-\[1280px\] { max-width: 1200px; }
+main aside a.bg-theme-card-hex { background: color-mix(in srgb, var(--color-theme-text) 7%, transparent); box-shadow: inset 2px 0 0 var(--color-accent); }
+main aside a { transition: background-color .15s ease, color .15s ease; }
