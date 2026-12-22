@@ -29,6 +29,13 @@ src/
   assets/                 -- fonts, images, logos
 ```
 
+## Screenshots
+
+The full-width screens (`src/assets/images/screens/v3/*.webp`, shown on /product/features under "The whole app") are real 1920x1080 captures of the app, each on a
+different wallpaper and colour theme, with the sidebar open. The originals are kept outside the repo in `~/Pictures/zod-screenshots/` (`<name>.png`, plus the
+untouched `raw-<name>.jpg`). Retake one by driving the app on a throwaway port, waiting until two frames 2.5 s apart are identical (a screen caught mid-animation
+looks like a fade), and cropping the browser frame off.
+
 ## Build
 
 ```bash

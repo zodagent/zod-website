@@ -31,7 +31,7 @@
 <section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text" id="local-first">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
     <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Local-first architecture</h2>
-    <p class="text-sm text-theme-text-sec leading-relaxed">Zod is a local-first application. There is no Zod server that holds your work. Chats, routines, connectors, provider configuration and preferences are saved in files on your computer, in the data folder of each vault (by default <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">~/.zodagent</code> ). Closing the app never sends your data anywhere. You sign in with a Zod account, which is held by an account service and also carries Teams; it holds your account details and Teams data, never your workspace.</p>
+    <p class="text-sm text-theme-text-sec leading-relaxed">Zod is a local-first application. There is no Zod server that holds your work. Chats, routines, connectors, provider configuration and preferences are saved in files on your computer, in the data folder of each folder (by default <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">~/.zodagent</code> ). Closing the app never sends your data anywhere. You sign in with a Zod account, which is held by an account service and also carries Teams; it holds your account details and Teams data, never your workspace.</p>
   </div>
 </section>
 
@@ -42,7 +42,7 @@
     <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-1 mb-v1">
       <li>While the sign-in screen is up, nothing behind it can be reached: the app is inert and no shortcut, menu or search opens anything.</li>
       <li>Passwords are handled by the account service and are never stored on your device. Teams uses row-level rules on the account service so you can only read your own connections, groups and messages.</li>
-      <li>Zod only listens on your own computer. <strong>Phone access</strong> in Settings opens one private address for your phone, protected by a one-time key carried in a QR code. A phone can read the app and chat; it cannot change settings, run tools, read files, use vaults or use Teams. It switches itself off after 30 minutes without use, and whenever you turn it off.</li>
+      <li>Zod only listens on your own computer. <strong>Phone access</strong> in Settings opens one private address for your phone, protected by a one-time key carried in a QR code. A phone can read the app and chat; it cannot change settings, run tools, read files, use folders or use Teams. It switches itself off after 30 minutes without use, and whenever you turn it off.</li>
       <li>The local server refuses web pages that are not Zod, so a site open in your browser cannot drive the app.</li>
       <li>Updates are signed. An installed app runs downloaded code only when its checksum and its signature match the release key, and a snapshot of your data is taken before an update changes the database, then put back automatically if the update fails to start.</li>
     </ul>
@@ -56,8 +56,8 @@
     <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-1">
       <li>All workspace data lives on your device and stays on your device.</li>
       <li>We do not collect, store, or process your conversations or configuration.</li>
-      <li>You can back up a whole vault from Settings &rarr; Backup and restore it later. A backup never contains API keys, tokens or passwords.</li>
-      <li>Deleting the vault folder (or uninstalling the app together with its data) removes your workspace.</li>
+      <li>You can back up a whole folder from Settings &rarr; Backup and restore it later. A backup never contains API keys, tokens or passwords.</li>
+      <li>Deleting the folder folder (or uninstalling the app together with its data) removes your workspace.</li>
     </ul>
   </div>
 </section>

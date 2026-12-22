@@ -43,10 +43,17 @@ Beta, available by invitation. Proprietary (the repository currently carries MIT
   `/its-name` runs a routine. `@[Title]` hands Zod a routine, connector, agent or chat.
 - **Operations and the system builder.** One screen over the append-only event ledger (events, entities, resources, obligations, plans,
   attention, system designs). The builder surveys what exists, writes a design, builds it in stages, verifies it and records what happened.
-- **Vaults.** Separate workspaces (title bar switcher), each with its own chats, settings, routines, agents and look.
+- **Folders are vaults.** There is no vault switcher any more: each folder you work in is its own vault, with its own chats, settings (including wallpaper and colour theme, in `<folder>/.zod/settings.json`) and look, and the sidebar groups chats by folder.
 - **Messaging.** A gateway pairs chat apps so a routine's result can be sent to a person.
 - **Chrome extension (Zod Browser).** A side panel with a chat, the whole app one click away, a small Zod tab on every website and, with
   Browser control on, an agent that can use your tabs. It pairs with the desktop app by itself.
+- **Look.** Eighteen colour themes (each one a sentence: "calm forest at night"), or the colours of the wallpaper; a wallpaper library of hundreds of
+  pictures or a description; light, dark or automatic; seven languages, with right-to-left text (Arabic, Hebrew, Persian, Urdu) read in order and the whole
+  window mirrored. Settings is a panel of tiles by what they do (Theme, Chat, Wallpaper, Language, Your browser, You and the agent, Model, Decision model, Git backup).
+- **Other agents (MCP).** Zod is an MCP server at `/mcp`. Reads are free. Changes need Settings > Your browser > "Let other agents change things" (off by
+  default, only the person can switch it on) and a local caller. With Auto also on, a local client's change runs without a card; the person-only settings
+  (Browser control, Auto, model addresses and this switch) always ask. The Chrome extension (1.12+) connects to the app and, at the same time, to a small
+  bridge (`extension/bridge/zod-browser-bridge.mjs`) that gives Claude Code the same browser tools.
 - **Safety.** Browser control, remote control of this computer and terminal access are tools you switch on on purpose; each action asks first
   unless Auto is on. Keys stay on this computer and are sent only to the provider address.
 
@@ -60,7 +67,7 @@ Beta, available by invitation. Proprietary (the repository currently carries MIT
 
 ## Stack and layout
 
-Plain JS (ESM) on Bun. Server: Bun.serve (SPA, `/api/*`, `/mcp`, the chat WebSocket), SQLite, pi-durable for the agent. Client: Alpine.js with
+Plain JS (ESM) on Bun. Server: Bun.serve (SPA, `/api/*`, `/mcp`, the chat WebSocket); data is plain files under `~/.zodagent` (no database); pi-durable for the agent. Client: Alpine.js with
 Tailwind and DaisyUI. Desktop: Electrobun. Tests: `bun test tests/unit` (900+, no network, no model) and browser tests in Chrome.
 Quality gates: Biome (lint and format), knip (dead code), a file-size ratchet and a type-check ratchet, in CI and pre-commit.
 Key folders: `src/server/<part>/` and `src/client/<part>/` for each part, `src/shared/` for code both sides import, `extension/chrome/` for
@@ -69,4 +76,4 @@ the extension.
 ## Positioning (for copy)
 
 A local-first agent workspace: chat, search, routines and connectors in one app, on your computer, with any model, on your computer.
-Honest limits: a beta; the model must be linked for chat; Books is not bundled; some screenshots on the site predate the latest changes.
+Honest limits: a beta; the model must be linked for chat; Books is not bundled; the screenshots in `src/assets/images/screens/v3` are full-width (1920x1080) captures of version 3.3 with the sidebar open; older ones in `screens/` predate it.

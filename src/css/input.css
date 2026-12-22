@@ -358,3 +358,9 @@ img[data-wallpaper] { animation: wall-drift 26s ease-in-out infinite alternate; 
 
 /* the label that names the feature a screenshot shows */
 .ui-label { position: absolute; left: 14px; top: 12px; z-index: 6; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1.4; color: #fff; background: rgba(12, 12, 12, 0.72); border: 1px solid rgba(255, 255, 255, 0.16); backdrop-filter: blur(6px); pointer-events: none; }
+
+/* tour-frame-fill: the tour frames are full-width screenshots of the app and fill the stage */
+[data-slide-shot] img.tour-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+/* the stage is exactly 16:9, so a screenshot is shown whole, never cropped */
+.relative:has(> [data-slide-shot]) { aspect-ratio: 16 / 9; }
+.relative:has(> [data-slide-shot]) > img { display: none; }
