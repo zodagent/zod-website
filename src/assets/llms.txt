@@ -1,0 +1,17 @@
+# Zod
+
+> Zod is an open source (MIT), local-first AI agent workspace that runs in your browser: a privacy-friendly ChatGPT alternative with MCP tools, notes between chats, background agents and scheduled routines. No server and no account; bring any OpenAI-compatible model (OpenRouter, OpenAI, Ollama, LM Studio).
+
+## Use it
+- [Open the web app](https://zodagent.github.io/zod-pwa/): runs in the browser, installable as an app
+- [Download the daemon and the Chrome extension](https://www.zodagent.com/resources/download): files, a terminal, routines, MCP server, your own Chrome
+
+## Learn
+- [Docs](https://www.zodagent.com/resources/docs)
+- [The daemon (MCP server, routines, connectors)](https://www.zodagent.com/resources/docs/daemon)
+- [Chrome extension](https://www.zodagent.com/resources/docs/extension)
+
+## Source (MIT)
+- [App](https://github.com/zodagent/zod-pwa)
+- [Daemon](https://github.com/zodagent/zod-daemon)
+- [Chrome extension](https://github.com/zodagent/zod-browser-extension)
