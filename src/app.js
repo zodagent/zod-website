@@ -140,7 +140,7 @@ Alpine.data('download', () => ({
         { label: 'Windows (PowerShell)', text: 'irm https://github.com/zodagent/zod-daemon/releases/latest/download/install.ps1 | iex' },
         { label: 'Docker, on a server', text: 'git clone https://github.com/zodagent/zod-daemon && cd zod-daemon\nexport ZOD_DAEMON_TOKEN=$(openssl rand -hex 24)\ndocker compose up -d' },
       ],
-      foot: 'The macOS and Windows builds are published but not yet run by us, and the downloads are not signed, so expect a warning on first run.',
+      foot: 'It updates itself (only with releases signed by the owner) and installs the extension for you. The macOS and Windows builds are published but not yet run by us, and are not signed for the operating system, so expect a warning on first run.',
       docs: '/resources/docs/daemon' },
   ],
   async init() {
