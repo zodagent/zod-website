@@ -15,7 +15,7 @@
     draw()
     if (!still) setInterval(() => { if (document.hidden) return; this.spin = F[++this.k % 10]; draw() }, 80)
   } }"> 
-  <div class="grid lg:grid-cols-[minmax(380px,4fr)_8fr] items-center gap-0 p-2 min-h-screen">
+  <div class="grid lg:grid-cols-[minmax(380px,4fr)_8fr] items-center gap-0 p-2">
     <div class="flex flex-col justify-center px-6 lg:px-12 py-14 lg:py-0 order-2 lg:order-1">
       <div class="max-w-md">
         <svg id="hero-logo" class="h-8 w-auto text-accent mb-8" xmlns="http://www.w3.org/2000/svg" viewBox="4.0365 3.7214 478 174.3693" aria-label="Zod" role="img"><!-- @import "../partials/logo.html" --></svg>
@@ -32,7 +32,7 @@
         
       </div>
     </div>
-    <div class="relative order-1 lg:order-2 aspect-video overflow-hidden rounded-xl bg-theme-card-hex">
+    <div class="relative order-1 lg:order-2 aspect-[16/11.7] overflow-hidden rounded-xl bg-theme-card-hex">
       <template x-for="(sh, n) in shots" :key="sh"><img :src="'/images/screens/v3/' + sh + '.webp'" :alt="caps[n] + ': a screenshot of Zod'" class="absolute inset-0 w-full h-full object-cover object-left transition-opacity duration-1000" :class="i === n ? 'opacity-100' : 'opacity-0'" :fetchpriority="n === 0 ? 'high' : 'low'"/></template>
     </div>
   </div>

@@ -455,8 +455,8 @@ main :is(a, article)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .round
 
 /* ===== one rhythm, both axes =====
    every section the same height of air above and below, every page header centred on the page's middle line, every grid in equal columns */
-main section { padding-top: 6rem !important; padding-bottom: 6rem !important; }
-main > section:first-child, main section:first-of-type { padding-top: 5rem !important; }
+main section { padding-top: 5rem !important; padding-bottom: 5rem !important; }
+main > section:first-child, main section:first-of-type { padding-top: 4rem !important; }
 main section .grid { align-items: stretch; }
 main section .grid > * { min-width: 0; }
 
@@ -520,3 +520,10 @@ main input[type="search"].pl-10 { padding-left: 1.75rem !important; }
 .pn-row.is-on .pn-t { color: var(--color-theme-text); }
 .pn-n { font-size: 11.5px; color: var(--color-theme-text-tertiary); font-family: var(--font-mono); }
 @media (prefers-reduced-motion: reduce) { .pn { transition: none; } }
+
+/* a heading with a group of blocks beside it: the heading sits at the top of its column (not floating in the middle), in the same order on every screen */
+main section h1 { margin-top: 0 !important; }
+main section .flex-col-reverse.lg\:flex-row:has(.grid) { flex-direction: column; }
+@media (min-width: 1024px) { main section .flex-col-reverse.lg\:flex-row:has(.grid) { flex-direction: row; align-items: flex-start; } }
+main section [class*="lg:flex-row-reverse"]:has(.grid) { flex-direction: column; }
+@media (min-width: 1024px) { main section [class*="lg:flex-row-reverse"]:has(.grid) { flex-direction: row; align-items: flex-start; } }
