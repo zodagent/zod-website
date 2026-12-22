@@ -64,6 +64,39 @@ const htmlPartialsPlugin = {
   }
 }
 
+
+// Per page: its own title card, description and canonical address (src/seo.json holds the words); a page that is only a pitch deck is kept out of search.
+const seoWords = JSON.parse(readFileSync(resolve(__dirname, 'src/seo.json'), 'utf-8'))
+const SITE = 'https://www.zodagent.com'
+const attr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+const seoPlugin = {
+  name: 'zod-seo',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html, ctx) {
+      const rel = ctx.filename ? ctx.filename.slice(pagesDir.length).replace(/\\/g, '/') : '/index.html'
+      const path = rel.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '') || '/'
+      const words = seoWords[path] || {}
+      let out = html
+      if (words.title) out = out.replace(/<title>[^<]*<\/title>/, `<title>${attr(words.title)}</title>`)
+      const title = (out.match(/<title>([^<]*)<\/title>/) || [])[1]
+      const set = (re, tag) => (out = re.test(out) ? out.replace(re, tag) : out)
+      if (title && path !== '/') {
+        set(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${attr(title)}" />`)
+        set(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${attr(title)}" />`)
+      }
+      if (words.description) {
+        set(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${attr(words.description)}" />`)
+        set(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${attr(words.description)}" />`)
+        set(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${attr(words.description)}" />`)
+      }
+      const extra = [`<link rel="canonical" href="${SITE}${path === '/' ? '/' : path}" />`, `<meta property="og:url" content="${SITE}${path === '/' ? '/' : path}" />`]
+      if (path.startsWith('/company/investors')) extra.push('<meta name="robots" content="noindex" />')
+      return out.replace('</head>', `${extra.join('\n')}\n</head>`)
+    },
+  },
+}
+
 const pages = {
   index: 'index.html',
   'contact-sales': 'contact-sales.html',
@@ -71,7 +104,6 @@ const pages = {
   product: 'product/index.html',
   'product-web': 'product/web.html',
   'product-extension': 'product/extension.html',
-  'product-desktop': 'product/desktop.html',
   'product-features': 'product/features.html',
   'book-a-demo': 'book-a-demo.html',
   'product-enterprise': 'product/enterprise.html',
@@ -96,7 +128,6 @@ const pages = {
   'docs-extension': 'resources/docs/extension.html',
   'docs-daemon': 'resources/docs/daemon.html',
   'docs-vaults': 'resources/docs/vaults.html',
-  'docs-phone': 'resources/docs/phone.html',
   'docs-shortcuts': 'resources/docs/shortcuts.html',
   'docs-troubleshooting': 'resources/docs/troubleshooting.html',
   help: 'resources/help.html',
@@ -145,6 +176,7 @@ const pages = {
 export default defineConfig({
   plugins: [
     htmlPartialsPlugin,
+    seoPlugin,
     tailwindcss()
   ],
   appType: 'mpa',

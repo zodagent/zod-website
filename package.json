@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp -r dist/src/pages/* dist/ && rm -rf dist/src",
+    "build": "node scripts/sitemap.mjs && vite build && cp -r dist/src/pages/* dist/ && rm -rf dist/src",
     "preview": "vite preview",
     "serve": "node scripts/preview.mjs 4173"
   },

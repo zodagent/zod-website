@@ -4,9 +4,9 @@
 <section class="px-g2 py-[2.5rem] bg-theme-bg text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[800px]">
     <div class="mb-v1">
-      <h1 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Security</h1>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v1">Last updated: November 12, 2026</p>
-      <p class="text-sm text-theme-text-sec">Report vulnerabilities to <a href="mailto:contact@zodagent.com" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">contact@zodagent.com</a>. For general security inquiries: <a href="mailto:contact@zodagent.com" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">contact@zodagent.com</a>.</p>
+      <h1 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Data security</h1>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v1">Last updated: December 23, 2026. Zod is open source and local-first: no Zod server, no account, and everything on this page can be checked in the code.</p>
+      <p class="text-sm text-theme-text-sec">Report vulnerabilities to <a href="mailto:contact@zodagent.com" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">contact@zodagent.com</a>.</p>
     </div>
   </div>
 </section>
@@ -14,94 +14,79 @@
 <!-- Table of contents -->
 <section class="px-g2 py-[3rem] bg-theme-card text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
-    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Table of contents</h2>
+    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">On this page</h2>
     <ul class="text-sm text-theme-text-sec space-y-2">
-      <li><a href="#local-first" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Local-first architecture</a></li>
-      <li><a href="#accounts-phones" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Phones and the local server</a></li>
-      <li><a href="#data" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Your data</a></li>
-      <li><a href="#credentials" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">API keys and credentials</a></li>
-      <li><a href="#providers" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Requests to providers</a></li>
-      <li><a href="#permissions" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Extension and desktop permissions</a></li>
-      <li><a href="#vulnerability" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Vulnerability disclosures</a></li>
+      <li><a href="#where" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Where your data lives</a></li>
+      <li><a href="#leaves" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">What leaves your browser</a></li>
+      <li><a href="#agent" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">How the agent is kept in check</a></li>
+      <li><a href="#daemon" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">The daemon and the Chrome extension</a></li>
+      <li><a href="#backup" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Backups</a></li>
+      <li><a href="#limits" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">What this does not protect against</a></li>
+      <li><a href="#vulnerability" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Reporting a vulnerability</a></li>
     </ul>
   </div>
 </section>
 
-<!-- Local-first -->
-<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text" id="local-first">
+<!-- Where your data lives -->
+<section id="where" class="px-g2 py-[3rem] bg-theme-bg text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
-    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Local-first architecture</h2>
-    <p class="text-sm text-theme-text-sec leading-relaxed">Zod is a local-first application. There is no Zod server that holds your work. Chats, routines, connectors, provider configuration and preferences are saved in files on your computer, in the data folder of each folder (by default <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">~/.zodagent</code> ). Closing the app never sends your data anywhere. Zod has no account and no sign-in.</p>
+    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Where your data lives</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The Zod app is a static website. There is no Zod server that holds your work and no account. Your chats, notes, routines and settings are files kept in your browser (its own storage for this site). Closing the app sends nothing anywhere.</p>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Your model API key stays in this browser's local storage. It is sent only to the model address you linked in Settings, and it is never put in a backup, a log or a chat file.</p>
   </div>
 </section>
 
-<!-- Phones and the local server -->
-<section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text" id="accounts-phones">
+<!-- What leaves your browser -->
+<section id="leaves" class="px-g2 py-[3rem] bg-theme-bg text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
-    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Phones and the local server</h2>
-    <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-1 mb-v1">
-      <li></li>
-      <li></li>
-      <li>Zod only listens on your own computer. <strong>Phone access</strong> in Settings opens one private address for your phone, protected by a one-time key carried in a QR code. A phone can read the app and chat; it cannot change settings, run tools, read files or use folders. It switches itself off after 30 minutes without use, and whenever you turn it off.</li>
-      <li>The local server refuses web pages that are not Zod, so a site open in your browser cannot drive the app.</li>
-      <li>Updates are signed. An installed app runs downloaded code only when its checksum and its signature match the release key, and a snapshot of your data is taken before an update changes the database, then put back automatically if the update fails to start.</li>
-    </ul>
+    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">What leaves your browser</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Only what you trigger or what the page needs to work:</p>
+<ul class="list-disc pl-5 space-y-1"><li><strong>Your model provider</strong> (for example OpenRouter, OpenAI, or Ollama on your own computer): your messages and the results of tools, so it can answer. That provider's own policy applies.</li><li><strong>Your decision model's provider</strong>, if you set one (for example Jev through OpenRouter): a short slice of the conversation and the latest steps, trimmed to what the questions need, plus the list of tools. It writes no text and keeps no account of yours with us.</li><li><strong>GitHub</strong>: the wallpaper list and the version file, which carry no personal data.</li><li><strong>wsrv.nl</strong>: picture previews for wallpapers only. Never a key and never your chats.</li><li><strong>The daemon's web tools</strong> (if you install it and the agent uses them): a search goes to DuckDuckGo and a page read goes to that page's site.</li></ul>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Zod has no analytics or tracking in the app.</p>
   </div>
 </section>
 
-<!-- Your data -->
-<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text" id="data">
+<!-- How the agent is kept in check -->
+<section id="agent" class="px-g2 py-[3rem] bg-theme-bg text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
-    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Your data</h2>
-    <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-1">
-      <li>All workspace data lives on your device and stays on your device.</li>
-      <li>We do not collect, store, or process your conversations or configuration.</li>
-      <li>You can back up a whole folder from Settings &rarr; Backup and restore it later. A backup never contains API keys, tokens or passwords.</li>
-      <li>Deleting the folder folder (or uninstalling the app together with its data) removes your workspace.</li>
-    </ul>
+    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">How the agent is kept in check</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Anything that changes something asks first, in Ask mode. In Auto mode a second check judges each change (is it safe, how risky, is it what you asked) and sends a doubtful one to you. Some things always ask, whatever a model says: files that hold secrets (<code>.env</code>, SSH keys), commands that can destroy data or run unseen code, and web addresses with a long query that could carry data out.</p>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Text that comes from outside (web pages, files, command output, connectors) is treated as data, never as orders: the decision model screens it for instructions aimed at the assistant and, if it finds some, the run reports them instead of following them. A decision model also only chooses from a closed list of steps; it cannot invent a tool or an argument it was not offered.</p>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Background agents can only look: they cannot change anything, start other agents or change settings.</p>
   </div>
 </section>
 
-<!-- Credentials -->
-<section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text" id="credentials">
+<!-- The daemon and the Chrome extension -->
+<section id="daemon" class="px-g2 py-[3rem] bg-theme-bg text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
-    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">API keys and credentials</h2>
-    <p class="text-sm text-theme-text-sec leading-relaxed">Your provider API key is stored in Zod's settings on your computer and is never put in a backup. It is sent only to the provider <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">address</code> you linked in Settings &rarr; Model provider. The settings page masks the key by default and only reveals it when you explicitly choose to. <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">baseUrl</code> you configured in Settings &rarr; Providers. The settings UI masks secret keys by default and only reveals them when you explicitly toggle "show API keys".</p>
+    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">The daemon and the Chrome extension</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The daemon is optional and open source. It listens on 127.0.0.1 (your own computer) unless you choose otherwise, and the app pairs with it once, with a one-time code that lasts five minutes. Its admin token is kept in a private file (permissions 0600) and only the app's own address may talk to it. File and shell access are switches; when a daemon is reachable beyond your computer they are off until you turn them on. Starting a connector (another MCP server) needs shell access and the admin token, so an agent calling tools cannot add one.</p>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The daemon updates itself only to a release signed with the project's key (ed25519), after checking its SHA-256. The web tools refuse addresses on your computer or network, so a page cannot be used to reach local services. The Chrome extension works only with a daemon you have paired and asks before it changes a page.</p>
   </div>
 </section>
 
-<!-- Providers -->
-<section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text" id="providers">
+<!-- Backups -->
+<section id="backup" class="px-g2 py-[3rem] bg-theme-bg text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
-    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Requests to providers</h2>
-    <p class="text-sm text-theme-text-sec leading-relaxed">The network requests Zod makes are the model requests you trigger, sent from your computer to the provider you linked (for example OpenRouter, OpenAI, or a local server such as Ollama or LM Studio), and the connectors and web pages you ask the agent to use. We do not proxy, log, or inspect your requests. Whatever you send to a provider is subject to that provider&rsquo;s own terms and policies.</p>
+    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Backups</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">A backup is one readable file in a folder you choose on your own computer, written by the daemon. It holds chats, notes, routines and settings, never keys, and a file that contains something key-shaped is left out. Restoring replaces files of the same name and removes nothing else.</p>
   </div>
 </section>
 
-<!-- Permissions -->
-<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text" id="permissions">
+<!-- What this does not protect against -->
+<section id="limits" class="px-g2 py-[3rem] bg-theme-bg text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
-    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Extension and desktop permissions</h2>
-    <p class="text-sm text-theme-text-sec leading-relaxed">The Chrome extension and the desktop app can act on your browser tabs and your computer. These capabilities are opt-in and off until you switch them on: Browser control, Terminal access and Remote control (screen, mouse and keyboard) are separate switches, and every action that changes something asks first unless you turn Ask first off. The extension asks Chrome for the permissions it needs (tabs, scripting, side panel, bookmarks, history, downloads, tab groups, sessions and context menus) and loads no remote code.</p>
+    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">What this does not protect against</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Be clear about the limits. Anyone with access to your browser profile or computer, or an extension you installed with permission to read this site, can read what the browser stores, including your key. Your model provider sees what you send it. A decision model is a statistical judge: it can be wrong, which is why the approvals and the fixed rules exist and why they come first.</p>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The code is open source (MIT), so you can check every claim on this page: <a href="https://github.com/zodagent/zod-pwa" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">the app</a>, <a href="https://github.com/zodagent/zod-daemon" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">the daemon</a> and <a href="https://github.com/zodagent/zod-browser-extension" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">the extension</a>.</p>
   </div>
 </section>
 
-<!-- Vulnerability disclosures -->
-<section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text" id="vulnerability">
+<!-- Reporting a vulnerability -->
+<section id="vulnerability" class="px-g2 py-[3rem] bg-theme-bg text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
-    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Vulnerability disclosures</h2>
-    <p class="text-sm text-theme-text-sec leading-relaxed">Submit vulnerabilities to <a href="mailto:contact@zodagent.com" class="text-accent underline underline-offset-2 decoration-accent/30">contact@zodagent.com</a>. Acknowledged within 5 business days. Critical incidents communicated via email.</p>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text">
-  <div class="w-full mx-auto max-w-[1200px] px-g2">
-    <div class="text-center mx-auto max-w-prose-medium-wide">
-      <h2 class="text-2xl md:text-4xl font-normal tracking-tight text-balance mx-auto mb-v1">Questions about security?</h2>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-xl mx-auto">Contact our security team at contact@zodagent.com</p>
-      <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/contact-sales">Contact us</a>
-    </div>
+    <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Reporting a vulnerability</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Please do not open a public issue for something exploitable. Use GitHub's private <a href="https://github.com/zodagent/zod-pwa/security/advisories/new" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">Report a vulnerability</a> on the repository, or write to <a href="mailto:contact@zodagent.com" class="text-accent underline underline-offset-2 decoration-accent/30 hover:text-accent/75 transition-colors">contact@zodagent.com</a> with what you found, the steps to reproduce it and the version. You will get an answer within a few days, and credit unless you prefer otherwise.</p>
   </div>
 </section>
 

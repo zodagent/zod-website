@@ -1,0 +1,86 @@
+{
+  "/product": {
+    "title": "The Zod workspace: an open source AI agent you run in your browser",
+    "description": "Chat with an AI agent, search everything, run routines and connect MCP tools. Open source, local-first, works with any OpenAI-compatible model."
+  },
+  "/product/web": {
+    "title": "Zod in your browser: open source AI agent workspace, no server",
+    "description": "Run Zod in your browser: an open source AI agent workspace with no server and no account. Add the daemon for files, a terminal and scheduled routines."
+  },
+  "/product/extension": {
+    "title": "Zod Chrome extension: AI agent and browser automation in your own Chrome",
+    "description": "A side-panel AI chat and browser automation in your own logged-in Chrome, with MCP tools. Open source (MIT); it asks before it acts."
+  },
+  "/product/features": {
+    "title": "Zod features: AI agent, MCP connectors, routines, memory, background agents",
+    "description": "Everything in Zod: an agent that asks before it acts, MCP connectors, notes between chats, background agents, scheduled routines, one search bar and backups."
+  },
+  "/product/enterprise": {
+    "title": "Self-host Zod for your team: open source MCP server and AI agent toolkit",
+    "description": "Self-host the Zod daemon for your team: one Go binary or Docker image with an MCP server, scheduled routines and file and shell tools. Your data stays on your servers."
+  },
+  "/resources/download": {
+    "title": "Download Zod: web app, daemon (Linux, macOS, Windows, Docker) and Chrome extension",
+    "description": "Open the Zod web app or download the daemon and the Chrome extension. Linux, macOS, Windows and Docker. All open source under the MIT license."
+  },
+  "/resources/docs": {
+    "title": "Zod documentation: models, agent, routines, MCP connectors, daemon",
+    "description": "Learn Zod: link a model (OpenRouter, OpenAI, Ollama), use the agent, set up routines, add MCP connectors, and run the daemon and the Chrome extension."
+  },
+  "/resources/docs/getting-started": {
+    "title": "Get started with Zod: link a model and open your first chat",
+    "description": "Open Zod in your browser, link a model such as OpenRouter or Ollama, and start your first chat in a minute. No account needed."
+  },
+  "/resources/docs/model": {
+    "title": "Link a model to Zod: OpenRouter, OpenAI, Ollama, LM Studio",
+    "description": "How to link any OpenAI-compatible model to Zod, pick a chat model and an optional decision model, and test it."
+  },
+  "/resources/docs/daemon": {
+    "title": "Zod daemon: MCP server, routines, files and terminal in one Go binary",
+    "description": "The open source Zod daemon: an MCP server with browser, file and shell tools, MCP connectors, scheduled routines, signed self-updates and Docker."
+  },
+  "/resources/docs/extension": {
+    "title": "Zod Chrome extension docs: install, pair and use browser tools",
+    "description": "Install the Zod Chrome extension, pair it with the daemon and let the agent use your own Chrome. It asks before it changes a page."
+  },
+  "/resources/docs/connectors": {
+    "title": "MCP connectors in Zod: add MCP servers through the daemon",
+    "description": "Add MCP servers as connectors in Zod. The daemon starts them and the agent can use their tools, with approvals."
+  },
+  "/resources/docs/routines": {
+    "title": "Routines in Zod: AI tasks that run on a schedule",
+    "description": "Describe a job in a sentence and Zod runs it on a schedule through the daemon, even when the page is closed."
+  },
+  "/resources/docs/agents": {
+    "title": "The Zod agent: how it works and how it asks before it acts",
+    "description": "How Zod's agent works: a decision model chooses each step, a chat model writes the words, and anything that changes something asks first."
+  },
+  "/resources/docs/tools": {
+    "title": "Zod tools: browser, files, terminal, web search, memory and more",
+    "description": "The tools the Zod agent can use: browser, files, terminal, web search, memory, status, background agents and your own MCP connectors."
+  },
+  "/resources/docs/chat": {
+    "title": "Chatting with Zod: steps, approvals and answers you can act on",
+    "description": "How a Zod chat works: each step is shown, changes wait for your approval, and answers can be tables, forms and charts."
+  },
+  "/resources/docs/search": {
+    "title": "Search in Zod: one bar for chats, notes and settings",
+    "description": "Search everything in Zod from one bar: your chats, notes and settings."
+  },
+  "/resources/docs/troubleshooting": {
+    "title": "Zod troubleshooting: model, daemon and extension problems",
+    "description": "Fix common Zod problems: no model linked, a provider that blocks web pages, the daemon not pairing, the extension not connecting."
+  },
+  "/book-a-demo": {
+    "title": "Book a Zod demo: see the open source AI agent workspace",
+    "description": "Book a 30 minute demo of Zod, see the real app and get set up."
+  },
+  "/resources/changelog": {
+    "title": "Zod changelog: releases of the app, the daemon and the extension",
+    "description": "What changed in each release of Zod, the daemon and the Chrome extension."
+  },
+  "/legal/security": {
+    "title": "Zod data security: where your data lives and what the agent can do",
+    "description": "Where Zod keeps your data, what leaves your browser, how the agent is kept in check, how the daemon is secured, and how to report a vulnerability."
+  }
+}
