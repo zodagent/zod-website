@@ -4,8 +4,8 @@
 <section class="px-g2 py-[2.5rem] bg-theme-bg text-theme-text">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="text-left max-w-2xl">
-      <h1 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1 mt-v3">Enterprise &amp; self-hosted. Coming soon.</h1>
-      <p class="text-base text-theme-text-sec text-pretty mb-v1">Zod is local-first by design: there is no Zod cloud to sign up for and no data that has to leave your network. Running it on your own server for a team is coming soon. Today it runs as a desktop app and a Chrome extension on each person's computer.</p>
+      <h1 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1 mt-v3">Enterprise &amp; self-hosted.</h1>
+      <p class="text-base text-theme-text-sec text-pretty mb-v1">Zod is local-first by design: there is no Zod cloud to sign up for and no data that has to leave your network. You can already run the Zod daemon on your own servers with Docker. The full app for a team behind a login is coming soon; today the app runs on each person's computer, and installs from the browser as an app.</p>
     </div>
   </div>
 </section>
@@ -30,14 +30,14 @@
 <section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="text-left mb-v2">
-      <h2 class="text-xl font-semibold tracking-tight leading-snug text-balance">Planned for how teams work</h2>
-      <p class="text-base text-theme-text-sec text-pretty mt-v0.5">What we are building toward, on your own infrastructure.</p>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug text-balance">Built for how teams work</h2>
+      <p class="text-base text-theme-text-sec text-pretty mt-v0.5">On your own infrastructure. What is available now is marked; the rest is planned.</p>
     </div>
     <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-3 items-stretch">
       <div class="bg-theme-card-hex rounded-sm p-g1.75 flex flex-col">
         
-        <h3 class="text-base font-semibold mb-v0.5">Self-hosted, with a password</h3>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Planned: run Zod in a container on your own server behind a login, with one data volume to back up. Coming soon.</p>
+        <h3 class="text-base font-semibold mb-v0.5">Self-hosted: today and planned</h3>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Available now: the Zod daemon in Docker on your own server, with an admin token and your own TLS. Planned: the full app in a container behind a login, with one data volume to back up.</p>
       </div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75 flex flex-col">
         
@@ -79,28 +79,28 @@
 
       <!-- Self-hosted -->
       <div class="bg-theme-card-hex rounded-sm pt-[0.99375rem] px-g1.75 pb-g1.75 flex flex-col">
-        <h3 class="text-xl font-semibold tracking-tight leading-snug mb-v0.5">Self-hosted (coming soon)</h3>
-        <div class="text-[2.5rem] font-semibold leading-none mb-v0.5">Coming soon</div>
-        <div class="text-sm text-theme-text-sec mb-v2">The full app, on your server</div>
+        <h3 class="text-xl font-semibold tracking-tight leading-snug mb-v0.5">Self-host the daemon</h3>
+        <div class="text-[2.5rem] font-semibold leading-none mb-v0.5">Available now</div>
+        <div class="text-sm text-theme-text-sec mb-v2">Browser, files, terminal and routines, on your server</div>
         <ul class="list-none text-sm text-theme-text-sec grow space-y-1 mb-v2">
-          <li class="flex items-center gap-2">Everything in the desktop app</li>
-          <li class="flex items-center gap-2">One container and one data volume</li>
-          <li class="flex items-center gap-2">Any OpenAI-compatible provider, including internal gateways</li>
-          <li class="flex items-center gap-2">Your data stays on your network</li>
+          <li class="flex items-center gap-2">Open source (MIT): one Docker image or one binary</li>
+          <li class="flex items-center gap-2">An admin token on every request, and your own TLS in front</li>
+          <li class="flex items-center gap-2">Files and shell are off on a server until you switch them on</li>
+          <li class="flex items-center gap-2">An MCP endpoint, a command line and scheduled routines; no network calls of its own</li>
         </ul>
-        <a href="/book-a-demo" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg w-full">Book a demo</a>
+        <a href="/resources/docs/daemon" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg w-full">Read the daemon docs</a>
       </div>
 
       <!-- Air-gapped -->
       <div class="bg-theme-card-hex rounded-sm pt-[0.99375rem] px-g1.75 pb-g1.75 flex flex-col">
-        <h3 class="text-xl font-semibold tracking-tight leading-snug mb-v0.5">Air-gapped (coming soon)</h3>
+        <h3 class="text-xl font-semibold tracking-tight leading-snug mb-v0.5">The full app on your server (coming soon)</h3>
         <div class="text-[2.5rem] font-semibold leading-none mb-v0.5">Coming soon</div>
-        <div class="text-sm text-theme-text-sec mb-v2">No outbound traffic at all</div>
+        <div class="text-sm text-theme-text-sec mb-v2">Your team, one workspace</div>
         <ul class="list-none text-sm text-theme-text-sec grow space-y-1 mb-v2">
-          <li class="flex items-center gap-2">Everything in Self-hosted</li>
-          <li class="flex items-center gap-2">On a fully offline network</li>
-          <li class="flex items-center gap-2">With local models only (Ollama, LM Studio)</li>
-          <li class="flex items-center gap-2">Everything stays on the machine</li>
+          <li class="flex items-center gap-2">Everything in the desktop app</li>
+          <li class="flex items-center gap-2">One container, one data volume and a login</li>
+          <li class="flex items-center gap-2">Any OpenAI-compatible model, including internal gateways and local ones (Ollama, LM Studio)</li>
+          <li class="flex items-center gap-2">Your data stays on your network</li>
         </ul>
         <a href="/book-a-demo" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg w-full">Book a demo</a>
       </div>
@@ -114,7 +114,7 @@
   <div class="w-full mx-auto px-g2 max-w-[700px]" x-data="faq">
     <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Questions and Answers</h2>
     <div class="border-t border-theme-border-02">
-      <div><button @click="open = open === 'q1' ? null : 'q1'" class="flex w-full items-center justify-between py-4 text-sm font-medium text-theme-text bg-none border-none cursor-pointer text-left transition-opacity duration-150 ease-out opacity-60 hover:opacity-100" :class="open==='q1' && '!opacity-100'" aria-expanded="false" :aria-expanded="open === 'q1'"><span>Can we run Zod behind our firewall?</span><span x-show="open !== 'q1'" class="text-xl text-theme-text-sec shrink-0" aria-hidden="true">+</span><span x-show="open === 'q1'" class="text-xl text-theme-text-sec shrink-0" aria-hidden="true">-</span></button><div x-show="open === 'q1'" x-cloak x-collapse class="pb-5 text-sm text-theme-text-sec leading-relaxed">Zod already runs on each computer with no cloud. Hosting it on your own server for a team is coming soon, and will work behind your firewall with an internal gateway or a local model.</div></div>
+      <div><button @click="open = open === 'q1' ? null : 'q1'" class="flex w-full items-center justify-between py-4 text-sm font-medium text-theme-text bg-none border-none cursor-pointer text-left transition-opacity duration-150 ease-out opacity-60 hover:opacity-100" :class="open==='q1' && '!opacity-100'" aria-expanded="false" :aria-expanded="open === 'q1'"><span>Can we run Zod behind our firewall?</span><span x-show="open !== 'q1'" class="text-xl text-theme-text-sec shrink-0" aria-hidden="true">+</span><span x-show="open === 'q1'" class="text-xl text-theme-text-sec shrink-0" aria-hidden="true">-</span></button><div x-show="open === 'q1'" x-cloak x-collapse class="pb-5 text-sm text-theme-text-sec leading-relaxed">Yes for the daemon: run it in Docker on your own server, with an admin token and TLS from your own reverse proxy. The app already runs on each computer with no cloud; hosting the full app for a team behind a login is coming soon and will work behind your firewall with an internal gateway or a local model.</div></div>
     </div>
     <div class="border-t border-theme-border-02">
       <div><button @click="open = open === 'q2' ? null : 'q2'" class="flex w-full items-center justify-between py-4 text-sm font-medium text-theme-text bg-none border-none cursor-pointer text-left transition-opacity duration-150 ease-out opacity-60 hover:opacity-100" :class="open==='q2' && '!opacity-100'" aria-expanded="false" :aria-expanded="open === 'q2'"><span>Do you store or see any of our data?</span><span x-show="open !== 'q2'" class="text-xl text-theme-text-sec shrink-0" aria-hidden="true">+</span><span x-show="open === 'q2'" class="text-xl text-theme-text-sec shrink-0" aria-hidden="true">-</span></button><div x-show="open === 'q2'" x-cloak x-collapse class="pb-5 text-sm text-theme-text-sec leading-relaxed">No. Workspace data lives in files on the computer that runs Zod, and we have nothing to access, process or retain. We hold no account and none of your workspace; the privacy policy says exactly what.</div></div>
@@ -132,8 +132,8 @@
 <section class="px-g2 bg-theme-bg text-theme-text py-28 md:py-52">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="text-center mx-auto max-w-prose-medium-wide">
-      <h2 class="text-4xl md:text-7xl font-normal tracking-tighter text-balance mx-auto mb-v2">Self-hosting is coming soon.</h2>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-2xl mx-auto">Use the desktop app and the Chrome extension today, and follow the roadmap for the server version.</p>
+      <h2 class="text-4xl md:text-7xl font-normal tracking-tighter text-balance mx-auto mb-v2">Self-host the daemon today.</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-2xl mx-auto">Run the open-source daemon on your own server with Docker, use the desktop app and the Chrome extension, and book a demo to talk about the full app for your team.</p>
       <div class="flex justify-center gap-x-g3 items-center flex-wrap">
         <div>
           <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/book-a-demo">Book a demo</a>

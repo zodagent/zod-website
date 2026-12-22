@@ -28,6 +28,7 @@
             <a href="/resources/docs/tools" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Tools &amp; approvals</a>
             <a href="/resources/docs/connectors" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Connectors &amp; MCP</a>
             <a href="/resources/docs/extension" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] bg-theme-card-hex font-medium">Chrome extension</a>
+            <a href="/resources/docs/daemon" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Zod daemon</a>
           </div>
         </div>
         <div>
@@ -89,7 +90,7 @@
         <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Several Chrome profiles</h2>
         <p class="text-sm text-theme-text-sec leading-relaxed">Install the extension in each Chrome profile and give each a name in its popup (Work, Personal). Zod then sees them all at once. The agent names one with the <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">browser</code> argument, or lists them with <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">browser_profiles</code>, and a tab id already says which profile it is in. It can read a page in one profile while it fills in another.</p>
         <p class="text-sm text-theme-text-sec leading-relaxed">Version 1.17 also fixes the space key and lets <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">browser_type</code> type into whatever has focus, a canvas page included. There is an optional <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">debugger</code> permission behind the popup toggle &ldquo;Pictures when Chrome is behind&rdquo;, so a screenshot works even when the window is not in front.</p>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Other agents can use the same browser: <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">claude mcp add --transport http zod http://127.0.0.1:8790/mcp</code>.</p>
+        <p class="text-sm text-theme-text-sec leading-relaxed">The <a class="text-accent underline" href="/resources/docs/daemon">Zod daemon</a> is another host: it serves the same browser tools to any MCP client, from your computer or a server, with a command line. Other agents can use the same browser: <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">claude mcp add --transport http zod http://127.0.0.1:8790/mcp</code>.</p>
         </div>
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">

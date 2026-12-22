@@ -94,6 +94,7 @@ const pages = {
   'docs-tools': 'resources/docs/tools.html',
   'docs-connectors': 'resources/docs/connectors.html',
   'docs-extension': 'resources/docs/extension.html',
+  'docs-daemon': 'resources/docs/daemon.html',
   'docs-vaults': 'resources/docs/vaults.html',
   'docs-phone': 'resources/docs/phone.html',
   'docs-shortcuts': 'resources/docs/shortcuts.html',

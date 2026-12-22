@@ -1,0 +1,115 @@
+<main id="main">
+
+<div class="max-w-[1200px] mx-auto w-full px-g2">
+  <div class="flex mx-auto max-w-[1280px]">
+
+    <aside class="sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto w-60 flex-shrink-0 hidden lg:block py-8 pr-6 border-r border-theme-border-02">
+      <div class="text-sm font-semibold text-theme-text mb-4">Documentation</div>
+      <nav class="flex flex-col gap-6">
+        <div>
+          <div class="text-xs font-semibold text-theme-text-sec/70 uppercase tracking-wider mb-1.5 px-2">Getting Started</div>
+          <div class="flex flex-col gap-px">
+            <a href="/resources/docs/getting-started" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Quickstart</a>
+            <a href="/resources/docs/model" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Model &amp; provider</a>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-theme-text-sec/70 uppercase tracking-wider mb-1.5 px-2">Using Zod</div>
+          <div class="flex flex-col gap-px">
+            <a href="/resources/docs/chat" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Chat &amp; context</a>
+            <a href="/resources/docs/agents" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Agents</a>
+            <a href="/resources/docs/routines" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Routines &amp; calendar</a>
+            <a href="/resources/docs/search" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Search &amp; filters</a>
+            </div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-theme-text-sec/70 uppercase tracking-wider mb-1.5 px-2">Power</div>
+          <div class="flex flex-col gap-px">
+            <a href="/resources/docs/tools" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Tools &amp; approvals</a>
+            <a href="/resources/docs/connectors" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Connectors &amp; MCP</a>
+            <a href="/resources/docs/extension" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Chrome extension</a>
+            <a href="/resources/docs/daemon" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] bg-theme-card-hex font-medium">Zod daemon</a>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-theme-text-sec/70 uppercase tracking-wider mb-1.5 px-2">Your workspace</div>
+          <div class="flex flex-col gap-px">
+            <a href="/resources/docs/phone" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Phone &amp; phone access</a>
+            <a href="/resources/docs/vaults" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Folders, settings &amp; backup</a>
+            <a href="/resources/docs/shortcuts" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Keyboard shortcuts</a>
+            <a href="/resources/docs/troubleshooting" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Troubleshooting</a>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-theme-text-sec/70 uppercase tracking-wider mb-1.5 px-2">Reference</div>
+          <div class="flex flex-col gap-px">
+            <a href="/resources/docs" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">All docs</a>
+            <a href="/product/features" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Every feature</a>
+            <a href="/resources/help" class="block px-2 py-[5px] text-sm text-theme-text rounded-[4px] hover:bg-theme-card-hex transition-colors">Help center</a>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="flex-1 min-w-0 px-0 lg:pl-10 py-8">
+
+      <a href="/resources/docs" class="inline-flex items-center gap-1 text-xs font-medium text-theme-text-sec hover:text-theme-text transition-colors duration-150 mb-4">
+        
+        Back to docs
+      </a>
+      <h1 class="text-2xl md:text-[28px] leading-[1.15] font-semibold tracking-tight text-theme-text mb-3">Zod daemon</h1>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-8 max-w-2xl">A small open-source program that runs in the background on your computer or your server. It gives Zod, and any MCP client, your browser, your files and a terminal, and runs your JavaScript routines on a schedule. It has a command line and runs in Docker.</p>
+
+      <div class="space-y-8">
+
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Install it</h2>
+<p class="text-sm text-theme-text-sec leading-relaxed">One command downloads the binary for your computer, checks its SHA-256 against the release&rsquo;s checksum list, installs it, sets it to start at login and starts it.</p><p class="text-sm text-theme-text-sec leading-relaxed">Linux and macOS:</p><pre class="rounded-sm border border-theme-border-02 bg-theme-card-hex p-3 text-[13px] leading-relaxed font-mono overflow-x-auto"><code>curl -fsSL https://github.com/zodagent/zod-daemon/releases/latest/download/install.sh | sh</code></pre><p class="text-sm text-theme-text-sec leading-relaxed">Windows (PowerShell):</p><pre class="rounded-sm border border-theme-border-02 bg-theme-card-hex p-3 text-[13px] leading-relaxed font-mono overflow-x-auto"><code>irm https://github.com/zodagent/zod-daemon/releases/latest/download/install.ps1 | iex</code></pre><p class="text-sm text-theme-text-sec leading-relaxed">Or download a binary from the <a class="text-accent underline" href="https://github.com/zodagent/zod-daemon/releases" rel="noopener">releases page</a> and run <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon start</code>. It is one file of about 7&nbsp;MB with nothing else to install, built for Linux (x64, ARM64), macOS (Apple Silicon, Intel) and Windows (x64).</p><div class="rounded-sm border border-accent/30 bg-theme-card-hex p-4 text-sm text-theme-text-sec leading-relaxed"><strong class="text-theme-text">Early release.</strong> It is tested on Linux, including with the real Chrome extension. The macOS and Windows builds are published but have not been run by us yet, and the binaries are not signed, so expect a Gatekeeper or SmartScreen warning.</div>
+        </div>
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Control it</h2>
+<div class="overflow-x-auto"><table class="w-full text-left"><tbody><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon start | stop | restart</code></td><td class="py-2 text-sm text-theme-text-sec">Run it in the background.</td></tr><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon status</code></td><td class="py-2 text-sm text-theme-text-sec">Running? Which port? Is Chrome connected? Paused?</td></tr><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon pause | resume</code></td><td class="py-2 text-sm text-theme-text-sec">Switch every tool off (and back on) while the daemon keeps running.</td></tr><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon logs -f</code></td><td class="py-2 text-sm text-theme-text-sec">Read the log, and follow it.</td></tr><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon autostart on</code></td><td class="py-2 text-sm text-theme-text-sec">Start at login (a systemd user service, a LaunchAgent, or the Windows Run key).</td></tr><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon access</code></td><td class="py-2 text-sm text-theme-text-sec">Show or switch the file and shell tools.</td></tr><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon tools</code></td><td class="py-2 text-sm text-theme-text-sec">List the tools it offers.</td></tr><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon help</code></td><td class="py-2 text-sm text-theme-text-sec">Everything else.</td></tr></tbody></table></div><p class="text-sm text-theme-text-sec leading-relaxed">The Zod app has the same controls in Settings, under Your browser: status, start, pause, resume, restart and quit.</p>
+        </div>
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Use it from any MCP client</h2>
+<p class="text-sm text-theme-text-sec leading-relaxed">The daemon is an MCP server, so Claude Code, Cursor, Claude Desktop and others get the same tools.</p><pre class="rounded-sm border border-theme-border-02 bg-theme-card-hex p-3 text-[13px] leading-relaxed font-mono overflow-x-auto"><code>claude mcp add --scope user zod-daemon -- zod-daemon mcp</code></pre><p class="text-sm text-theme-text-sec leading-relaxed">Over HTTP: send JSON-RPC messages to <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">http://127.0.0.1:&lt;port&gt;/mcp</code> with the header <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">Authorization: Bearer &lt;token&gt;</code>. The port is in <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon status</code> and the token is <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon token</code>.</p>
+        </div>
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Browser tools</h2>
+<p class="text-sm text-theme-text-sec leading-relaxed">Install the <a class="text-accent underline" href="/resources/docs/extension">Zod Browser extension</a> and it finds the daemon by itself within seconds. The agent then has 26 browser tools: tabs, windows, pages (snapshot, click, type, fill, scroll, wait), screenshots, bookmarks, history, downloads and tab groups, in your own logged-in Chrome. The daemon and the Zod app can both be connected at once.</p>
+        </div>
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Files and terminal</h2>
+<p class="text-sm text-theme-text-sec leading-relaxed">The daemon gives an agent full access to this computer&rsquo;s files and a command shell, on Linux, macOS and Windows.</p><div class="overflow-x-auto"><table class="w-full text-left"><tbody><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">fs_list</code> <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">fs_stat</code></td><td class="py-2 text-sm text-theme-text-sec">List a folder (up to 6 levels), check a file.</td></tr><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">fs_read</code> <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">fs_write</code></td><td class="py-2 text-sm text-theme-text-sec">Read and write files: text or base64, a window of a large file, append.</td></tr><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">fs_mkdir</code> <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">fs_move</code> <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">fs_delete</code></td><td class="py-2 text-sm text-theme-text-sec">Make, move and delete. It never deletes a filesystem root or your home folder.</td></tr><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">shell_run</code></td><td class="py-2 text-sm text-theme-text-sec">Run a command and wait: sh on Linux and macOS, PowerShell on Windows (or cmd, bash, zsh). With a folder, environment and timeout.</td></tr><tr class="border-t border-theme-border-02"><td class="py-2 pr-4 align-top font-mono text-[13px] text-theme-text whitespace-nowrap"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">shell_start</code> <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">shell_read</code> <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">shell_write</code> <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">shell_stop</code></td><td class="py-2 text-sm text-theme-text-sec">Run something long in the background, read its output, send it input, stop it and everything it started.</td></tr></tbody></table></div><p class="text-sm text-theme-text-sec leading-relaxed">There is no pseudo-terminal, so programs that need a real TTY (editors, a <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">sudo</code> password prompt) do not work; run commands non-interactively.</p><div class="rounded-sm border border-accent/30 bg-theme-card-hex p-4 text-sm text-theme-text-sec leading-relaxed"><strong class="text-theme-text">These tools can change or delete anything you can, so they are a switch.</strong> On a daemon that only listens on this computer they are on. Once a daemon listens beyond this computer (Docker, a server) they are <strong class="text-theme-text">off by default</strong>, and the daemon logs a warning if you turn them on there. <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon access shell off</code> takes effect at once; <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">ZOD_DAEMON_FILES</code> and <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">ZOD_DAEMON_SHELL</code> set it from the environment. A switched-off group is not even offered to the agent.</div>
+        </div>
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Routines: JavaScript on a schedule</h2>
+<p class="text-sm text-theme-text-sec leading-relaxed">The daemon can run your own JavaScript on a schedule, with no browser or app open. It uses Bun, which it downloads once and checks against the SHA-256 list Bun publishes (or you point it at a Bun you already have).</p><pre class="rounded-sm border border-theme-border-02 bg-theme-card-hex p-3 text-[13px] leading-relaxed font-mono overflow-x-auto"><code>zod-daemon runtime install
+zod-daemon task add tabs ./tabs.js --every 30m      # or --daily 09:30
+zod-daemon task run tabs                           # run it now
+zod-daemon task list</code></pre><p class="text-sm text-theme-text-sec leading-relaxed">A routine can import a small helper and call the same tools an MCP client has:</p><pre class="rounded-sm border border-theme-border-02 bg-theme-card-hex p-3 text-[13px] leading-relaxed font-mono overflow-x-auto"><code>import { tool, log } from 'zod-daemon'
+const tabs = await tool('browser_tabs')
+log('open tabs:', tabs.length)</code></pre><ul class="space-y-2 text-sm text-theme-text-sec leading-relaxed list-disc pl-5"><li>Each routine runs in its own process and folder, and is stopped (with everything it started) at its timeout, 5 minutes by default.</li><li>A routine never runs twice at once, and at most four run together.</li><li>While the daemon is paused nothing starts; due routines run when you resume. A daily routine missed while the daemon was off runs once when it is back.</li><li>Output and history are kept per routine (<code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon task logs &lt;name&gt;</code>).</li><li>These are separate from the routines inside the Zod app. A daemon routine can use every tool the daemon has, so only add ones you trust.</li></ul>
+        </div>
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Self-host it with Docker</h2>
+<p class="text-sm text-theme-text-sec leading-relaxed">The same daemon runs in a container for a server or a deployment. The image is a small Alpine image that runs as a normal user and keeps its state in a volume.</p><pre class="rounded-sm border border-theme-border-02 bg-theme-card-hex p-3 text-[13px] leading-relaxed font-mono overflow-x-auto"><code>git clone https://github.com/zodagent/zod-daemon &amp;&amp; cd zod-daemon
+export ZOD_DAEMON_TOKEN=$(openssl rand -hex 24)   # 32 or more characters; keep it
+docker compose up -d
+docker exec zod-daemon zod-daemon status</code></pre><ul class="space-y-2 text-sm text-theme-text-sec leading-relaxed list-disc pl-5"><li>The compose file publishes the port on the host&rsquo;s own loopback. To reach it from other computers put a TLS reverse proxy (Caddy, nginx) in front. Never publish the port to the internet without TLS.</li><li>Beyond localhost the daemon is stricter: it hands out no pairing token and every request needs the admin token (<code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">ZOD_DAEMON_TOKEN</code>). Files and shell are off unless you set <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">ZOD_DAEMON_FILES=1</code> or <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">ZOD_DAEMON_SHELL=1</code>.</li><li>To connect your Chrome to a daemon on a server, open the extension&rsquo;s popup, Advanced, and set the address and the admin token.</li><li>For routines in a container run <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">docker exec &lt;container&gt; zod-daemon runtime install</code> once; the volume keeps it.</li><li>A container has no Chrome, so the browser tools need a remote extension connection like the one above.</li></ul><div class="rounded-sm border border-accent/30 bg-theme-card-hex p-4 text-sm text-theme-text-sec leading-relaxed">The container image is built by GitHub when a release is published, and the compose file can also build it from source. It has not been run by us yet.</div>
+        </div>
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Safety, in short</h2>
+<ul class="space-y-2 text-sm text-theme-text-sec leading-relaxed list-disc pl-5"><li>It listens on 127.0.0.1 only unless you set a host.</li><li>The control API and the MCP endpoint need an admin token kept in a private file (or in the environment) and never served over HTTP.</li><li>A web page can call it only if you allowed its address and paired it with a one-time code; any other page is refused even with the token.</li><li>Every tool call honours pause, and the file and shell tools have their own switches.</li><li>It makes no network calls of its own. The only downloads are the install scripts and, if you ask for it, the routines runtime.</li></ul>
+        </div>
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Open source</h2>
+<p class="text-sm text-theme-text-sec leading-relaxed">The daemon is MIT licensed: <a class="text-accent underline" href="https://github.com/zodagent/zod-daemon" rel="noopener">github.com/zodagent/zod-daemon</a>. The Chrome extension is MIT too. The Zod app&rsquo;s source is public to read but is not open source: all rights reserved.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>

@@ -12,7 +12,13 @@ Under the shell is an engine: a system-intelligence and supervised-execution lay
 constraints), discovers what can really be done through declared capability contracts, plans, asks a person to approve restricted actions,
 executes through real adapters and reads the owning system back to verify. It refuses, and says why, when an operation is not supported.
 
-Beta, available by invitation. Proprietary (the repository currently carries MIT; the owner has not decided the final licence).
+Beta, available by invitation. **Three repositories, December 2026:**
+
+- `zodagent/zod-pwa`, the app (PWA, Bun server, desktop shell): public to read, **not open source** (all rights reserved).
+- `zodagent/zod-browser-extension`, the Chrome extension: public, MIT.
+- `zodagent/zod-daemon`, a Go program (command line, MCP server, browser/file/shell tools, scheduled JavaScript routines, Docker): public, MIT. Early releases (0.4.x), tested on Linux only; macOS and Windows builds exist but have not been run; binaries unsigned.
+
+The app installs from the browser as a PWA when served by a computer you control (service worker, manifest). It still needs a Zod server: a standalone in-browser app does not exist, and a team server behind a login is planned, not built. The daemon is the self-hosting piece that exists today (Docker image built by GitHub; admin token; files and shell off by default beyond localhost).
 
 ## The parts of the app
 

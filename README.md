@@ -1,6 +1,6 @@
 # zod-website
 
-Public marketing & documentation site for Zod, a local-first agent workspace (desktop app and Chrome extension). Zod is proprietary software, available by invitation while it is in beta.
+Public marketing & documentation site for Zod, a local-first agent workspace (desktop app and web app, a Chrome extension, and the Zod daemon for self-hosting). Zod is proprietary software, available by invitation while it is in beta.
 
 Part of the [zodagent](https://github.com/zodagent) ecosystem.
 
