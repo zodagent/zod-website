@@ -74,9 +74,8 @@
         <ul class="space-y-2 text-sm text-theme-text-sec leading-relaxed list-disc pl-5"><li>Anything that changes something (writing a file, running a command, clicking in a page) asks first, as Settings &rsaquo; You and the agent says. Auto mode skips the question.</li><li>Ask the chat to save a routine and the app writes it to the daemon, which runs it on its schedule even when the app is closed. Routines then show in the app with their last run.</li><li>With a Decisions API model set in Settings, that model chooses each step of a chat run and the chat model only writes the words.</li></ul>
         </div>
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
-        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Connectors and Git backup</h2>
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Connectors</h2>
         <p class="text-sm text-theme-text-sec leading-relaxed">The daemon can start other MCP servers and offer their tools next to its own, named <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">id__tool</code>. Use the Connectors screen of the web app (a few well-known servers are listed; they need Node&rsquo;s npx) or the admin API. Starting one runs a command, so it needs shell access, and an agent calling tools cannot add or start one.</p>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Git backup in the web app runs through the daemon too: it keeps a folder <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">~/zod-backup</code>, writes your chats, routines and settings into it and pushes with the Git already signed in on that computer. A file that holds a key is never written.</p>
         </div>
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
         <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Control it</h2>
