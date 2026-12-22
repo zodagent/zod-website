@@ -537,7 +537,7 @@ main section h3 { font-size: 1rem !important; line-height: 1.3 !important; font-
 main section :is(h1) + p { font-size: 1.125rem !important; line-height: 1.5 !important; }
 main section h2 + p { font-size: 1rem !important; line-height: 1.55 !important; }
 main section .grid p, main section li p { font-size: .875rem !important; line-height: 1.6 !important; }
-main :is(a, button)[class*="text-accent"], main .text-\[15px\], main .text-\[15px\] a { font-size: 1rem !important; font-weight: 600; }
+main :is(a, button)[class*="text-accent"], main .text-\[15px\], main .text-\[15px\] a { font-size: 1rem !important; font-weight: 500; }
 main .text-\[15px\] a:not([class*="text-accent"]) { font-weight: 500; }
 /* narrow centred containers sit on the page's left edge like everything else */
 main .mx-auto:not(.max-w-\[1200px\]):not(.max-w-\[1248px\]):is([class*="max-w-"]) { margin-left: max(0px, calc((100% - 1200px) / 2)) !important; margin-right: auto !important; }
@@ -563,30 +563,30 @@ main aside a { transition: background-color .15s ease, color .15s ease; }
 /* ===== links and calls to action: bigger and bolder, in the same quiet design (words, no buttons) ===== */
 /* the main call to action: the words in the accent colour, heavy, with a hairline under them */
 .cta, main a.cta, header a.cta {
-  color: var(--color-accent) !important; font-size: 1.0625rem !important; font-weight: 700 !important; letter-spacing: -0.005em;
+  color: var(--color-accent) !important; font-size: 1.0625rem !important; font-weight: 500 !important; letter-spacing: -0.005em;
   text-decoration: none !important; border-bottom: 2px solid currentColor; padding-bottom: 1px; white-space: nowrap; transition: opacity .15s ease;
 }
 .cta:hover { opacity: .78; }
 /* the row of links under a heading */
-main .text-\[15px\] a, main .text-\[15px\] a:not([class*="text-accent"]) { font-size: 1.0625rem !important; font-weight: 600 !important; }
+main .text-\[15px\] a, main .text-\[15px\] a:not([class*="text-accent"]) { font-size: 1.0625rem !important; font-weight: 500 !important; }
 /* links inside text are underlined and a weight heavier, so they can be seen */
-main :is(p, li, dd) a:not(.cta):not([class*="no-underline"]) { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-main a.text-accent, main a[class*="text-accent"] { font-weight: 700; }
+main :is(p, li, dd) a:not(.cta):not([class*="no-underline"]) { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+main a.text-accent, main a[class*="text-accent"] { font-weight: 500; }
 /* the bar: readable words, the one that matters in accent */
 #site-header nav a { font-size: .9375rem !important; font-weight: 500; color: color-mix(in srgb, var(--color-theme-text) 82%, transparent) !important; }
 #site-header nav a:hover { color: var(--color-theme-text) !important; }
-#site-header a[href="/resources/download"] { font-size: .9375rem !important; font-weight: 600 !important; }
+#site-header a[href="/resources/download"] { font-size: .9375rem !important; font-weight: 500 !important; }
 footer a { font-size: .9375rem; font-weight: 500; }
 
 /* the biggest call to action on a page: one line, large */
-.cta.cta-lg, main a.cta.cta-lg { display: inline-block; font-size: clamp(1.5rem, 3vw, 2rem) !important; font-weight: 700 !important; border-bottom-width: 3px; padding-bottom: 3px; margin-top: .5rem; }
+.cta.cta-lg, main a.cta.cta-lg { display: inline-block; font-size: clamp(1.5rem, 3vw, 2rem) !important; font-weight: 500 !important; border-bottom-width: 3px; padding-bottom: 3px; margin-top: .5rem; }
 /* every other call to action that was a pill button (it shows as words): the same heavy accent words and hairline as .cta */
 main :is(a, button).rounded-full.bg-theme-button-bg, main :is(a, button).rounded-full.bg-theme-button-bg.w-full {
-  font-size: 1.0625rem !important; font-weight: 700 !important; color: var(--color-accent) !important; border-bottom: 2px solid currentColor !important;
+  font-size: 1.0625rem !important; font-weight: 500 !important; color: var(--color-accent) !important; border-bottom: 2px solid currentColor !important;
   padding: 0 0 1px !important; text-decoration: none !important; white-space: nowrap; line-height: 1.3 !important;
 }
 main :is(a, button).rounded-full.bg-theme-button-bg:hover { opacity: .78; }
-main input[type="submit"], main button[type="submit"] { font-size: 1.0625rem; font-weight: 700; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+main input[type="submit"], main button[type="submit"] { font-size: 1.0625rem; font-weight: 500; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
 
 /* a page's opening block and the screenshot under it sit close together (the 5rem section padding left a wide gap) */
 main section:has(+ section[data-page-shot]) { padding-bottom: 1.25rem !important; }
