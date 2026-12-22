@@ -387,3 +387,16 @@ button.rounded-full.bg-theme-button-bg, .rounded-full.bg-theme-button-bg.w-full 
 button.rounded-full.bg-theme-button-bg:hover, .rounded-full.bg-theme-button-bg.w-full:hover { background: var(--color-accent); opacity: .9; }
 .rounded-full.bg-theme-card-03-hex.border-theme-border-01 { background: transparent; border-color: transparent; color: var(--color-theme-text-sec); padding-left: 0; padding-right: 0; }
 .rounded-full.bg-theme-card-03-hex.border-theme-border-01:hover { background: transparent; color: var(--color-theme-text); }
+
+/* every app screenshot on the site fills its frame, edge to edge, like the home page */
+[data-ui-example]::before { display: none; }
+[data-ui-example], [data-slide-shot] { overflow: hidden; }
+[data-ui-example] img, [data-slide-shot] img { max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; object-fit: cover; }
+[data-ui-example].is-anim img.ui-shot-gif.is-on { animation: none; }
+
+/* the screenshot name chip sat on top of the app's sidebar: the page already names each screen */
+.ui-label { display: none; }
+/* feature jump bar: plain words like the app's sidebar, the current one softly lit with a gold line */
+[data-chip] { border-color: transparent !important; border-radius: 8px !important; padding: 0.4rem 0.7rem !important; font-size: 13px !important; font-weight: 400 !important; background: transparent; }
+[data-chip]:hover { background: color-mix(in srgb, var(--color-theme-text) 6%, transparent); }
+[data-chip].bg-theme-text { background: color-mix(in srgb, var(--color-theme-text) 8%, transparent) !important; color: var(--color-theme-text) !important; box-shadow: inset 0 -2px 0 var(--color-accent); }
