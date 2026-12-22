@@ -67,7 +67,7 @@
             <img class="tour-frame" :class="{ 'is-on': i === index, 'is-prev': i < index }" :src="'/images/screens/v3/' + s.shot + '.webp'" :alt="s.title + ': a screenshot of Zod'" loading="lazy" :aria-hidden="i === index ? 'false' : 'true'"/>
           </template>
         </div>
-        <div class="mt-6 flex items-start justify-between gap-6">
+        <div class="mt-6 flex flex-col-reverse sm:flex-row items-start justify-between gap-4 sm:gap-6">
           <div class="min-w-0 max-w-2xl">
             <h3 class="text-lg font-medium" x-text="slides[index].title"></h3>
             <p class="mt-1 text-sm md:text-base leading-relaxed text-theme-text-sec" x-text="slides[index].text"></p>

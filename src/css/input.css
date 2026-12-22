@@ -68,7 +68,7 @@
   --color-theme-bg: #f7f7f4;
   --color-theme-fg: #26251e;
   --color-theme-fg-02: #33322b;
-  --color-theme-accent: #e8b84a;
+  --color-theme-accent: #9a6a0a;
   --color-theme-card-hex: #efede6;
   --color-theme-card-01-hex: #e7e5dd;
   --color-theme-card-02-hex: #dfddd4;
@@ -89,6 +89,7 @@
 
 [data-theme="dark"] {
   --color-theme-bg: #1b1b1a;
+  --color-theme-accent: #e8b84a;
   --color-theme-fg: #f1efe9;
   --color-theme-fg-02: #c8c7c5;
   --color-theme-card-hex: #232322;
@@ -110,6 +111,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --color-theme-bg: #1b1b1a;
+  --color-theme-accent: #e8b84a;
     --color-theme-fg: #f1efe9;
     --color-theme-fg-02: #c8c7c5;
     --color-theme-card-hex: #232322;
@@ -376,3 +378,12 @@ img[data-wallpaper] { animation: wall-drift 26s ease-in-out infinite alternate; 
 [data-slide-shot] img.tour-frame.is-on { transform: none; animation: none; }
 [data-slide-shot]::before { display: none; }
 [data-slide-shot] img.tour-frame { max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; object-fit: cover; }
+
+/* inner pages: the app's quiet buttons, not white pills.
+   a plain link is gold text; a form button (full width, or a <button>) is the one gold fill; the second button is dim text */
+.rounded-full.bg-theme-button-bg { background: transparent; color: var(--color-accent); border-color: transparent; padding-left: 0; padding-right: 0; font-weight: 500; }
+.rounded-full.bg-theme-button-bg:hover { background: transparent; border-color: transparent; opacity: .8; }
+button.rounded-full.bg-theme-button-bg, .rounded-full.bg-theme-button-bg.w-full { background: var(--color-accent); color: #1b1b1a; border-radius: 10px; padding-left: 1.25rem; padding-right: 1.25rem; }
+button.rounded-full.bg-theme-button-bg:hover, .rounded-full.bg-theme-button-bg.w-full:hover { background: var(--color-accent); opacity: .9; }
+.rounded-full.bg-theme-card-03-hex.border-theme-border-01 { background: transparent; border-color: transparent; color: var(--color-theme-text-sec); padding-left: 0; padding-right: 0; }
+.rounded-full.bg-theme-card-03-hex.border-theme-border-01:hover { background: transparent; color: var(--color-theme-text); }
