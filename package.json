@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && cp -r dist/src/pages/* dist/ && rm -rf dist/src",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "serve": "node scripts/preview.mjs 4173"
   },
   "dependencies": {
     "@alpinejs/collapse": "^3.15.12",

@@ -6,7 +6,7 @@ The earlier version of this file described a browser-only app that kept everythi
 ## What it is
 
 Zod is a **local-first agent workspace**: one app for chat, search, routines and connectors. It runs on your computer (an Electrobun desktop app, a
-browser tab served by Bun, or a container) and works offline except for the linked chat model. Zod asks for a free account (name, email, password) at first launch, used for sign-in and Teams (the accounts and Teams service is separate; chats, files and API keys never leave the computer). Whoever opens it on the computer is the owner. On a phone, via Settings > Phone (QR pairing, same Wi-Fi, 30-minute idle off), a remote caller can read and chat only; vaults and Teams are computer-only. Data lives in files on this computer (`~/.zodagent/` by default), in a **vault** you can back up.
+browser tab served by Bun, or a container) and works offline except for the linked chat model. There is no account and no sign-in (removed in 3.0): the app opens straight to Home, and whoever opens it on the computer is the owner. Teams (people, groups, messenger) and dictation were removed too. On a phone, via Settings > Phone (QR pairing, same Wi-Fi, 30-minute idle off), a remote caller can read and chat only; folders are computer-only. Data lives in files on this computer (`~/.zodagent/` by default), in a **vault** you can back up.
 
 Under the shell is an engine: a system-intelligence and supervised-execution layer. It models how a system works (components, resources,
 constraints), discovers what can really be done through declared capability contracts, plans, asks a person to approve restricted actions,
@@ -52,7 +52,7 @@ Beta, available by invitation. Proprietary (the repository currently carries MIT
   window mirrored. Settings is a panel of tiles by what they do (Theme, Chat, Wallpaper, Language, Your browser, You and the agent, Model, Decision model, Git backup).
 - **Other agents (MCP).** Zod is an MCP server at `/mcp`. Reads are free. Changes need Settings > Your browser > "Let other agents change things" (off by
   default, only the person can switch it on) and a local caller. With Auto also on, a local client's change runs without a card; the person-only settings
-  (Browser control, Auto, model addresses and this switch) always ask. The Chrome extension (1.12+) connects to the app and, at the same time, to a small
+  (Browser control, Auto, model addresses and this switch) always ask. The Chrome extension (1.14: every chat works in a window of its own, and it updates itself) connects to the app and, at the same time, to a small
   bridge (`extension/bridge/zod-browser-bridge.mjs`) that gives Claude Code the same browser tools.
 - **Safety.** Browser control, remote control of this computer and terminal access are tools you switch on on purpose; each action asks first
   unless Auto is on. Keys stay on this computer and are sent only to the provider address.
