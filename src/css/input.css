@@ -577,3 +577,13 @@ main a.text-accent, main a[class*="text-accent"] { font-weight: 700; }
 #site-header nav a:hover { color: var(--color-theme-text) !important; }
 #site-header a[href="/resources/download"] { font-size: .9375rem !important; font-weight: 600 !important; }
 footer a { font-size: .9375rem; font-weight: 500; }
+
+/* the biggest call to action on a page: one line, large */
+.cta.cta-lg, main a.cta.cta-lg { display: inline-block; font-size: clamp(1.5rem, 3vw, 2rem) !important; font-weight: 700 !important; border-bottom-width: 3px; padding-bottom: 3px; margin-top: .5rem; }
+/* every other call to action that was a pill button (it shows as words): the same heavy accent words and hairline as .cta */
+main :is(a, button).rounded-full.bg-theme-button-bg, main :is(a, button).rounded-full.bg-theme-button-bg.w-full {
+  font-size: 1.0625rem !important; font-weight: 700 !important; color: var(--color-accent) !important; border-bottom: 2px solid currentColor !important;
+  padding: 0 0 1px !important; text-decoration: none !important; white-space: nowrap; line-height: 1.3 !important;
+}
+main :is(a, button).rounded-full.bg-theme-button-bg:hover { opacity: .78; }
+main input[type="submit"], main button[type="submit"] { font-size: 1.0625rem; font-weight: 700; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
