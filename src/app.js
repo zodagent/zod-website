@@ -252,7 +252,7 @@ Alpine.data('modelSelect', () => ({
 }))
 
 Alpine.data('themeToggle', () => ({
-  theme: localStorage.getItem('marketing-theme') || 'system',
+  theme: localStorage.getItem('marketing-theme') || 'light',
   init() {
     this.applyTheme()
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
@@ -263,11 +263,7 @@ Alpine.data('themeToggle', () => ({
   },
   setTheme(val) {
     this.theme = val
-    if (val === 'system') {
-      localStorage.removeItem('marketing-theme')
-    } else {
-      localStorage.setItem('marketing-theme', val)
-    }
+    localStorage.setItem('marketing-theme', val)
     this.applyTheme()
   },
   applyTheme() {
@@ -347,6 +343,17 @@ function animateLogos() {
   })
 }
 
+// two-column rows (words beside a picture, a heading beside its blocks): the words are always on the left, the picture or blocks on the right
+function alignRows() {
+  document.querySelectorAll('main [class*="lg:flex-row"]').forEach((row) => {
+    const kids = [...row.children]
+    if (kids.length !== 2) return
+    const visual = (k) => k.querySelector('img, video, iframe, [data-ui-example], .grid')
+    const text = kids.find((k) => !visual(k) && k.querySelector('h1, h2, h3, p'))
+    if (text && kids.find((k) => k !== text && visual(k))) { row.dataset.rows = '1'; text.dataset.first = '1' }
+  })
+}
+
 // on the home page the header's logo waits until the big one in the hero has gone off the top
 function heroLogo() {
   const big = document.getElementById('hero-logo'), small = document.getElementById('site-logo')
@@ -362,6 +369,7 @@ function heroLogo() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  alignRows()
   heroLogo()
   pageNav()
   animateLogos()

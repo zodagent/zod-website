@@ -411,7 +411,6 @@ main section h2 { font-weight: 500; letter-spacing: -0.015em; }
 main :is(div, article, a, li)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md) { background: transparent; border: 1px solid var(--color-theme-border-02); border-radius: 12px; transition: background-color .15s ease; }
 main :is(a, article)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md):hover { background: color-mix(in srgb, var(--color-theme-text) 4%, transparent); }
 main section .text-center { text-align: left; }
-main section .text-center.mx-auto, main section .text-center .mx-auto:is(p, h2, h3) { margin-left: 0; margin-right: 0; }
 main section .justify-center:not(.items-center) { justify-content: flex-start; }
 /* side-scrolling rows bleed to the screen edge exactly as far as the page padding */
 main .-mx-g2 { margin-left: -1.5rem; margin-right: -1.5rem; }
@@ -449,6 +448,7 @@ main input[type="submit"], main button[type="submit"] { background: transparent;
 main :is(div, article, a, li)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md),
 main :is(div, article, a, li)[class*="bg-theme-bg"].border.rounded-sm {
   background: transparent !important; border: 0 !important; border-top: 1px solid var(--color-theme-border-02) !important; border-radius: 0 !important; box-shadow: none !important;
+  padding-left: 0 !important; padding-right: 0 !important; padding-top: 1.25rem !important;
 }
 main :is(a, article)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md):hover { background: transparent !important; }
 main :is(a, article)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md):hover :is(h2, h3) { color: var(--color-accent); }
@@ -527,3 +527,29 @@ main section .flex-col-reverse.lg\:flex-row:has(.grid) { flex-direction: column;
 @media (min-width: 1024px) { main section .flex-col-reverse.lg\:flex-row:has(.grid) { flex-direction: row; align-items: flex-start; } }
 main section [class*="lg:flex-row-reverse"]:has(.grid) { flex-direction: column; }
 @media (min-width: 1024px) { main section [class*="lg:flex-row-reverse"]:has(.grid) { flex-direction: row; align-items: flex-start; } }
+
+/* ===== one type scale for the whole site =====
+   page title 52 · section title 30 · closing line 60 · block title 16 · intro 16 (lead under a page title 18) · body 14 · every blue link and its grey twin 14 */
+main section h2 { font-size: clamp(1.5rem, 2.6vw, 1.875rem) !important; line-height: 1.15 !important; font-weight: 500 !important; }
+main section h2[class*="md:text-7xl"], main section h2[class*="md:text-6xl"] { font-size: clamp(2.25rem, 5vw, 3.75rem) !important; line-height: 1.05 !important; }
+main section .grid h2, main section li h2 { font-size: 1rem !important; line-height: 1.3 !important; }
+main section h3 { font-size: 1rem !important; line-height: 1.3 !important; font-weight: 500 !important; }
+main section :is(h1) + p { font-size: 1.125rem !important; line-height: 1.5 !important; }
+main section h2 + p { font-size: 1rem !important; line-height: 1.55 !important; }
+main section .grid p, main section li p { font-size: .875rem !important; line-height: 1.6 !important; }
+main :is(a, button)[class*="text-accent"], main .text-\[15px\], main .text-\[15px\] a { font-size: .875rem !important; font-weight: 500; }
+main .text-\[15px\] a:not([class*="text-accent"]) { font-weight: 400; }
+/* narrow centred containers sit on the page's left edge like everything else */
+main .mx-auto:not(.max-w-\[1200px\]):not(.max-w-\[1248px\]):is([class*="max-w-"]) { margin-left: max(0px, calc((100% - 1200px) / 2)) !important; margin-right: auto !important; }
+
+.max-w-\[1200px\] > section.px-g2, .max-w-\[1200px\] section.px-g2 { padding-left: 0; padding-right: 0; }
+main section .px-g2 { padding-left: 0; padding-right: 0; }
+
+/* words left, picture or blocks right, on every row of two */
+@media (min-width: 1024px) {
+  main [data-rows] { flex-direction: row !important; align-items: center; }
+  main [data-rows] > [data-first] { order: -1; }
+}
+
+/* menus: plain words on the page's own background, in both colour modes */
+.nav-row:hover { background: color-mix(in srgb, var(--color-theme-text) 7%, transparent); }
