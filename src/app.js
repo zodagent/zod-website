@@ -1,5 +1,6 @@
 import { markPathD, runMarkLoop } from './logoMorph.js'
 import { startFaviconAnimation } from './favicon.js'
+import { pageNav } from './pageNav.js'
 import Alpine from 'alpinejs'
 import collapse from '@alpinejs/collapse'
 
@@ -362,6 +363,7 @@ function heroLogo() {
 
 document.addEventListener('DOMContentLoaded', () => {
   heroLogo()
+  pageNav()
   animateLogos()
   initScrollAnimations()
   initSkipNav()
