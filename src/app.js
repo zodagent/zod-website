@@ -108,6 +108,39 @@ Alpine.data('marketplace', () => ({
   },
 }))
 
+// GitHub: the stars of the three repositories, read from the public API once an hour and kept in this browser; nothing shows until they are known.
+const GH = ['zod-pwa', 'zod-daemon', 'zod-browser-extension']
+Alpine.data('github', () => ({
+  stars: {},
+  async init() {
+    try {
+      const kept = JSON.parse(localStorage.getItem('zod-gh') || 'null')
+      if (kept && Date.now() - kept.at < 3600000) return void (this.stars = kept.stars)
+    } catch {}
+    const got = {}
+    await Promise.all(
+      GH.map(async (r) => {
+        try {
+          const j = await (await fetch(`https://api.github.com/repos/zodagent/${r}`)).json()
+          if (typeof j.stargazers_count === 'number') got[r] = j.stargazers_count
+        } catch {}
+      }),
+    )
+    if (Object.keys(got).length) {
+      this.stars = got
+      try {
+        localStorage.setItem('zod-gh', JSON.stringify({ at: Date.now(), stars: got }))
+      } catch {}
+    }
+  },
+  get total() {
+    return Object.values(this.stars).reduce((n, v) => n + v, 0)
+  },
+  of(r) {
+    return this.stars[r] ?? null
+  },
+}))
+
 // The downloads (resources/download.html): the app (from source), the Chrome extension and the daemon. Every link works without the lookup (each points at its
 // repository's latest release); the public GitHub API only adds sizes, versions and dates.
 Alpine.data('download', () => ({

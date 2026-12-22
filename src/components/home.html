@@ -46,6 +46,25 @@
   <div class="mx-auto max-w-[1200px]"><p class="max-w-3xl text-xl md:text-2xl leading-snug tracking-tight text-theme-text-sec text-pretty">Your chats, routines, settings and connectors live in files on your computer, in a folder you can back up. The only traffic that leaves is what you send to the model you link and the connectors you add.</p></div>
 </section>
 
+<!-- Open source -->
+<section class="px-6 py-16 bg-theme-bg text-theme-text" x-data="github">
+  <div class="mx-auto max-w-[1200px]">
+    <h2 class="text-2xl md:text-3xl tracking-tight font-medium mb-3">Open source, all of it.</h2>
+    <p class="max-w-2xl text-base text-theme-text-sec text-pretty mb-8">The app, the daemon and the Chrome extension are on GitHub under the MIT license. Read the code, ask a question, or send a pull request that removes something.</p>
+    <div class="grid gap-8 md:grid-cols-3">
+      <div class="border-t border-theme-border-02 pt-5"><h3 class="text-base font-medium"><a href="https://github.com/zodagent/zod-pwa" target="_blank" rel="noopener" class="text-accent no-underline">The app</a><span class="text-theme-text-tertiary" x-show="of('zod-pwa') !== null" x-cloak> &#9733; <span x-text="of('zod-pwa')"></span></span></h3><p class="mt-2 text-sm text-theme-text-sec">A website that runs in your browser. No server, no account.</p></div>
+      <div class="border-t border-theme-border-02 pt-5"><h3 class="text-base font-medium"><a href="https://github.com/zodagent/zod-daemon" target="_blank" rel="noopener" class="text-accent no-underline">The daemon</a><span class="text-theme-text-tertiary" x-show="of('zod-daemon') !== null" x-cloak> &#9733; <span x-text="of('zod-daemon')"></span></span></h3><p class="mt-2 text-sm text-theme-text-sec">One Go program: files, a terminal, routines and an MCP server.</p></div>
+      <div class="border-t border-theme-border-02 pt-5"><h3 class="text-base font-medium"><a href="https://github.com/zodagent/zod-browser-extension" target="_blank" rel="noopener" class="text-accent no-underline">The Chrome extension</a><span class="text-theme-text-tertiary" x-show="of('zod-browser-extension') !== null" x-cloak> &#9733; <span x-text="of('zod-browser-extension')"></span></span></h3><p class="mt-2 text-sm text-theme-text-sec">Lets the agent use your own Chrome.</p></div>
+    </div>
+    <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2 text-[15px]">
+      <a href="https://github.com/zodagent/zod-pwa" target="_blank" rel="noopener" class="cta">Star on GitHub &#9733;</a>
+      <a href="https://github.com/zodagent/zod-pwa/blob/main/.github/CONTRIBUTING.md" target="_blank" rel="noopener" class="text-theme-text-sec no-underline">Contributing</a>
+      <a href="https://github.com/zodagent/zod-pwa/blob/main/.github/CODE_OF_CONDUCT.md" target="_blank" rel="noopener" class="text-theme-text-sec no-underline">Code of conduct</a>
+      <a href="https://github.com/zodagent/zod-pwa/discussions" target="_blank" rel="noopener" class="text-theme-text-sec no-underline">Discussions</a>
+    </div>
+  </div>
+</section>
+
 <!-- Master demo -->
 <section class="px-6 pb-24 bg-theme-bg text-theme-text">
   <div class="mx-auto max-w-[1200px]">
