@@ -587,3 +587,8 @@ main :is(a, button).rounded-full.bg-theme-button-bg, main :is(a, button).rounded
 }
 main :is(a, button).rounded-full.bg-theme-button-bg:hover { opacity: .78; }
 main input[type="submit"], main button[type="submit"] { font-size: 1.0625rem; font-weight: 700; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+
+/* a page's opening block and the screenshot under it sit close together (the 5rem section padding left a wide gap) */
+main section:has(+ section[data-page-shot]) { padding-bottom: 1.25rem !important; }
+main section[data-page-shot] { padding-top: 1.25rem !important; }
+main section:has(+ section[data-page-shot]) .mb-v2 { margin-bottom: 1rem; }
