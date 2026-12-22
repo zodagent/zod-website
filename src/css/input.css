@@ -537,8 +537,8 @@ main section h3 { font-size: 1rem !important; line-height: 1.3 !important; font-
 main section :is(h1) + p { font-size: 1.125rem !important; line-height: 1.5 !important; }
 main section h2 + p { font-size: 1rem !important; line-height: 1.55 !important; }
 main section .grid p, main section li p { font-size: .875rem !important; line-height: 1.6 !important; }
-main :is(a, button)[class*="text-accent"], main .text-\[15px\], main .text-\[15px\] a { font-size: .875rem !important; font-weight: 500; }
-main .text-\[15px\] a:not([class*="text-accent"]) { font-weight: 400; }
+main :is(a, button)[class*="text-accent"], main .text-\[15px\], main .text-\[15px\] a { font-size: 1rem !important; font-weight: 600; }
+main .text-\[15px\] a:not([class*="text-accent"]) { font-weight: 500; }
 /* narrow centred containers sit on the page's left edge like everything else */
 main .mx-auto:not(.max-w-\[1200px\]):not(.max-w-\[1248px\]):is([class*="max-w-"]) { margin-left: max(0px, calc((100% - 1200px) / 2)) !important; margin-right: auto !important; }
 
@@ -559,3 +559,21 @@ main > .max-w-\[1200px\].px-g2 { padding-left: 0; padding-right: 0; }
 main > .max-w-\[1200px\] > .max-w-\[1280px\] { max-width: 1200px; }
 main aside a.bg-theme-card-hex { background: color-mix(in srgb, var(--color-theme-text) 7%, transparent); box-shadow: inset 2px 0 0 var(--color-accent); }
 main aside a { transition: background-color .15s ease, color .15s ease; }
+
+/* ===== links and calls to action: bigger and bolder, in the same quiet design (words, no buttons) ===== */
+/* the main call to action: the words in the accent colour, heavy, with a hairline under them */
+.cta, main a.cta, header a.cta {
+  color: var(--color-accent) !important; font-size: 1.0625rem !important; font-weight: 700 !important; letter-spacing: -0.005em;
+  text-decoration: none !important; border-bottom: 2px solid currentColor; padding-bottom: 1px; white-space: nowrap; transition: opacity .15s ease;
+}
+.cta:hover { opacity: .78; }
+/* the row of links under a heading */
+main .text-\[15px\] a, main .text-\[15px\] a:not([class*="text-accent"]) { font-size: 1.0625rem !important; font-weight: 600 !important; }
+/* links inside text are underlined and a weight heavier, so they can be seen */
+main :is(p, li, dd) a:not(.cta):not([class*="no-underline"]) { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+main a.text-accent, main a[class*="text-accent"] { font-weight: 700; }
+/* the bar: readable words, the one that matters in accent */
+#site-header nav a { font-size: .9375rem !important; font-weight: 500; color: color-mix(in srgb, var(--color-theme-text) 82%, transparent) !important; }
+#site-header nav a:hover { color: var(--color-theme-text) !important; }
+#site-header a[href="/resources/download"] { font-size: .9375rem !important; font-weight: 600 !important; }
+footer a { font-size: .9375rem; font-weight: 500; }
