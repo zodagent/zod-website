@@ -116,10 +116,12 @@ Alpine.data('download', () => ({
   releases: 'https://github.com/zodagent/zod-daemon/releases',
   items: [
     { id: 'app', name: 'The Zod app',
-      note: 'Chat, search, routines and connectors on your computer, installed from your browser as a web app. Your work stays in files on your computer; there is no account. Needs Bun. The source is public to read and all rights are reserved.',
-      variants: [{ label: 'Source and instructions', url: 'https://github.com/zodagent/zod-pwa#run', meta: 'zodagent/zod-pwa' }],
-      code: [{ label: 'Build and start it', text: 'git clone --recurse-submodules https://github.com/zodagent/zod-pwa\ncd zod-pwa\nbun install && bun run build\nbun src/server/browser-server.js' }],
-      foot: 'Then open http://127.0.0.1:8790 and use the Install icon in Chrome or Edge to add it as an app.' },
+      note: 'Open it in your browser: nothing to install and no server. Your chats and settings stay in this browser, and your model key never leaves it. Use the Install icon in Chrome or Edge to keep it as an app. It updates itself, and offers Update now. Public to read, all rights reserved.',
+      variants: [
+        { label: 'Open the web app', url: 'https://zodagent.github.io/zod-pwa/', meta: 'zodagent.github.io/zod-pwa' },
+        { label: 'Source on GitHub', url: 'https://github.com/zodagent/zod-pwa', meta: 'zodagent/zod-pwa' },
+      ],
+      foot: 'On its own the app chats with any OpenAI-compatible model you link in Settings. Files, a terminal, your browser and routines come from the daemon and the extension.' },
     { id: 'extension', name: 'The Chrome extension',
       note: 'Zod Browser puts a chat beside any page and lets the agent use your own Chrome: tabs, pages and forms, logged in as you. It works with the app and the daemon. Open source (MIT), for Chrome 116 or newer.',
       variants: [{ label: 'Chrome', url: 'https://github.com/zodagent/zod-browser-extension/releases/latest', meta: 'zod-browser-extension.zip', api: 'zodagent/zod-browser-extension', pick: /\.zip$/i }],
