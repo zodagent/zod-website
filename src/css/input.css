@@ -51,9 +51,13 @@
   font-display: swap;
 }
 
+@font-face { font-family: 'Inter'; src: url('/fonts/InterVariable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/fonts/JetBrainsMono-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
 :root {
-  --font-sans: 'ZodGothic', 'ZodGothic Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'berkeleyMono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
   --font-serif: 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
 
   --g: calc(10rem / 16);
@@ -64,7 +68,7 @@
   --color-theme-bg: #f7f7f4;
   --color-theme-fg: #26251e;
   --color-theme-fg-02: #33322b;
-  --color-theme-accent: #00a3f5;
+  --color-theme-accent: #e8b84a;
   --color-theme-card-hex: #efede6;
   --color-theme-card-01-hex: #e7e5dd;
   --color-theme-card-02-hex: #dfddd4;
@@ -84,17 +88,17 @@
 }
 
 [data-theme="dark"] {
-  --color-theme-bg: #14120b;
-  --color-theme-fg: #edecec;
+  --color-theme-bg: #1b1b1a;
+  --color-theme-fg: #f1efe9;
   --color-theme-fg-02: #c8c7c5;
-  --color-theme-card-hex: #1f1d16;
-  --color-theme-card-01-hex: #242119;
+  --color-theme-card-hex: #232322;
+  --color-theme-card-01-hex: #2a2a28;
   --color-theme-card-02-hex: #29251c;
   --color-theme-card-03-hex: #2e2a20;
   --color-theme-card-04-hex: #332e23;
-  --color-theme-card-hover-hex: #242119;
-  --color-theme-card-hover-light-hex: #1f1d16;
-  --color-theme-card-warm-hex: #1c1713;
+  --color-theme-card-hover-hex: #2a2a28;
+  --color-theme-card-hover-light-hex: #232322;
+  --color-theme-card-warm-hex: #222221;
   --color-theme-border-01: rgba(237, 236, 236, 0.08);
   --color-theme-border-02: rgba(237, 236, 236, 0.13);
   --color-theme-border-02-5: rgba(237, 236, 236, 0.24);
@@ -105,17 +109,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-theme-bg: #14120b;
-    --color-theme-fg: #edecec;
+    --color-theme-bg: #1b1b1a;
+    --color-theme-fg: #f1efe9;
     --color-theme-fg-02: #c8c7c5;
-    --color-theme-card-hex: #1f1d16;
-    --color-theme-card-01-hex: #242119;
+    --color-theme-card-hex: #232322;
+    --color-theme-card-01-hex: #2a2a28;
     --color-theme-card-02-hex: #29251c;
     --color-theme-card-03-hex: #2e2a20;
     --color-theme-card-04-hex: #332e23;
-    --color-theme-card-hover-hex: #242119;
-    --color-theme-card-hover-light-hex: #1f1d16;
-    --color-theme-card-warm-hex: #1c1713;
+    --color-theme-card-hover-hex: #2a2a28;
+    --color-theme-card-hover-light-hex: #232322;
+    --color-theme-card-warm-hex: #222221;
     --color-theme-border-01: rgba(237, 236, 236, 0.08);
     --color-theme-border-02: rgba(237, 236, 236, 0.13);
     --color-theme-border-02-5: rgba(237, 236, 236, 0.24);
@@ -344,7 +348,7 @@ img[data-wallpaper] { animation: wall-drift 26s ease-in-out infinite alternate; 
 [data-slide-shot] img.tour-frame.is-prev { transform: translateX(-7%) scale(0.965); }
 [data-slide-shot] img.tour-frame.is-on { opacity: 1; transform: translateX(0) scale(1); animation: ui-drift 8s ease-out both; }
 .tour-progress { height: 3px; border-radius: 2px; background: color-mix(in srgb, currentColor 12%, transparent); overflow: hidden; margin-top: 14px; }
-.tour-progress i { display: block; height: 100%; width: 100%; background: var(--color-accent, #00a3f5); transform-origin: left center; transform: scaleX(0); animation: ui-progress var(--tour-ms, 6500ms) linear both; }
+.tour-progress i { display: block; height: 100%; width: 100%; background: var(--color-accent, #e8b84a); transform-origin: left center; transform: scaleX(0); animation: ui-progress var(--tour-ms, 6500ms) linear both; }
 .tour-progress.is-paused i { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   [data-ui-example] img.ui-shot-gif, [data-slide-shot] img { transition: opacity 0.2s ease; }
@@ -364,3 +368,11 @@ img[data-wallpaper] { animation: wall-drift 26s ease-in-out infinite alternate; 
 /* the stage is exactly 16:9, so a screenshot is shown whole, never cropped */
 .relative:has(> [data-slide-shot]) { aspect-ratio: 16 / 9; }
 .relative:has(> [data-slide-shot]) > img { display: none; }
+
+.tour-bar { animation: ui-progress linear both; transform: scaleX(0); }
+.tour-bar.is-paused { animation-play-state: paused; }
+/* tour: a plain crossfade, the screenshot always fills its frame */
+[data-slide-shot] img.tour-frame, [data-slide-shot] img.tour-frame.is-prev { transform: none; transition: opacity .5s ease; }
+[data-slide-shot] img.tour-frame.is-on { transform: none; animation: none; }
+[data-slide-shot]::before { display: none; }
+[data-slide-shot] img.tour-frame { max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; object-fit: cover; }

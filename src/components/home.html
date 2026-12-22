@@ -1,381 +1,114 @@
-<main id="main">
-
 <!-- Hero -->
-<section class="px-g2 py-[2.5rem] bg-theme-bg text-theme-text">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="text-left mb-v1.5 max-w-3xl">
-      <h1 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1 mt-v3">Make it yours. One agent workspace on your computer that does the work, and asks before it changes anything.</h1>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-2xl">Zod is a local-first app. Chat with an agent that uses real tools, search everything from one bar, set routines that run on their own, and teach it your own way of working with Soul. It works with <strong class="text-theme-text font-medium">any OpenAI-compatible model</strong> . There is no account to make and no sign-in: your data stays in files on your computer. Zod is in beta.</p>
-      <div class="flex flex-col sm:flex-row justify-start items-stretch sm:items-center gap-3 sm:gap-x-g2 w-full max-w-xs sm:max-w-none">
-        <div>
-          <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/book-a-demo">Book a demo<i data-lucide="arrow-right" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a>
-        </div>
-        <div class="hidden md:block"><a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex" href="/resources/docs">Read the docs<i data-lucide="arrow-right" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a></div>
+<section class="pt-14 px-6 bg-theme-bg text-theme-text">
+  <div class="mx-auto max-w-[1200px]">
+    <div class="pt-20 md:pt-28 pb-12 md:pb-16 max-w-2xl">
+      <p class="font-mono text-xs text-theme-text-tertiary mb-5 tracking-wide">ZOD &middot; BETA &middot; LOCAL-FIRST</p>
+      <h1 class="text-4xl md:text-6xl font-medium tracking-tight leading-[1.05] text-balance">An agent workspace that asks before it acts.</h1>
+      <p class="mt-6 text-base md:text-lg text-theme-text-sec text-pretty">Chat, search, routines and connectors in one quiet window on your computer. Any model. No account. Your data stays in files.</p>
+      <div class="mt-8 flex items-center gap-7 text-[15px]">
+        <a href="/resources/download" class="text-accent hover:opacity-80 transition-opacity no-underline font-medium">Download</a>
+        <a href="/resources/docs" class="text-theme-text-sec hover:text-theme-text transition-colors no-underline">Read the docs</a>
+        <a href="/book-a-demo" class="text-theme-text-sec hover:text-theme-text transition-colors no-underline">Book a demo</a>
       </div>
     </div>
-    <div class="media-border-w-full relative overflow-hidden rounded-sm shadow-lg ring-1 ring-white/10" style="padding-bottom: 56.25%;">
-      <iframe class="absolute inset-0 w-full h-full rounded-sm" src="https://www.youtube.com/embed/iH--kruBEF0?autoplay=1&mute=1&loop=1&playlist=iH--kruBEF0&rel=0&modestbranding=1&controls=1" title="Zod demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <img src="/images/screens/v3/home.webp" alt="Zod: a sidebar of chats, a wallpaper and one message box" width="1920" height="1080" fetchpriority="high" class="w-full h-auto rounded-xl ring-1 ring-white/10 shadow-2xl"/>
+  </div>
+</section>
+
+<!-- Video -->
+<section class="px-6 pt-8 pb-24 bg-theme-bg text-theme-text" id="watch">
+  <div class="mx-auto max-w-[1200px]" x-data="{ play: false }">
+    <div class="flex items-end justify-between gap-6 mb-8">
+      <div class="max-w-xl">
+        <h2 class="text-2xl md:text-3xl font-medium tracking-tight">Watch Zod work.</h2>
+        <p class="mt-2 text-sm md:text-base text-theme-text-sec">A short look: one message, real tools, an Allow card, and a routine that runs by itself.</p>
+      </div>
+      <a href="https://www.youtube.com/watch?v=iH--kruBEF0" target="_blank" rel="noopener" class="hidden sm:inline text-sm text-theme-text-sec hover:text-theme-text no-underline shrink-0">Open on YouTube &rarr;</a>
+    </div>
+    <div class="relative overflow-hidden rounded-xl ring-1 ring-white/10 shadow-2xl bg-black aspect-video">
+      <template x-if="!play">
+        <button type="button" @click="play = true" aria-label="Play the Zod demo video" class="group absolute inset-0 w-full h-full p-0 border-0 cursor-pointer bg-transparent">
+          <img src="/images/screens/v3/chat-allow.webp" alt="" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy"/>
+          <span class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></span>
+          <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-20 h-20 rounded-full bg-[#e8b84a] text-[#1b1b1a] shadow-xl transition-transform group-hover:scale-105">
+            <svg class="w-8 h-8 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
+      </template>
+      <template x-if="play">
+        <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/iH--kruBEF0?autoplay=1&rel=0&modestbranding=1" title="Zod demo" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </template>
     </div>
   </div>
 </section>
 
-<!-- Value Prop -->
-<section class="px-g2 py-[3rem] bg-theme-card text-theme-text">
-  <div class="w-full mx-auto max-w-[1300px] px-g2 text-center">
-    <p class="text-lg md:text-xl leading-relaxed text-balance max-w-3xl mx-auto text-theme-text-sec">Your chats, routines, settings and connectors live in files on your computer, in a folder you can back up. The only traffic that leaves is what you send to the model you link and the connectors you add.</p>
-  </div>
-</section>
-
-<!-- Master demo -->
-<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="text-center mx-auto mb-v2.5 max-w-prose-medium-wide">
-      <h2 class="text-2xl md:text-4xl font-normal tracking-tight text-balance mx-auto">One workspace, every feature.</h2>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty mt-v0.5">Hover to replay a tour of the real app: search, routines, connectors and a chat where the agent uses tools and asks before it acts.</p>
+<!-- Tour: the real app, one screen at a time -->
+<section class="px-6 py-24 bg-theme-bg text-theme-text border-t border-theme-border-02" id="tour" x-data="tour" @mouseenter="pause = true" @mouseleave="pause = false" @keydown.arrow-right.window="if ($el.matches(':hover')) next()" @keydown.arrow-left.window="if ($el.matches(':hover')) prev()">
+  <div class="mx-auto max-w-[1200px]">
+    <div class="mb-10 max-w-xl">
+      <h2 class="text-2xl md:text-3xl font-medium tracking-tight">Take the tour.</h2>
+      <p class="mt-2 text-sm md:text-base text-theme-text-sec">Every part of Zod, in the real app. Pick a screen, or let it play.</p>
     </div>
-    <div class="relative overflow-hidden rounded-sm">
-      <div class="relative w-full h-full"><img alt="" loading="lazy" class="h-auto w-full object-cover aspect-[16/9] rounded-sm" data-wallpaper/><div class="absolute inset-0 z-10" data-ui-example data-ui-src="dashboard" data-ui-gif="master-demo"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Tour: a slideshow of every feature -->
-<section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text" id="tour" x-data="tour" @mouseenter="pause = true" @mouseleave="pause = false">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="text-center mx-auto mb-v2.5 max-w-prose-medium-wide">
-      <h2 class="text-2xl md:text-4xl font-normal tracking-tight text-balance mx-auto">Take the tour.</h2>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty mt-v0.5">Every part of Zod, in the real app. Use the arrows, the list or the dots.</p>
-    </div>
-    <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-g1.5 items-start">
-      <nav class="hidden lg:flex flex-col gap-px max-h-[560px] overflow-y-auto pr-2" aria-label="Features">
+    <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8 lg:gap-10 items-start">
+      <nav class="flex lg:flex-col gap-1 lg:gap-0 overflow-x-auto lg:overflow-y-auto lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-6 px-6 lg:mx-0 lg:px-0 pb-1" aria-label="Screens">
         <template x-for="(s, i) in slides" :key="s.shot">
-          <button type="button" @click="go(i)" class="text-left px-3 py-2 rounded-[6px] text-sm transition-colors" :class="i === index ? 'bg-theme-card-hex text-theme-text font-medium' : 'text-theme-text-sec hover:bg-theme-card-hex'" x-text="s.title"></button>
+          <div class="shrink-0 lg:shrink">
+            <p x-show="newGroup(i)" class="hidden lg:block text-[11px] tracking-[0.08em] uppercase text-theme-text-tertiary px-3 mt-7 mb-2" :class="i === 0 && '!mt-0'" x-text="groupOf(i)"></p>
+            <button type="button" @click="go(i)" class="relative w-full text-left whitespace-nowrap lg:whitespace-normal pl-4 pr-3 py-1.5 rounded-lg text-[13.5px] transition-colors border-0 cursor-pointer" :class="i === index ? 'bg-white/[0.06] text-theme-text font-medium' : 'bg-transparent text-theme-text-sec hover:text-theme-text hover:bg-white/[0.03]'" :aria-current="i === index">
+              <span x-show="i === index" class="absolute left-1.5 top-2 bottom-2 w-[2px] rounded-full bg-accent" aria-hidden="true"></span><span x-text="s.title"></span>
+              <span x-show="i === index" class="absolute left-4 right-3 bottom-0.5 h-px bg-white/10 overflow-hidden" aria-hidden="true"><template x-for="k in [tick]" :key="k"><i class="tour-bar block h-full w-full bg-accent origin-left" :class="pause && 'is-paused'" :style="'animation-duration:' + ms + 'ms'"></i></template></span>
+            </button>
+          </div>
         </template>
       </nav>
       <div>
-        <div class="relative overflow-hidden rounded-sm">
-          <div class="relative w-full h-full">
-            <img alt="" :src="wall" class="w-full object-cover max-sm:min-h-[200px] sm:min-h-[360px] md:min-h-[480px] lg:min-h-[560px] rounded-sm" loading="lazy"/>
-            <div class="absolute inset-0 z-10" data-slide-shot>
-              <template x-for="(s, i) in slides" :key="s.shot">
-                <img class="tour-frame" :class="{ 'is-on': i === index, 'is-prev': i < index }" :src="'/images/screens/v3/' + s.shot + '.webp'" :alt="s.title + ': a screenshot of Zod'" loading="lazy" :aria-hidden="i === index ? 'false' : 'true'"/>
-              </template>
-            </div>
+        <div class="relative overflow-hidden rounded-xl ring-1 ring-white/10 shadow-2xl bg-black aspect-video" data-slide-shot>
+          <template x-for="(s, i) in slides" :key="s.shot">
+            <img class="tour-frame" :class="{ 'is-on': i === index, 'is-prev': i < index }" :src="'/images/screens/v3/' + s.shot + '.webp'" :alt="s.title + ': a screenshot of Zod'" loading="lazy" :aria-hidden="i === index ? 'false' : 'true'"/>
+          </template>
+        </div>
+        <div class="mt-6 flex items-start justify-between gap-6">
+          <div class="min-w-0 max-w-2xl">
+            <h3 class="text-lg font-medium" x-text="slides[index].title"></h3>
+            <p class="mt-1 text-sm md:text-base leading-relaxed text-theme-text-sec" x-text="slides[index].text"></p>
+            <a :href="slides[index].href" class="inline-block mt-3 text-sm text-accent hover:opacity-80 no-underline">Read more &rarr;</a>
+          </div>
+          <div class="flex items-center gap-4 text-sm shrink-0 pt-1">
+            <button type="button" @click="prev()" class="bg-transparent border-0 p-0 cursor-pointer text-theme-text-sec hover:text-theme-text">&larr; Back</button>
+            <span class="font-mono text-xs text-theme-text-tertiary" x-text="(index + 1) + ' / ' + slides.length"></span>
+            <button type="button" @click="next()" class="bg-transparent border-0 p-0 cursor-pointer text-theme-text-sec hover:text-theme-text">Next &rarr;</button>
           </div>
         </div>
-        <div class="flex items-start justify-between gap-4 mt-v1">
-          <div class="min-w-0">
-            <h3 class="text-base font-semibold" x-text="slides[index].title"></h3>
-            <p class="text-sm text-theme-text-sec leading-relaxed" x-text="slides[index].text"></p>
-            <a :href="slides[index].href" class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/75 transition-colors duration-150 mt-1">Read more<i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" @click="prev()" aria-label="Previous" class="w-9 h-9 rounded-full border border-theme-border flex items-center justify-center hover:bg-theme-card-hex"><i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i></button>
-            <button type="button" @click="next()" aria-label="Next" class="w-9 h-9 rounded-full border border-theme-border flex items-center justify-center hover:bg-theme-card-hex"><i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></button>
-          </div>
-        </div>
-        <div class="tour-progress" :class="pause && 'is-paused'" aria-hidden="true"><template x-for="k in [tick]" :key="k"><i :style="'--tour-ms:' + ms + 'ms'"></i></template></div>
-        <div class="flex flex-wrap justify-center gap-1.5 mt-v1" role="tablist">
-          <template x-for="(s, i) in slides" :key="'d' + s.shot"><button type="button" role="tab" :aria-selected="i === index" :aria-label="s.title" @click="go(i)" class="h-6 flex items-center px-0.5 cursor-pointer"><span class="h-1.5 rounded-full transition-all" :class="i === index ? 'w-6 bg-accent' : 'w-1.5 bg-theme-border'"></span></button></template>
-        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Platform -->
-<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="text-center mx-auto mb-v2.5 max-w-prose-medium-wide">
-      <h2 class="text-2xl md:text-4xl font-normal tracking-tight text-balance mx-auto">Available now on desktop, in Chrome and on your phone.</h2>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty mt-v0.5">Zod runs as a desktop app and as a Chrome extension, and the same app opens on your phone when you scan a code in Settings. Self-hosting and a command-line version are coming soon.</p>
-    </div>
-    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-2 lg:grid-cols-4 items-stretch">
-      <a href="/product/desktop" class="group bg-theme-card-hex rounded-sm p-g1.75 flex flex-col transition-all hover:bg-theme-card-01-hex">
-        <div class="size-10 rounded-lg bg-theme-bg flex items-center justify-center mb-g1">
-          <i data-lucide="monitor" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
-        <h3 class="text-base font-semibold mb-v0.5 group-hover:text-accent transition-colors">Desktop app</h3>
-        <p class="text-sm text-theme-text-sec leading-relaxed grow">The whole workspace as a desktop app. Keep chats, routines and connectors on your computer, and let the agent use a folder, the terminal or the screen when you switch them on.</p>
-        <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">Learn more<i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i></span>
-      </a>
-      <a href="/product/extension" class="group bg-theme-card-hex rounded-sm p-g1.75 flex flex-col transition-all hover:bg-theme-card-01-hex">
-        <div class="size-10 rounded-lg bg-theme-bg flex items-center justify-center mb-g1">
-          <i data-lucide="puzzle" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
-        <h3 class="text-base font-semibold mb-v0.5 group-hover:text-accent transition-colors">Chrome extension</h3>
-        <p class="text-sm text-theme-text-sec leading-relaxed grow">A chat side panel beside any page and a small Zod tab on each website. The agent can use your tabs, windows, groups, bookmarks, history and downloads, and asks first.</p>
-        <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">Learn more<i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i></span>
-      </a>
-      <a href="/resources/docs/phone" class="group bg-theme-card-hex rounded-sm p-g1.75 flex flex-col transition-all hover:bg-theme-card-01-hex">
-        <div class="size-10 rounded-lg bg-theme-bg flex items-center justify-center mb-g1">
-          <i data-lucide="smartphone" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
-        <h3 class="text-base font-semibold mb-v0.5 group-hover:text-accent transition-colors">Your phone</h3>
-        <p class="text-sm text-theme-text-sec leading-relaxed grow">Turn on Phone access in Settings, scan the code, and Zod opens on your phone as an app: a Chats screen, full-screen panels and swipes. You can chat and read; changes stay on your computer.</p>
-        <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">Learn more<i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i></span>
-      </a>
-      <a href="/product/web" class="group bg-theme-card-hex rounded-sm p-g1.75 flex flex-col transition-all hover:bg-theme-card-01-hex">
-        <div class="size-10 rounded-lg bg-theme-bg flex items-center justify-center mb-g1">
-          <i data-lucide="globe" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
-        <h3 class="text-base font-semibold mb-v0.5 group-hover:text-accent transition-colors">Web, self-hosted &amp; CLI <span class="ml-1 align-middle rounded-full bg-theme-card px-2 py-0.5 text-[11px] font-normal text-theme-text-sec">Soon</span></h3>
-        <p class="text-sm text-theme-text-sec leading-relaxed grow">Coming soon: host Zod on your own server with a password, or run it from the command line.</p>
-        <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">Learn more<i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i></span>
-      </a>
+<!-- Three promises -->
+<section class="px-6 py-24 bg-theme-bg text-theme-text">
+  <div class="mx-auto max-w-[1200px] grid gap-12 md:grid-cols-3">
+    <div><h2 class="text-lg font-medium mb-2">Asks first</h2><p class="text-sm leading-relaxed text-theme-text-sec">Every step the agent takes is shown in one quiet card. Anything that changes something stops at Allow or Deny.</p></div>
+    <div><h2 class="text-lg font-medium mb-2">Works on its own</h2><p class="text-sm leading-relaxed text-theme-text-sec">Set a routine once and Zod runs it on schedule, then tells you once, clearly, what it did.</p></div>
+    <div><h2 class="text-lg font-medium mb-2">Stays with you</h2><p class="text-sm leading-relaxed text-theme-text-sec">Chats, settings and connectors are files in a folder you can read, back up and take with you.</p></div>
+  </div>
+</section>
+
+<!-- Get it -->
+<section class="px-6 pb-28 bg-theme-bg text-theme-text">
+  <div class="mx-auto max-w-[1200px]">
+    <h2 class="text-2xl md:text-3xl font-medium tracking-tight mb-8">Get Zod</h2>
+    <div class="border-b border-theme-border-02">
+      <a href="/product/desktop" class="group flex items-baseline justify-between gap-6 py-5 border-t border-theme-border-02 no-underline text-theme-text hover:text-accent transition-colors"><span class="text-lg font-medium w-48 shrink-0">Desktop app</span><span class="text-sm text-theme-text-sec grow">Mac, Windows and Linux. The whole workspace.</span><span aria-hidden="true">&rarr;</span></a><a href="/product/extension" class="group flex items-baseline justify-between gap-6 py-5 border-t border-theme-border-02 no-underline text-theme-text hover:text-accent transition-colors"><span class="text-lg font-medium w-48 shrink-0">Chrome extension</span><span class="text-sm text-theme-text-sec grow">A side panel beside any page, with your tabs.</span><span aria-hidden="true">&rarr;</span></a><a href="/resources/docs/phone" class="group flex items-baseline justify-between gap-6 py-5 border-t border-theme-border-02 no-underline text-theme-text hover:text-accent transition-colors"><span class="text-lg font-medium w-48 shrink-0">Your phone</span><span class="text-sm text-theme-text-sec grow">Scan a code in Settings and it opens as an app.</span><span aria-hidden="true">&rarr;</span></a><a href="/resources/changelog" class="group flex items-baseline justify-between gap-6 py-5 border-t border-theme-border-02 no-underline text-theme-text hover:text-accent transition-colors"><span class="text-lg font-medium w-48 shrink-0">Changelog</span><span class="text-sm text-theme-text-sec grow">What changed, in plain words.</span><span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>
 
-<!-- Use cases -->
-<section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="text-center mx-auto mb-v2.5 max-w-prose-medium-wide">
-      <h2 class="text-2xl md:text-4xl font-normal tracking-tight text-balance mx-auto">Built for real work.</h2>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty mt-v0.5">Zod is one workspace for the work you repeat. Here is what it is for.</p>
-    </div>
-    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-stretch">
-      <div class="bg-theme-bg rounded-sm p-g1.75 flex flex-col">
-        <div class="size-10 rounded-lg bg-theme-card border border-theme-border-02 flex items-center justify-center mb-g1">
-          <i data-lucide="search" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
-        <h3 class="text-base font-semibold mb-v0.5">Research &amp; briefings</h3>
-        <p class="text-sm text-theme-text-sec leading-relaxed grow">Point the Researcher agent at a topic and get a short brief with sources. Make it a routine and it is waiting for you every morning.</p>
-        <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">See a routine<i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i></span>
-      </div>
-      <div class="bg-theme-bg rounded-sm p-g1.75 flex flex-col">
-        <div class="size-10 rounded-lg bg-theme-card border border-theme-border-02 flex items-center justify-center mb-g1">
-          <i data-lucide="terminal" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
-        <h3 class="text-base font-semibold mb-v0.5">Coding partner</h3>
-        <p class="text-sm text-theme-text-sec leading-relaxed grow">Choose a working folder. The agent reads, searches, edits and tests the project, and asks before it changes anything.</p>
-        <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">See how it asks<i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i></span>
-      </div>
-      <div class="bg-theme-bg rounded-sm p-g1.75 flex flex-col">
-        <div class="size-10 rounded-lg bg-theme-card border border-theme-border-02 flex items-center justify-center mb-g1">
-          <i data-lucide="calendar-clock" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
-        <h3 class="text-base font-semibold mb-v0.5">Routines that run themselves</h3>
-        <p class="text-sm text-theme-text-sec leading-relaxed grow">Digests, stand-ups and reminders: by hand, once, every few minutes, daily, weekdays, weekly, or when something happens. A month calendar shows what ran and what will.</p>
-        <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">See the calendar<i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i></span>
-      </div>
-      <div class="bg-theme-bg rounded-sm p-g1.75 flex flex-col">
-        <div class="size-10 rounded-lg bg-theme-card border border-theme-border-02 flex items-center justify-center mb-g1">
-          <i data-lucide="plug" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
-        <h3 class="text-base font-semibold mb-v0.5">Your business apps</h3>
-        <p class="text-sm text-theme-text-sec leading-relaxed grow">Connect your own apps with MCP: mail, calendar, files, databases and anything with a server..</p>
-        <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">See connectors<i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i></span>
-      </div>
-      <div class="bg-theme-bg rounded-sm p-g1.75 flex flex-col">
-        <div class="size-10 rounded-lg bg-theme-card border border-theme-border-02 flex items-center justify-center mb-g1">
-          <i data-lucide="app-window" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
-        <h3 class="text-base font-semibold mb-v0.5">Your browser, tidied</h3>
-        <p class="text-sm text-theme-text-sec leading-relaxed grow">With the Chrome extension, ask Zod to read a page, fill a form, group your tabs by topic or find that page you visited last week.</p>
-        <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">See the extension<i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i></span>
-      </div>
-      <div class="bg-theme-bg rounded-sm p-g1.75 flex flex-col">
-        <div class="size-10 rounded-lg bg-theme-card border border-theme-border-02 flex items-center justify-center mb-g1">
-          <i data-lucide="shield-check" class="w-5 h-5 text-accent" aria-hidden="true"></i>
-        </div>
-        <h3 class="text-base font-semibold mb-v0.5">Private &amp; local-first</h3>
-        <p class="text-sm text-theme-text-sec leading-relaxed grow">Your chats, routines, files and settings live in files on your computer. Only the requests you choose go to the model and connectors you set up. There is no account and no Zod server: nothing holds your work but your own computer.</p>
-        <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">Read the security notes<i data-lucide="arrow-right" class="w-3 h-3" aria-hidden="true"></i></span>
-      </div>
+<section class="px-6 py-28 bg-theme-bg text-theme-text border-t border-theme-border-02">
+  <div class="mx-auto max-w-[1200px] flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+    <h2 class="text-3xl md:text-5xl font-medium tracking-tight leading-[1.05] max-w-xl text-balance">Make it yours.</h2>
+    <div class="flex items-center gap-7 text-[15px]">
+      <a href="/resources/download" class="text-accent font-medium hover:opacity-80 no-underline">Download</a>
+      <a href="/book-a-demo" class="text-theme-text-sec hover:text-theme-text no-underline">Book a demo</a>
     </div>
   </div>
 </section>
-
-<!-- Feature Cards -->
-<section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="flex flex-col-reverse lg:flex-row items-center gap-g2 lg:gap-[3.5rem]">
-      <div class="w-full lg:w-1/4">
-        <div class="max-w-prose">
-          <h3 class="text-xl font-semibold tracking-tight leading-snug text-balance mb-v1">Any model. Your choice.</h3>
-          <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2">Link OpenAI, OpenRouter or a local server such as Ollama or LM Studio: anything that speaks <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">/v1/chat/completions</code>. Change the model from the chat at any time.</p>
-          <a class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/75 transition-colors duration-150" href="/resources/docs/model">Link a model<i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
-        </div>
-      </div>
-      <div class="w-full lg:w-3/4">
-        <div class="relative overflow-hidden rounded-sm">
-          <div class="relative w-full h-full"><img alt="" loading="lazy" class="h-auto w-full object-cover aspect-[4/3] rounded-sm" data-wallpaper/><div class="absolute inset-0 z-10" data-ui-example data-ui-src="settings-providers"></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="flex flex-col lg:flex-row-reverse items-center gap-g2 lg:gap-[3.5rem]">
-      <div class="w-full lg:w-1/4">
-        <div class="max-w-prose">
-          <h3 class="text-xl font-semibold tracking-tight leading-snug text-balance mb-v1">An agent that uses real tools</h3>
-          <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2">The agent calls nearly a hundred built-in tools and every tool your connected MCP servers offer, reads before it states a fact, and keeps going until the task is done. Anything that changes something waits for your yes.</p>
-          <a class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/75 transition-colors duration-150" href="/resources/docs/tools">Explore the tools<i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
-        </div>
-      </div>
-      <div class="w-full lg:w-3/4">
-        <div class="relative overflow-hidden rounded-sm">
-          <div class="relative w-full h-full"><img alt="" loading="lazy" class="h-auto w-full object-cover aspect-[4/3] rounded-sm" data-wallpaper/><div class="absolute inset-0 z-10" data-ui-example data-ui-src="settings-tools" data-ui-gif="gif-tool-loop"></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="flex flex-col-reverse lg:flex-row items-center gap-g2 lg:gap-[3.5rem]">
-      <div class="w-full lg:w-1/4">
-        <div class="max-w-prose">
-          <h3 class="text-xl font-semibold tracking-tight leading-snug text-balance mb-v1">Answers you can read and act on</h3>
-          <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2">Zod draws tables, charts, figures, forms, lists and cards right in the chat, shows each tool step in one quiet card, and puts an Allow and Deny card in front of anything that changes something.</p>
-          <a class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/75 transition-colors duration-150" href="/resources/docs/getting-started">See a chat<i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
-        </div>
-      </div>
-      <div class="w-full lg:w-3/4">
-        <div class="relative overflow-hidden rounded-sm">
-          <div class="relative w-full h-full"><img alt="" loading="lazy" class="h-auto w-full object-cover aspect-[4/3] rounded-sm" data-wallpaper/><div class="absolute inset-0 z-10" data-ui-example data-ui-src="chat-structured" data-ui-gif="gif-chat-streaming"></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="flex flex-col lg:flex-row-reverse items-center gap-g2 lg:gap-[3.5rem]">
-      <div class="w-full lg:w-1/4">
-        <div class="max-w-prose">
-          <h3 class="text-xl font-semibold tracking-tight leading-snug text-balance mb-v1">Routines that actually run</h3>
-          <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2">Write a routine in plain words, as steps in the Zod language, or both. Test the steps with a dry run that changes nothing, then choose who does it and <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">when</code> . Each run is saved with its result.</p>
-          <a class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/75 transition-colors duration-150" href="/resources/docs/routines">Make a routine<i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
-        </div>
-      </div>
-      <div class="w-full lg:w-3/4">
-        <div class="relative overflow-hidden rounded-sm">
-          <div class="relative w-full h-full"><img alt="" loading="lazy" class="h-auto w-full object-cover aspect-[4/3] rounded-sm" data-wallpaper/><div class="absolute inset-0 z-10" data-ui-example data-ui-src="orchestrator" data-ui-gif="gif-orchestrator"></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-<!-- Teams -->
-
-
-<!-- On your phone -->
-<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="flex flex-col lg:flex-row-reverse items-center gap-g2 lg:gap-[3.5rem]">
-      <div class="w-full lg:w-1/3">
-        <div class="max-w-prose">
-          <h3 class="text-xl font-semibold tracking-tight leading-snug text-balance mb-v1">Zod on your phone, as an app.</h3>
-          <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2">Scan a code from Settings and Zod opens on your phone: a slim top bar, a Chats screen, panels that open full screen, swipes from the edge, and an icon you can add to your home screen. Phone access is off until you turn it on, uses a one-time key, switches itself off after 30 minutes unused, and a phone can read and chat but cannot change settings or run tools.</p>
-          <a class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/75 transition-colors duration-150" href="/resources/docs/phone">Open Zod on your phone<i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
-        </div>
-      </div>
-      <div class="w-full lg:w-2/3">
-        <div class="grid grid-cols-3 gap-3 md:gap-5 max-w-3xl mx-auto">
-          <figure class="overflow-hidden rounded-xl ring-1 ring-theme-border-02"><img src="/images/screens/v3/phone-home.webp" alt="A chat on the phone: your messages in the accent colour, the agent's reply on its own card." loading="lazy" class="w-full h-auto block"></figure>
-          <figure class="overflow-hidden rounded-xl ring-1 ring-theme-border-02"><img src="/images/screens/v3/phone-home.webp" alt="The Chats screen: your places in one list, then your recent chats." loading="lazy" class="w-full h-auto block"></figure>
-          <figure class="overflow-hidden rounded-xl ring-1 ring-theme-border-02"><img src="/images/screens/v3/phone-settings.webp" alt="Settings, Phone: a QR code to scan with your phone." loading="lazy" class="w-full h-auto block"></figure>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Built-in tools strip -->
-<section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="text-center mx-auto mb-v2 max-w-prose-medium-wide">
-      <h2 class="text-2xl md:text-4xl font-normal tracking-tight text-balance mx-auto">A toolbelt in every conversation</h2>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty mt-v0.5">Every answer can use real tools, not just words.</p>
-    </div>
-    <div class="grid gap-g1.5 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-      <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="calculator" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
-        <h3 class="text-sm font-semibold mb-v0.5">search</h3>
-        <p class="text-xs text-theme-text-sec leading-relaxed">Find chats, routines, settings and records from one bar.</p>
-      </div>
-      <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="list-todo" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
-        <h3 class="text-sm font-semibold mb-v0.5">routines</h3>
-        <p class="text-xs text-theme-text-sec leading-relaxed">Make and run work that repeats.</p>
-      </div>
-      
-      <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="clipboard" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
-        <h3 class="text-sm font-semibold mb-v0.5">files</h3>
-        <p class="text-xs text-theme-text-sec leading-relaxed">Read and write in your working folder.</p>
-      </div>
-      <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="clock" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
-        <h3 class="text-sm font-semibold mb-v0.5">browser</h3>
-        <p class="text-xs text-theme-text-sec leading-relaxed">Read pages and act in your Chrome tabs.</p>
-      </div>
-      <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="braces" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
-        <h3 class="text-sm font-semibold mb-v0.5">web</h3>
-        <p class="text-xs text-theme-text-sec leading-relaxed">Search the web and read a page.</p>
-      </div>
-      <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="shield-question" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
-        <h3 class="text-sm font-semibold mb-v0.5">approvals</h3>
-        <p class="text-xs text-theme-text-sec leading-relaxed">Ask before anything changes.</p>
-      </div>
-      <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center">
-        <i data-lucide="dices" class="w-5 h-5 mx-auto mb-2 text-accent" aria-hidden="true"></i>
-        <h3 class="text-sm font-semibold mb-v0.5">connectors</h3>
-        <p class="text-xs text-theme-text-sec leading-relaxed">Any MCP server, your own apps.</p>
-      </div>
-      
-      <div class="bg-theme-card-hex rounded-sm p-g1.75 text-center flex flex-col items-center justify-center">
-        <p class="text-sm font-semibold text-theme-text-sec">+ your connectors</p>
-      </div>
-    </div>
-    <div class="text-center mt-v2">
-      <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/resources/docs/tools">Explore all tools<i data-lucide="arrow-right" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a>
-    </div>
-  </div>
-</section>
-
-<!-- Changelog -->
-<section class="bg-theme-card text-theme-text py-[2.5rem]">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <h2 class="text-theme-text mb-v1 text-xl font-semibold tracking-tight leading-snug">Changelog</h2>
-    <div class="-mx-g2 no-scrollbar snap-x snap-mandatory scroll-px-g2 overflow-x-auto lg:mx-0 lg:snap-none lg:scroll-px-0 lg:overflow-visible">
-      <div class="flex w-max gap-g1.5 px-g2 lg:grid lg:w-full lg:grid-cols-3 lg:px-0 xl:grid-cols-4">
-        <div class="w-3/4 shrink-0 snap-start sm:w-2/3 md:w-7/12 lg:w-auto lg:shrink min-w-[260px] lg:min-w-0"><article class="flex h-full flex-col"><a class="bg-theme-bg rounded-sm pt-[0.99375rem] px-g1.75 pb-g1.75 flex h-full grow flex-col pb-g2" href="/resources/changelog"><div class="text-theme-text-mid relative -left-0.5 flex items-center gap-x-g1.5"><span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-hex text-theme-text-sec">3.3.11</span><time datetime="2026-12-22" class="text-base leading-normal">Beta</time></div><p class="text-base leading-normal text-theme-text">Browser extension 1.14: every chat works in a window of its own, so several chats use your Chrome at once</p></a></article></div>
-        <div class="w-3/4 shrink-0 snap-start sm:w-2/3 md:w-7/12 lg:w-auto lg:shrink min-w-[260px] lg:min-w-0"><article class="flex h-full flex-col"><a class="bg-theme-bg rounded-sm pt-[0.99375rem] px-g1.75 pb-g1.75 flex h-full grow flex-col pb-g2" href="/resources/changelog"><div class="text-theme-text-mid relative -left-0.5 flex items-center gap-x-g1.5"><span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-hex text-theme-text-sec">3.3.9</span><time datetime="2026-12-22" class="text-base leading-normal">Beta</time></div><p class="text-base leading-normal text-theme-text">Your Git backup works again, and typed text no longer flickers</p></a></article></div>
-        <div class="w-3/4 shrink-0 snap-start sm:w-2/3 md:w-7/12 lg:w-auto lg:shrink min-w-[260px] lg:min-w-0"><article class="flex h-full flex-col"><a class="bg-theme-bg rounded-sm pt-[0.99375rem] px-g1.75 pb-g1.75 flex h-full grow flex-col pb-g2" href="/resources/changelog"><div class="text-theme-text-mid relative -left-0.5 flex items-center gap-x-g1.5"><span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-hex text-theme-text-sec">3.3.7</span><time datetime="2026-12-22" class="text-base leading-normal">Beta</time></div><p class="text-base leading-normal text-theme-text">Each folder keeps its own custom theme and its own pictures</p></a></article></div>
-        <div class="w-3/4 shrink-0 snap-start sm:w-2/3 md:w-7/12 lg:w-auto lg:shrink min-w-[260px] lg:min-w-0 lg:hidden xl:block"><article class="flex h-full flex-col"><a class="bg-theme-bg rounded-sm pt-[0.99375rem] px-g1.75 pb-g1.75 flex h-full grow flex-col pb-g2" href="/resources/changelog"><div class="text-theme-text-mid relative -left-0.5 flex items-center gap-x-g1.5"><span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-hex text-theme-text-sec">3.3.6</span><time datetime="2026-12-22" class="text-base leading-normal">Beta</time></div><p class="text-base leading-normal text-theme-text">Claude Code or any MCP client can drive your Chrome through a small bridge</p></a></article></div>
-      </div>
-    </div>
-    <a class="inline-flex items-center text-sm font-medium cursor-pointer transition-colors duration-150 ease-out mt-4 text-accent" href="/resources/changelog">See what's new in Zod<i data-lucide="arrow-right" class="w-4 h-4 ml-1 inline-block" aria-hidden="true"></i></a>
-  </div>
-</section>
-
-<!-- Final CTA -->
-<section class="px-g2 bg-theme-bg text-theme-text py-28 md:py-52">
-  <div class="w-full mx-auto max-w-[1300px] px-g2">
-    <div class="text-center mx-auto max-w-prose-medium-wide">
-      <h2 class="text-4xl md:text-7xl font-normal tracking-tighter text-balance mx-auto mb-v2">Make it yours.</h2>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-2xl mx-auto">Link a model and your agent is ready, on your desktop, in Chrome and on your phone. Self-hosting and the CLI are coming soon.</p>
-      <div class="flex justify-center gap-x-g3 items-center flex-wrap">
-        <div>
-          <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="/book-a-demo">Book a demo<i data-lucide="arrow-right" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a>
-        </div>
-        <div class="hidden md:block"><a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex" href="/resources/docs/getting-started">Read the docs<i data-lucide="arrow-right" class="w-4 h-4 ml-1.5" aria-hidden="true"></i></a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
