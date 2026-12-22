@@ -410,3 +410,12 @@ main section h1 { font-size: clamp(2rem, 4.2vw, 3.25rem) !important; font-weight
 main section h2 { font-weight: 500; letter-spacing: -0.015em; }
 main :is(div, article, a, li)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md) { background: transparent; border: 1px solid var(--color-theme-border-02); border-radius: 12px; transition: background-color .15s ease; }
 main :is(a, article)[class*="bg-theme-card"]:is(.rounded-sm, .rounded-lg, .rounded-xl, .rounded-md):hover { background: color-mix(in srgb, var(--color-theme-text) 4%, transparent); }
+main section .text-center { text-align: left; }
+main section .text-center.mx-auto, main section .text-center .mx-auto:is(p, h2, h3) { margin-left: 0; margin-right: 0; }
+main section .justify-center:not(.items-center) { justify-content: flex-start; }
+/* side-scrolling rows bleed to the screen edge exactly as far as the page padding */
+main .-mx-g2 { margin-left: -1.5rem; margin-right: -1.5rem; }
+@media (min-width: 1024px) { main .-mx-g2.lg\:mx-0 { margin-left: 0; margin-right: 0; } }
+main .-mx-g2 > .flex.w-max { padding-left: 1.5rem; padding-right: 1.5rem; }
+@media (min-width: 1024px) { main .-mx-g2 > .flex.w-max { padding-left: 0; padding-right: 0; } }
+html, body { overflow-x: clip; }

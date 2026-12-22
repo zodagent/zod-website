@@ -1,3 +1,4 @@
+import { markPathD, runMarkLoop } from './logoMorph.js'
 import Alpine from 'alpinejs'
 import collapse from '@alpinejs/collapse'
 import { createIcons, icons } from 'lucide'
@@ -327,7 +328,24 @@ Alpine.data('tour', () => ({
 
 Alpine.start()
 
+// the logo moves the way it does in the app: the hexagon and its cutout now and then turn into another regular shape and back
+function animateLogos() {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.querySelectorAll('path.zlm').forEach((mark) => {
+    let seen = true
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[0].isIntersecting }).observe(mark.ownerSVGElement)
+    const loop = runMarkLoop(
+      ({ outerPts, innerPts }) => {
+        if (!mark.isConnected) return loop?.stop()
+        mark.setAttribute('d', markPathD(outerPts, innerPts))
+      },
+      { reducedMotion: reduced, active: () => seen },
+    )
+  })
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  animateLogos()
   initScrollAnimations()
   initSkipNav()
   createIcons({ icons })
