@@ -73,6 +73,39 @@
   </div>
 </section>
 
+<!-- What a decision costs -->
+<section class="px-6 py-16 bg-theme-bg text-theme-text" id="cost">
+  <div class="mx-auto max-w-[1200px]">
+    <h2 class="text-2xl md:text-3xl tracking-tight font-medium mb-3">What a decision costs.</h2>
+    <p class="max-w-2xl text-base text-theme-text-sec text-pretty mb-8">Every step of an agent is a small choice: which tool next, is it done, is it safe. Zod gives those to a small decision model (Jev) and keeps your chat model for the words. These numbers are Vals AI&rsquo;s, from an <a class="text-accent underline" href="https://www.vals.ai/blogs/independent-evaluation-of-jev" target="_blank" rel="noopener">independent evaluation</a> (claim verification, 400 items), not ours.</p>
+    <div class="grid gap-10 md:grid-cols-2">
+      <div>
+        <h3 class="text-base font-medium mb-3">Cost per 1,000 decisions</h3>
+        <dl class="text-sm">
+          <div class="flex justify-between border-t border-theme-border-02 py-2"><dt class="text-theme-text">Jev</dt><dd class="text-accent font-medium">$0.02</dd></div>
+          <div class="flex justify-between border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">GPT-6 Luna</dt><dd class="text-theme-text-sec">$0.10</dd></div>
+          <div class="flex justify-between border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Claude Sonnet 5.5</dt><dd class="text-theme-text-sec">$4.95</dd></div>
+          <div class="flex justify-between border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Claude Opus 5.5</dt><dd class="text-theme-text-sec">$9.64</dd></div>
+          <div class="flex justify-between border-t border-b border-theme-border-02 py-2"><dt class="text-theme-text-sec">GPT-6 Astra</dt><dd class="text-theme-text-sec">$18.00</dd></div>
+        </dl>
+        <p class="mt-3 text-sm leading-relaxed text-theme-text-sec text-pretty"><strong class="text-theme-text font-medium">More than 99% cheaper per decision</strong> than a frontier chat model: about 1/138 of Sonnet 5.5, 1/295 of Opus 5.5 and 1/498 of GPT-6 Astra.</p>
+      </div>
+      <div>
+        <h3 class="text-base font-medium mb-3">Speed and accuracy</h3>
+        <dl class="text-sm">
+          <div class="flex justify-between gap-6 border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">A decision at the model</dt><dd class="text-theme-text text-right">about 0.1 s</dd></div>
+          <div class="flex justify-between gap-6 border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">From 1 to 64 questions in one request</dt><dd class="text-theme-text text-right">0.10 s to 0.12 s</dd></div>
+          <div class="flex justify-between gap-6 border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Median at 32 questions, against GPT-6 Astra</dt><dd class="text-theme-text text-right">194&times; lower</dd></div>
+          <div class="flex justify-between gap-6 border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Claim verification score</dt><dd class="text-theme-text text-right">0.975, tied for best</dd></div>
+          <div class="flex justify-between gap-6 border-t border-b border-theme-border-02 py-2"><dt class="text-theme-text-sec">Legal-reasoning slice</dt><dd class="text-theme-text text-right">last of twelve</dd></div>
+        </dl>
+        <p class="mt-3 text-sm leading-relaxed text-theme-text-sec text-pretty">On claim verification Jev ties GPT-6 Astra, Sol and Luna. It does not beat them, and it is weak at hard reasoning. That is why Zod gives it closed choices only, never acts on a missing or doubtful answer, and keeps a chat model for the writing and the hard thinking.</p>
+      </div>
+    </div>
+    <p class="mt-8 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">We do not claim a saving for a whole Zod run: it depends on how much of the run is decisions and which chat model writes the words. Against small, cheap chat models the saving is far smaller. With an OpenRouter key Zod uses Jev by default, and Settings, Models, Test measures your own setup. <a class="text-accent underline" href="https://github.com/zodagent/zod-pwa#benchmarks-why-a-decision-model" target="_blank" rel="noopener">All the numbers and their catches</a>.</p>
+  </div>
+</section>
+
 <!-- Questions -->
 <section class="px-6 py-16 bg-theme-bg text-theme-text">
   <div class="mx-auto max-w-[1200px]">
