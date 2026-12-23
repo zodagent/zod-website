@@ -57,26 +57,29 @@
         Back to docs
       </a>
       <h1 class="text-2xl md:text-[28px] leading-[1.15] font-semibold tracking-tight text-theme-text mb-3">Agents</h1>
-      <p class="text-sm text-theme-text-sec leading-relaxed mb-8 max-w-2xl">An agent is a role with its own instructions and tools.</p>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-8 max-w-2xl">How Zod chooses what to do, who writes the words, and how work carries on in the background.</p>
 
       <div class="space-y-8">
-
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
-        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Agents</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Zod comes with starter agents. Open Routines, then Agents (<code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">in:agents</code>) to see them, make your own, or change one.</p>
-        <ul class="space-y-2 text-sm text-theme-text-sec leading-relaxed list-disc pl-5">
-          <li><strong>Instructions</strong>: how the agent works, in plain words.</li>
-          <li><strong>Tools</strong>: none picked means every tool; pick some and it gets only those, plus asking, the clock and a calculator.</li>
-          <li><strong>AI assist</strong>: describe the role and let the model write or tighten the instructions.</li>
-        </ul>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Use an agent by mentioning it with <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">@</code> in a chat, or pick one under &ldquo;Who does it&rdquo; in a routine. A sub-agent&rsquo;s chat sits under the chat that started it.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><figure class="rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/screens/v3/settings-agent.webp" alt="Your agents, starters first." loading="lazy" class="w-full h-auto block"><figcaption class="text-xs text-theme-text-sec px-3 py-2">Your agents, starters first.</figcaption></figure><figure class="rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/screens/v3/settings-agent.webp" alt="Making a new agent: name, description and instructions." loading="lazy" class="w-full h-auto block"><figcaption class="text-xs text-theme-text-sec px-3 py-2">Making a new agent: name, description and instructions.</figcaption></figure></div>
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Two models, two jobs</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed">In a Zod chat a <strong>decision model</strong> chooses each next step from a closed list (a tool, answer, finish or ask you), with probabilities, and the <strong>chat model</strong> only writes the words and any arguments the decision model could not read off your request. Each decision shows as a line in the reply, such as &ldquo;Decided: Chose zod_status&rdquo;.</p>
+        <p class="text-sm text-theme-text-sec leading-relaxed">The decision model is optional: set one in Settings, Models (for example Jev on the Decisions API). Without one, the chat model decides, as in any agent. If the decision model cannot answer, Zod says so and the chat model decides that turn.</p>
         </div>
 
-                <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
-        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Agents working with agents</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">A job can go to a sub-agent from inside a routine (<code class="font-mono text-[13px]">zod.agent.run</code>); its chat sits under the chat that started it.</p>
-        <p class="text-sm text-theme-text-sec leading-relaxed">The agent can also start a chat or write in one (<code class="font-mono text-[13px]">app.chat_new</code>, <code class="font-mono text-[13px]">app.chat_send</code>). It asks you first, the new run has no more authority than the chat that sent it, and it cannot write into its own chat or one that is answering.</p>
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Safe by design</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Anything that changes something asks first. In Auto mode a second check (is it safe, how risky, is it what you asked) sends doubtful changes to you, and fixed rules always ask for secrets, destructive commands and long web addresses that could carry data out. Text from web pages, files and commands is treated as data, not orders.</p>
+        </div>
+
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Background agents</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Ask for something slow to look up and Zod can start a <strong>background agent</strong> (up to three at once). It works in a chat of its own, named <code class="font-mono text-[13px]">agent-&hellip;</code>, and may only look: read, search and browse. It cannot change anything, change settings or start another agent. When it is done, its answer is read with <code class="font-mono text-[13px]">agent_result</code>, and <code class="font-mono text-[13px]">zod_status</code> says what is working.</p>
+        </div>
+
+        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Memory and status</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed">The agent can keep a short note for later chats (<code class="font-mono text-[13px]">memory_remember</code>), look it up (<code class="font-mono text-[13px]">memory_recall</code>) and search your earlier chats. It can ask how Zod stands (<code class="font-mono text-[13px]">zod_status</code>: the daemon, the extension, routines, connectors, models) before it says something works.</p>
+        <p class="text-sm text-theme-text-sec leading-relaxed">When no tool listed fits, it can search for one (<code class="font-mono text-[13px]">tools_search</code>) and the tools it finds are offered from the next step.</p>
         </div>
 
 <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">

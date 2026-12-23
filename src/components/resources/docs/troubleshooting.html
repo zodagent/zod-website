@@ -63,8 +63,8 @@
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
         <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">The chat says no model is linked</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Open Settings, then Model provider, enter the address and key and press Test connection. Routines written as steps still run without a model.</p>
-        <figure class="rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/screens/v3/settings-model.webp" alt="Settings, Model provider." loading="lazy" class="w-full h-auto block"><figcaption class="text-xs text-theme-text-sec px-3 py-2">Settings, Model provider.</figcaption></figure>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Open Settings, then Models and paste a key (a free OpenRouter key works). If the provider cannot be reached from this browser, it does not allow requests from web pages: OpenRouter does, and for Ollama set OLLAMA_ORIGINS to this site's address.</p>
+        <figure class="rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/screens/v3/settings-model.webp" alt="Settings, Models." loading="lazy" class="w-full h-auto block"><figcaption class="text-xs text-theme-text-sec px-3 py-2">Settings, Model provider.</figcaption></figure>
         </div>
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
@@ -75,8 +75,8 @@
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
         <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">The extension is not connected</h2>
         <ul class="space-y-2 text-sm text-theme-text-sec leading-relaxed list-disc pl-5">
-          <li>Make sure Zod is running on this computer, and that Browser control is on in the chat details panel.</li>
-          <li>Open the extension&rsquo;s popup and press Connect again. If it still cannot pair, paste the token from Zod under Advanced.</li>
+          <li>Make sure the Zod daemon is running (zod-daemon status) and paired in Settings, and that Chrome is open.</li>
+          <li>Open the extension&rsquo;s popup and press Connect again; it finds the daemon by itself within a few seconds.</li>
           <li>After an update, reload the extension in <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">chrome://extensions</code>; Chrome grants new permissions only then.</li>
           <li>The side panel needs Chrome 116 or newer.</li>
         </ul>
@@ -85,27 +85,27 @@
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
         <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">A routine did not run</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Routines run while the Zod app is running. If it was closed at the routine&rsquo;s time, open it and run the routine by hand, or wait for the next time. A run cut off by a stop is reported, not repeated.</p>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Routines run on the daemon, so the daemon has to be running (zod-daemon status). A run missed while it was off happens once when it is back. A run cut off by a stop is reported, not repeated.</p>
         </div>
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
-        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">My phone cannot open Zod</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Keep the computer awake with Zod open, and put the phone on the same Wi-Fi. In Settings, then Phone, switch phone access on and scan the code again. Access switches itself off after 30 minutes without use, so scan again if it stopped.</p>
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">The page says it needs the daemon</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Files, a terminal, routines, connectors, folder browsing and backup need the daemon. Install it from the download page, run zod-daemon open to pair, and allow Chrome's one-time prompt to reach a device on your network.</p>
         </div>
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
-        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Folders say they only work on the computer</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">That is on purpose. On a phone you can read and chat; managing folders, and anything that changes files, needs the computer.</p>
+        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">The daemon does not pair</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed">The pairing code works once and lasts five minutes: run zod-daemon pair for a new one, or zod-daemon open. The daemon only accepts the app's own address.</p>
         </div>
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
         <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Check for updates does not finish</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Check your internet connection and try again. If it still fails, download the latest app from the download page; your chats and settings stay as they are.</p>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Check your internet connection and reload the page; the app updates itself from GitHub. Your chats and settings stay as they are.</p>
         </div>
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
         <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Back up before changing things</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Settings, then Backup, saves your folder. A backup never contains keys, so link the model again after a restore.</p>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Settings, then Backup, saves your chats, notes, routines and settings to a folder you choose (it needs the daemon). A backup never contains keys, so link the model again after a restore.</p>
         </div>
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">

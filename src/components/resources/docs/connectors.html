@@ -63,7 +63,7 @@
 
                 <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
         <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">What a connector is</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">A connector is an MCP server: a program Zod starts on this computer, or an address it connects to. Everything it offers becomes a call the agent can make inside a routine (<code class="font-mono text-[13px]">zod.connector.&lt;name&gt;.&lt;tool&gt;</code>), under the same approvals as any tool.</p>
+        <p class="text-sm text-theme-text-sec leading-relaxed">A connector is an MCP server: a program Zod starts on this computer, or an address it connects to. Everything it offers becomes a call the agent can make inside a routine (<code class="font-mono text-[13px]">&lt;id&gt;__&lt;tool&gt;</code>), under the same approvals as any tool.</p>
         </div>
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
@@ -77,16 +77,12 @@
         
         </div>
 
-        <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
-        <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Messaging channels</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Talk to Zod from your chat apps. Telegram, Slack and Email run today, with Discord, Matrix, Mattermost, ntfy, IRC, Signal, WhatsApp, Microsoft Teams, Google Chat, WeCom, Feishu and DingTalk available as channels. Only people you have paired can use it: a stranger gets a short code that you approve in Zod. A routine can send its result to a channel.</p>
-        <figure class="rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/screens/v3/connectors.webp" alt="Messaging channels, with pairing and allowed people." loading="lazy" class="w-full h-auto block"><figcaption class="text-xs text-theme-text-sec px-3 py-2">Messaging channels, with pairing and allowed people.</figcaption></figure>
-        </div>
+        
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
         <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Zod as an MCP server</h2>
         <p class="text-sm text-theme-text-sec leading-relaxed">Zod serves MCP at <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">/mcp</code> so tools like Claude Code can operate it. Reads are free, a change needs <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">confirm: true</code>, and a connection over a network is read-only.</p>
-        <div class="bg-theme-card-hex rounded-sm p-4"><pre class="text-sm overflow-x-auto"><code>claude mcp add --transport http zod http://127.0.0.1:8790/mcp</code></pre></div>
+        <div class="bg-theme-card-hex rounded-sm p-4"><pre class="text-sm overflow-x-auto"><code>claude mcp add --scope user zod-daemon -- zod-daemon mcp</code></pre></div>
         </div>
 
         <div>

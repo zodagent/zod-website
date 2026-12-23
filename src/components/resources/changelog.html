@@ -22,14 +22,14 @@
   <div class="w-full mx-auto px-g2 max-w-[720px]">
     <div class="mb-v2">
       <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] mb-v1">Releases</h2>
-      <p class="text-sm text-theme-text-sec">Read live from <a class="text-accent" :href="releases" rel="noopener">GitHub</a>: every version, as it is published.</p>
+      <p class="text-sm text-theme-text-sec">The Zod daemon, read live from <a class="text-accent" :href="releases" rel="noopener">GitHub</a>: every version, as it is published. The web app updates itself (see its <a class="text-accent" href="https://github.com/zodagent/zod-pwa/commits/main" rel="noopener">commits</a>) and the <a class="text-accent" href="https://github.com/zodagent/zod-browser-extension/releases" rel="noopener">Chrome extension</a> has its own releases.</p>
     </div>
     <p x-show="loading" class="text-sm text-theme-text-sec">Loading the releases…</p>
     <p x-show="failed" x-cloak class="text-sm text-theme-text-sec">The releases could not be loaded. They are all on <a class="text-accent" :href="releases" rel="noopener">GitHub</a>.</p>
     <template x-for="r in list" :key="r.tag">
       <div class="bg-theme-card-hex rounded-sm p-g1.75 mb-v2">
         <div class="flex items-center gap-g1 mb-v1">
-          <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-sm bg-theme-card-03-hex text-theme-text-sec" x-text="'Zod ' + r.version"></span>
+          <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-sm bg-theme-card-03-hex text-theme-text-sec" x-text="'Zod daemon ' + r.version"></span>
           <span class="text-xs text-theme-text-sec" x-text="r.date"></span>
         </div>
         <p class="text-sm text-theme-text-sec leading-relaxed mb-v1" x-show="r.intro" x-html="r.intro"></p>

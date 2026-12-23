@@ -57,7 +57,7 @@
         Back to docs
       </a>
       <h1 class="text-2xl md:text-[28px] leading-[1.15] font-semibold tracking-tight text-theme-text mb-3">Chrome extension</h1>
-      <p class="text-sm text-theme-text-sec leading-relaxed mb-8 max-w-2xl">Zod inside Chrome: a chat panel beside any page, a small Zod tab on each website, and an agent that can use your browser. It works with the Zod desktop app on this computer, and is made for Google Chrome 116 or newer.</p>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-8 max-w-2xl">Zod inside Chrome: a chat panel beside any page, a small Zod tab on each website, and an agent that can use your browser. It works with the Zod daemon on this computer, and is made for Google Chrome 116 or newer.</p>
 
       <div class="space-y-8">
 
@@ -74,7 +74,7 @@
           <li>The model picker and Ask first are at the top; the message box has the + menu for files, a picture of the page, <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">@</code> for routines and agents and <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">/</code> for routines.</li>
           <li>The button at the top switches between the chat and its <strong>context</strong>: the model and provider, switches for Browser control and Ask before acting, how full the context window is and by what, and the connected connectors. The cards fold and your choice is remembered.</li>
           <li>Each answer has Copy and Retry.</li>
-          <li>Chats from the panel are saved by the desktop app and appear in its chat list.</li>
+          <li></li>
         </ul>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><figure class="rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/screens/v3/settings-browser.webp" alt="The context view: model, switches, window and connectors." loading="lazy" class="w-full h-auto block"><figcaption class="text-xs text-theme-text-sec px-3 py-2">The context view: model, switches, window and connectors.</figcaption></figure><figure class="rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/screens/v3/settings-browser.webp" alt="The toolbar popup: open the panel or the web view, pause control, show or hide the page tab." loading="lazy" class="w-full h-auto block"><figcaption class="text-xs text-theme-text-sec px-3 py-2">The toolbar popup: open the panel or the web view, pause control, show or hide the page tab.</figcaption></figure><figure class="rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/screens/v3/settings-browser.webp" alt="The Zod tab on a real page." loading="lazy" class="w-full h-auto block"><figcaption class="text-xs text-theme-text-sec px-3 py-2">The Zod tab on a real page.</figcaption></figure></div>
         </div>
@@ -89,7 +89,7 @@
         <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Several Chrome profiles</h2>
         <p class="text-sm text-theme-text-sec leading-relaxed">Install the extension in each Chrome profile and give each a name in its popup (Work, Personal). Zod then sees them all at once. The agent names one with the <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">browser</code> argument, or lists them with <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">browser_profiles</code>, and a tab id already says which profile it is in. It can read a page in one profile while it fills in another.</p>
         <p class="text-sm text-theme-text-sec leading-relaxed">Version 1.17 also fixes the space key and lets <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">browser_type</code> type into whatever has focus, a canvas page included. There is an optional <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">debugger</code> permission behind the popup toggle &ldquo;Pictures when Chrome is behind&rdquo;, so a screenshot works even when the window is not in front.</p>
-        <p class="text-sm text-theme-text-sec leading-relaxed">The <a class="text-accent underline" href="/resources/docs/daemon">Zod daemon</a> is another host: it serves the same browser tools to any MCP client, from your computer or a server, with a command line. Other agents can use the same browser: <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">claude mcp add --transport http zod http://127.0.0.1:8790/mcp</code>.</p>
+        <p class="text-sm text-theme-text-sec leading-relaxed">The <a class="text-accent underline" href="/resources/docs/daemon">Zod daemon</a> is another host: it serves the same browser tools to any MCP client, from your computer or a server, with a command line. Other agents can use the same browser: <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">claude mcp add --scope user zod-daemon -- zod-daemon mcp</code>.</p>
         </div>
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">

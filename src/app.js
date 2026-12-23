@@ -207,8 +207,9 @@ Alpine.data('download', () => ({
 // The changelog (resources/changelog.html): the notes of each release on the public builds repo, newest first. The notes are the version's
 // section of the app's CHANGELOG.md, attached by `bun run release`, so this page is up to date the moment a version is published.
 Alpine.data('changelog', () => ({
-  api: 'https://api.github.com/repos/zodagent/zod-releases/releases?per_page=12',
-  releases: 'https://github.com/zodagent/zod-releases/releases',
+  // the releases that are published today: the daemon's (the app updates itself from GitHub Pages, and the extension has its own page)
+  api: 'https://api.github.com/repos/zodagent/zod-daemon/releases?per_page=12',
+  releases: 'https://github.com/zodagent/zod-daemon/releases',
   list: [],
   loading: true,
   failed: false,
