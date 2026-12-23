@@ -81,6 +81,10 @@
   --color-theme-border-02: rgba(38, 37, 30, 0.13);
   --color-theme-border-02-5: rgba(38, 37, 30, 0.24);
   --color-theme-border-03: rgba(38, 37, 30, 0.65);
+  /* how much of the text colour the quieter greys keep: strong in light mode (they were hard to read), as before in dark */
+  --tx-sec: 80%;
+  --tx-mid: 72%;
+  --tx-ter: 64%;
 
   --color-theme-button-bg: var(--color-theme-fg);
   --color-theme-button-text: var(--color-theme-bg);
@@ -104,6 +108,9 @@
   --color-theme-border-02: rgba(237, 236, 236, 0.13);
   --color-theme-border-02-5: rgba(237, 236, 236, 0.24);
   --color-theme-border-03: rgba(237, 236, 236, 0.65);
+  --tx-sec: 60%;
+  --tx-mid: 50%;
+  --tx-ter: 40%;
   --shadow-flyout: 0 0 1rem rgba(0,0,0,0.2), 0 0 0.5rem rgba(0,0,0,0.1);
   --color-theme-button-hover-bg: var(--color-theme-fg-02);
 }
@@ -126,6 +133,9 @@
     --color-theme-border-02: rgba(237, 236, 236, 0.13);
     --color-theme-border-02-5: rgba(237, 236, 236, 0.24);
     --color-theme-border-03: rgba(237, 236, 236, 0.65);
+    --tx-sec: 60%;
+    --tx-mid: 50%;
+    --tx-ter: 40%;
     --shadow-flyout: 0 0 1rem rgba(0,0,0,0.2), 0 0 0.5rem rgba(0,0,0,0.1);
     --color-theme-button-hover-bg: var(--color-theme-fg-02);
   }
@@ -134,9 +144,9 @@
 @theme {
   --color-theme-bg: var(--color-theme-bg);
   --color-theme-text: var(--color-theme-fg);
-  --color-theme-text-sec: color-mix(in oklab, var(--color-theme-fg) 60%, transparent);
-  --color-theme-text-tertiary: color-mix(in oklab, var(--color-theme-fg) 40%, transparent);
-  --color-theme-text-mid: color-mix(in oklab, var(--color-theme-fg) 50%, transparent);
+  --color-theme-text-sec: color-mix(in oklab, var(--color-theme-fg) var(--tx-sec), transparent);
+  --color-theme-text-tertiary: color-mix(in oklab, var(--color-theme-fg) var(--tx-ter), transparent);
+  --color-theme-text-mid: color-mix(in oklab, var(--color-theme-fg) var(--tx-mid), transparent);
   --color-theme-border: var(--color-theme-border-02);
   --color-theme-border-01: var(--color-theme-border-01);
   --color-theme-border-02: var(--color-theme-border-02);
