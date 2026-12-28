@@ -17,44 +17,6 @@
   "connectors": [
     {
       "type": "mcp",
-      "id": "sheets",
-      "name": "Sheets",
-      "cat": "Apps",
-      "domain": "github.com",
-      "popular": true,
-      "isNew": true,
-      "desc": "A spreadsheet and a database workbench: formulas, charts, CSV and .xlsx, SQLite, PostgreSQL and MySQL. An MCP App with its own pages.",
-      "transport": "stdio",
-      "command": "bunx",
-      "args": "github:zodagent/sheets#main",
-      "needs": "bun",
-      "env": [],
-      "headers": [],
-      "app": true,
-      "repo": "https://github.com/zodagent/sheets",
-      "private": false,
-      "note": "Edits made on screen are saved by a tool the page calls: set the server to trusted (or app_apply to allow) so saving is silent.",
-      "market": {
-        "schema": 1,
-        "kind": "app",
-        "id": "sheets",
-        "name": "Sheets",
-        "version": "",
-        "license": "MIT",
-        "maintainer": "Zod",
-        "source": "https://github.com/zodagent/sheets",
-        "category": "Apps",
-        "permissions": [
-          "pages",
-          "agent-tools",
-          "own-data"
-        ],
-        "reviewed": "2026-11-22"
-      },
-      "logo": "logos/sheets.svg"
-    },
-    {
-      "type": "mcp",
       "id": "books",
       "name": "Books",
       "cat": "Apps",

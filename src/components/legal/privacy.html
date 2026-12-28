@@ -5,7 +5,7 @@
   <div class="w-full mx-auto px-g2 max-w-[800px]">
     <div class="mb-v1">
       <h1 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Privacy Policy</h1>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty">Last updated: November 12, 2026</p>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">Last updated: December 28, 2026</p>
     </div>
   </div>
 </section>
@@ -31,8 +31,8 @@
 <section class="px-g2 py-[4.2rem] bg-theme-bg text-theme-text" id="s1">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
     <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">1. The short version</h2>
-    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Zod is a local-first application. Your chats, routines, files, configuration and preferences live in files on your computer, and we do not collect, store, or process them. Zod has no account and no sign-in, and no Zod server holds your work; section 2 lists the little that exists.</p>
-    <p class="text-sm text-theme-text-sec leading-relaxed">This Privacy Policy covers the Zod application and website. Because the app runs locally, the data it handles is yours and stays on your device.</p>
+    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Zod is a local-first application. The web app is a static website: your chats, notes, routines and settings are files kept in your browser, and we do not collect, store, or process them. If you add the optional daemon, some files also live on your computer. Zod has no account and no sign-in, and no Zod server holds your work; section 2 lists the little that exists.</p>
+    <p class="text-sm text-theme-text-sec leading-relaxed">This Privacy Policy covers the Zod web app, the Zod daemon, the Zod Browser extension and this website. Because they run in your browser and on your computer, the data they handle is yours and stays with you.</p>
   </div>
 </section>
 
@@ -44,7 +44,7 @@
     <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-1 mb-v1">
       
     </ul>
-    <p class="text-sm text-theme-text-sec leading-relaxed mt-v1">The website itself may rely on standard hosting and analytics practices (e.g. cookies, server logs) of our web host. See the <a href="/legal/cookie-policy" class="text-accent underline underline-offset-2 decoration-accent/30">Cookie Policy</a> for details.</p>
+    <p class="text-sm text-theme-text-sec leading-relaxed mt-v1">This website is hosted on GitHub Pages, which may keep standard server logs, and it has no analytics. The home page can embed a YouTube video: it loads from YouTube (youtube-nocookie.com) when you scroll to it, and YouTube&rsquo;s own policy then applies. See the <a href="/legal/cookie-policy" class="text-accent underline underline-offset-2 decoration-accent/30">Cookie Policy</a> for details.</p>
   </div>
 </section>
 
@@ -56,7 +56,7 @@
       <li>Your conversations, prompts, or AI outputs</li>
       <li>Your todos, notes, or data stores</li>
       <li>Your provider API keys or configuration</li>
-      <li>Your IP address or device information (from the app)</li>
+      <li>Your IP address or device information (from the app, the daemon or the extension)</li>
     </ul>
   </div>
 </section>
@@ -65,11 +65,15 @@
 <section class="px-g2 py-[4.2rem] bg-theme-card text-theme-text" id="s4">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
     <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">4. How your data flows</h2>
-    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The only data that leaves your device is what you explicitly send to an AI provider in a request:</p>
+    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Only what you trigger, or what the page needs to work, leaves your browser:</p>
     <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-0.5">
-      <li>Requests go directly from your computer to the provider endpoint you configure (e.g. OpenRouter, OpenAI, Ollama, LM Studio), and to the connectors you add</li>
-      <li>We do not proxy, log, or inspect those requests</li>
-      <li>Anything you send to a provider is subject to that provider's own terms and data policies</li>
+      <li><strong>Your model provider</strong> (for example OpenRouter, OpenAI, or Ollama on your own computer): your messages and the results of tools, so it can answer. Requests go directly from your browser to the address you configure, and to the connectors you add. We do not proxy, log, or inspect them.</li>
+      <li><strong>Your decision model&rsquo;s provider</strong>, if you set one: a short slice of the conversation and the latest steps, trimmed to what the questions need, plus the list of tools.</li>
+      <li><strong>GitHub</strong>: the wallpaper list and the version file (no personal data), and, if you use the daemon, its check for a newer signed release.</li>
+      <li><strong>wsrv.nl</strong>: picture previews for wallpapers only. Never a key and never your chats.</li>
+      <li><strong>The daemon&rsquo;s web tools</strong>, if you install it and the agent uses them: a search goes to DuckDuckGo and a page read goes to that page&rsquo;s site.</li>
+      <li><strong>YouTube</strong>, only when the home page video loads.</li>
+      <li>Anything you send to a provider is subject to that provider's own terms and data policies. Your provider API key is stored in your browser and sent only to the address you linked.</li>
     </ul>
   </div>
 </section>
@@ -79,11 +83,11 @@
   <div class="w-full mx-auto px-g2 max-w-[720px]">
     <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">5. Retention and control</h2>
     
-    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Your workspace is stored in files on your computer, in the data folder of each folder (by default <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">~/.zodagent</code> ). It remains on your device until you:</p>
+    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Your workspace is stored in your browser, for this site only. If you install the daemon, its own files (an admin token, settings, a log and your routines) are in its folder on your computer. It all remains there until you:</p>
     <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-0.5">
-      <li>Back it up and restore it from Settings &rarr; Backup (a backup never contains keys or passwords)</li>
-      <li>Delete the folder folder</li>
-      <li>Remove the Chrome extension or uninstall the desktop app</li>
+      <li>Back it up to a folder you choose, through the daemon, and restore it later (a backup never contains keys)</li>
+      <li>Clear this site&rsquo;s data in your browser, or delete the daemon&rsquo;s folder</li>
+      <li>Remove the Chrome extension or uninstall the daemon</li>
     </ul>
   </div>
 </section>

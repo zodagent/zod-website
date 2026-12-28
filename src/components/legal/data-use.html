@@ -5,7 +5,7 @@
   <div class="w-full mx-auto px-g2 max-w-[800px]">
     <div class="mb-v1">
       <h1 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Data Use and Privacy Overview</h1>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v1">Last updated: November 12, 2026</p>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v1">Last updated: December 28, 2026</p>
     </div>
   </div>
 </section>
@@ -19,12 +19,12 @@
         <h2 class="text-xl font-semibold tracking-tight leading-snug">Local-first by default</h2>
       </div>
     </div>
-    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Zod runs on your computer. There is no Zod server that stores or processes your work. All workspace data lives on your device:</p>
+    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Zod runs in your browser and on your computer. There is no Zod server that stores or processes your work. All workspace data lives on your device:</p>
     <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-1">
-      <li>Chats, routines, connectors, provider configuration and preferences are stored in files on your computer, in your folder&rsquo;s data folder (by default <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">~/.zodagent</code>)</li>
-      <li>Routines run while the app is running and keep each run&rsquo;s result in the same files</li>
-      <li>We do not collect telemetry, analytics, or any usage data</li>
-      <li>You can back up your folder and restore it on another computer; a backup never contains keys or passwords</li>
+      <li>Chats, notes, routines, connectors, provider configuration and preferences are files kept in your browser, for this site only. With the optional daemon, its token, settings, log and routines are in its own folder on your computer</li>
+      <li>Routines run while the app is open, or, with the daemon, on their schedule even when it is closed, and keep each run&rsquo;s result</li>
+      <li>We do not collect telemetry, analytics, or any usage data, in the app, the daemon or the extension</li>
+      <li>With the daemon you can back up to a folder you choose and restore on another computer; a backup never contains keys</li>
     </ul>
   </div>
 </section>
@@ -35,10 +35,10 @@
     <div class="flex items-start gap-3 mb-v1">
       
       <div>
-        <h2 class="text-xl font-semibold tracking-tight leading-snug">No account, no Zod server</h2> <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Zod has no account and no sign-in. Nothing from your workspace, and no details about you, are held by a Zod server. What you send to a model provider or a connector goes straight from your computer to them.</p> <h2 class="text-xl font-semibold tracking-tight leading-snug">Requests to AI providers</h2>
+        <h2 class="text-xl font-semibold tracking-tight leading-snug">No account, no Zod server</h2> <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Zod has no account and no sign-in. Nothing from your workspace, and no details about you, are held by a Zod server. What you send to a model provider or a connector goes straight from your browser to them.</p> <h2 class="text-xl font-semibold tracking-tight leading-snug">Requests to AI providers</h2>
       </div>
     </div>
-    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The only data that leaves your device is what you explicitly send to an AI provider:</p>
+    <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">What leaves your device is what you explicitly send to an AI provider, plus a few things the product needs to work (below):</p>
     <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-1">
       <li>Requests go directly from your computer to the provider endpoint you configure (e.g. OpenRouter, OpenAI, Ollama, LM Studio) and to the connectors you add</li>
       <li>We do not proxy, log, or inspect those requests</li>
@@ -55,8 +55,8 @@
     <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-2">
       <li><strong>Zod:</strong> We cannot see your workspace: your chats, routines, files and settings never reach us. We hold no account details: there is no account.</li>
       <li><strong>Your AI provider:</strong> Only the specific content you send in a request, per their policy.</li>
-      <li><strong>Your browser/device:</strong> Data persists locally until you delete the folder folder or uninstall the app together with its data.</li>
-      <li><strong>Extension and desktop surfaces:</strong> The Chrome extension and desktop app act on your browser tabs and desktop only with your opt-in, and nothing is transmitted beyond the model and connector requests you trigger.</li>
+      <li><strong>Your browser/device:</strong> Data persists locally until you clear this site&rsquo;s data in your browser, or delete the daemon&rsquo;s folder.</li>
+      <li><strong>Extension and daemon:</strong> The Chrome extension and the daemon act on your browser tabs, files and shell only with your opt-in (the extension&rsquo;s switch, and the daemon&rsquo;s file and shell switches), and nothing is transmitted beyond the model, connector and web requests you trigger, the daemon&rsquo;s check for a newer signed release on GitHub, and the home-page video if it loads from YouTube.</li>
     </ul>
   </div>
 </section>

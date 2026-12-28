@@ -104,6 +104,8 @@ const pages = {
   product: 'product/index.html',
   'product-web': 'product/web.html',
   'product-systems': 'product/systems.html',
+  'product-daemon': 'product/daemon.html',
+  'product-system-3': 'product/system-3.html',
   'product-extension': 'product/extension.html',
   'product-features': 'product/features.html',
   'book-a-demo': 'book-a-demo.html',

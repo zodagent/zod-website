@@ -19,7 +19,7 @@
       <div class="bg-theme-card-hex rounded-lg p-6 md:p-8 flex flex-col">
         <p class="text-xs font-semibold uppercase tracking-wider text-theme-text-sec/70 mb-v0.5">System 1</p>
         <h2 class="text-lg font-semibold tracking-tight leading-snug mb-v0.5">The decision model</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">A small, fast model on a Decisions API (Jev, by default, with an OpenRouter key). It picks each next step from a closed list, with a probability for each choice: which tool, whether the job is done, whether a change is safe.</p>
+        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">A small, fast model on a Decisions API (used by default when you link an OpenRouter key). It picks each next step from a closed list, with a probability for each choice: which tool, whether the job is done, whether a change is safe.</p>
         <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-relaxed space-y-1 mt-auto">
           <li>About 0.1 seconds a decision</li>
           <li>$0.02 per 1,000 decisions, against $4.95 to $18.00 for frontier chat models (Vals AI)</li>
@@ -45,24 +45,25 @@
           <li>Small enough to stay on all the time</li>
           <li>Shows in the chat as &ldquo;Zod System 3&rdquo;, with its version</li>
         </ul>
+        <p class="mt-v1 text-sm"><a class="text-accent font-medium no-underline hover:opacity-80" href="/product/system-3">Details, images and how to use it &rarr;</a> &middot; <a class="text-accent no-underline hover:opacity-80" href="https://github.com/zodagent/zod-blind-controller" rel="noopener">GitHub</a></p>
       </div>
     </div>
     <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">The names borrow from the idea of fast and slow thinking, and from an architecture in AI research where a small &ldquo;metacognitive&rdquo; part decides which solver handles a problem. They are an analogy for a division of labour in software, not a claim about brains. <a class="text-accent underline" href="https://github.com/zodagent/zod-pwa/blob/main/research/NAMING.md" rel="noopener">Where the names come from, and where they stop fitting</a>.</p>
   </div>
 </section>
 
-<!-- Jev is System 1, Zod System 3 is Zod's own -->
+<!-- A decision model is System 1, Zod System 3 is Zod's own -->
 <section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="text-left mb-v2 max-w-2xl">
-      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Jev is System 1. Zod System 3 is Zod&rsquo;s own.</h2>
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">A decision model is System 1. Zod System 3 is Zod&rsquo;s own.</h2>
       <p class="text-base leading-normal text-theme-text-sec text-pretty">Both are small decision-makers that answer in numbers, not words. They differ in whose they are, where they run, and what they look at.</p>
     </div>
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left border-collapse min-w-[640px]">
-        <thead><tr class="border-b border-theme-border-02 text-theme-text"><th class="py-2 pr-4 font-medium"></th><th class="py-2 pr-4 font-medium">System 1: Jev</th><th class="py-2 font-medium text-accent">Zod System 3</th></tr></thead>
+        <thead><tr class="border-b border-theme-border-02 text-theme-text"><th class="py-2 pr-4 font-medium"></th><th class="py-2 pr-4 font-medium">System 1: a decision model</th><th class="py-2 font-medium text-accent">Zod System 3</th></tr></thead>
         <tbody class="text-theme-text-sec align-top">
-          <tr class="border-b border-theme-border-02"><td class="py-2 pr-4 text-theme-text">Whose</td><td class="py-2 pr-4">TypeSafe&rsquo;s hosted decision model, used through a Decisions API</td><td class="py-2">Zod&rsquo;s own model, trained in the open</td></tr>
+          <tr class="border-b border-theme-border-02"><td class="py-2 pr-4 text-theme-text">Whose</td><td class="py-2 pr-4">A hosted decision model, used through a Decisions API</td><td class="py-2">Zod&rsquo;s own model, trained in the open</td></tr>
           <tr class="border-b border-theme-border-02"><td class="py-2 pr-4 text-theme-text">Where it runs</td><td class="py-2 pr-4">On a provider&rsquo;s server, one short request per decision</td><td class="py-2">On your device, in your browser: no request at all</td></tr>
           <tr class="border-b border-theme-border-02"><td class="py-2 pr-4 text-theme-text">Cost of a decision</td><td class="py-2 pr-4">$0.02 per 1,000 (Vals AI)</td><td class="py-2">None: it is arithmetic on your own computer</td></tr>
           <tr class="border-b border-theme-border-02"><td class="py-2 pr-4 text-theme-text">What it looks at</td><td class="py-2 pr-4">A short slice of the conversation and a closed list of choices</td><td class="py-2">The state of the run, not the words: in our research controllers, the budget left, how full the context is, what was tried and how it went, and what is waiting</td></tr>
@@ -121,7 +122,7 @@
       <div>
         <h3 class="text-base font-medium mb-3">System 1, tested by someone else (Vals AI)</h3>
         <dl class="text-sm">
-          <div class="flex justify-between border-t border-theme-border-02 py-2"><dt class="text-theme-text">Jev, per 1,000 decisions</dt><dd class="text-accent font-medium">$0.02</dd></div>
+          <div class="flex justify-between border-t border-theme-border-02 py-2"><dt class="text-theme-text">A decision model, per 1,000 decisions</dt><dd class="text-accent font-medium">$0.02</dd></div>
           <div class="flex justify-between border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Claude Sonnet 5.5</dt><dd class="text-theme-text-sec">$4.95</dd></div>
           <div class="flex justify-between border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Claude Opus 5.5</dt><dd class="text-theme-text-sec">$9.64</dd></div>
           <div class="flex justify-between border-t border-b border-theme-border-02 py-2"><dt class="text-theme-text-sec">GPT-6 Astra</dt><dd class="text-theme-text-sec">$18.00</dd></div>
@@ -152,7 +153,7 @@
       <p class="text-base leading-normal text-theme-text-sec text-pretty">We keep this honest: what you get today, and what is still research.</p>
     </div>
     <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-3 items-stretch">
-      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">System 1: in the app</h3><p class="text-sm text-theme-text-sec leading-relaxed">With an OpenRouter key Zod uses Jev by default. In <em>Settings, Models, Test</em> you can measure your own setup, and without a decision model the chat model decides.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">System 1: in the app</h3><p class="text-sm text-theme-text-sec leading-relaxed">With an OpenRouter key Zod uses a decision model by default. In <em>Settings, Models, Test</em> you can measure your own setup, and without a decision model the chat model decides.</p></div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">System 2: in the app</h3><p class="text-sm text-theme-text-sec leading-relaxed">Any OpenAI-compatible model, linked in Settings. It is the model that writes your answers.</p></div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">System 3: watching, not driving</h3><p class="text-sm text-theme-text-sec leading-relaxed">It runs on your device and shows its rows in the chat, but it only observes: it acts only if you switch &ldquo;model in charge&rdquo; on, and its safety is not proven. The always-on version and its 24/7 results are simulation so far, and the model pack is downloaded and run in shadow, behind a setting.</p></div>
     </div>

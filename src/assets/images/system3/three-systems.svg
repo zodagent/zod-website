@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="How the three systems work together: a decision model chooses each step, the chat model writes the words, and Zod System 3 on the device watches the run; fixed rules sit in front of all of them">
+<rect width="900" height="470" rx="14" fill="#fbfbfa" stroke="#e4e4e0"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6b66"/></marker></defs>
+<g font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<text x="28" y="40" font-size="20" font-weight="700" fill="#1c1c1a">Three systems, one agent</text>
+<text x="28" y="62" font-size="13" fill="#6b6b66">Each kind of work goes to the cheapest thing that can do it. Fixed rules sit in front of all three.</text>
+<rect x="28" y="84" width="844" height="52" rx="10" fill="#fff" stroke="#16a34a" stroke-width="1.6"/>
+<text x="450" y="106" font-size="14" font-weight="700" fill="#16a34a" text-anchor="middle">Fixed rules and approvals (ordinary code)</text>
+<text x="450" y="125" font-size="12.5" fill="#6b6b66" text-anchor="middle">Secrets, destructive commands and long query strings always ask you. Text from outside is data, never orders.</text>
+<rect x="28" y="170" width="250" height="140" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="46" y="196" font-size="12" font-weight="700" fill="#7c3aed">SYSTEM 1</text>
+<text x="46" y="220" font-size="16" font-weight="700" fill="#1c1c1a">Decision model</text>
+<text x="46" y="242" font-size="12.5" fill="#6b6b66">Hosted, small, fast. Picks each next</text>
+<text x="46" y="259" font-size="12.5" fill="#6b6b66">step from a closed list, with</text>
+<text x="46" y="276" font-size="12.5" fill="#6b6b66">probabilities. About 0.1 s a decision.</text>
+<text x="46" y="298" font-size="12" font-weight="700" fill="#7c3aed">$0.02 per 1,000 decisions</text>
+<rect x="325" y="170" width="250" height="140" rx="12" fill="#fff" stroke="#d97706" stroke-width="1.6"/>
+<text x="343" y="196" font-size="12" font-weight="700" fill="#d97706">SYSTEM 2</text>
+<text x="343" y="220" font-size="16" font-weight="700" fill="#1c1c1a">Your chat model</text>
+<text x="343" y="242" font-size="12.5" fill="#6b6b66">Any OpenAI-compatible model.</text>
+<text x="343" y="259" font-size="12.5" fill="#6b6b66">Writes the words, drafts tool</text>
+<text x="343" y="276" font-size="12.5" fill="#6b6b66">arguments, does the hard thinking.</text>
+<text x="343" y="298" font-size="12" font-weight="700" fill="#d97706">Called when words are needed</text>
+<rect x="622" y="170" width="250" height="140" rx="12" fill="#fff" stroke="#0d9488" stroke-width="2.4"/>
+<text x="640" y="196" font-size="12" font-weight="700" fill="#0d9488">ZOD SYSTEM 3</text>
+<text x="640" y="220" font-size="16" font-weight="700" fill="#1c1c1a">The watcher, on your device</text>
+<text x="640" y="242" font-size="12.5" fill="#6b6b66">Zod's own small network. Reads</text>
+<text x="640" y="259" font-size="12.5" fill="#6b6b66">the state of the run, not the</text>
+<text x="640" y="276" font-size="12.5" fill="#6b6b66">words. No request, no cost.</text>
+<text x="640" y="298" font-size="12" font-weight="700" fill="#0d9488">Built to run all the time</text>
+<line x1="153" y1="136" x2="153" y2="168" stroke="#6b6b66" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="450" y1="136" x2="450" y2="168" stroke="#6b6b66" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="747" y1="136" x2="747" y2="168" stroke="#6b6b66" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M747 312 V338 H450 V312" fill="none" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="450" y="358" font-size="12.5" fill="#0d9488" text-anchor="middle">System 3 proposes: carry on, hand a step to System 2, or (behind a separate switch) end the run</text>
+<rect x="28" y="378" width="844" height="76" rx="10" fill="#f4f4f1" stroke="#e4e4e0"/>
+<text x="450" y="402" font-size="13" font-weight="700" fill="#1c1c1a" text-anchor="middle">What you see</text>
+<text x="450" y="430" font-size="12.5" fill="#6b6b66" text-anchor="middle">Every step is a row in the chat, named by its system: "System 1 · chose memory_recall",</text>
+<text x="450" y="446" font-size="12.5" fill="#6b6b66" text-anchor="middle">"System 2 · writing the reply", "Zod System 3 · v e250e613 · continue".</text>
+</g></svg>

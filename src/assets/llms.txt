@@ -11,6 +11,8 @@
 - [The daemon (MCP server, routines, connectors)](https://www.zodagent.com/resources/docs/daemon)
 - [Chrome extension](https://www.zodagent.com/resources/docs/extension)
 - [Three systems: a decision model, your chat model and an on-device watcher](https://www.zodagent.com/product/systems)
+- [Zod System 3: the open on-device model, how it works, how to train your own](https://www.zodagent.com/product/system-3)
+- [The Zod daemon: MCP server for your Chrome, files, terminal and routines](https://www.zodagent.com/product/daemon)
 - [Copyable prompts: set Zod up with your agent, use your browser, build a website](https://www.zodagent.com/resources/prompts)
 - [Download, and every repository](https://www.zodagent.com/resources/download#repositories)
 
@@ -18,6 +20,6 @@
 - [App](https://github.com/zodagent/zod-pwa)
 - [Daemon](https://github.com/zodagent/zod-daemon)
 - [Chrome extension](https://github.com/zodagent/zod-browser-extension)
-- [Blind controller: a 931-weight network that learned to run an agent harness, research, shadow-only](https://github.com/zodagent/zod-blind-controller)
+- [Zod System 3 model: a 931-weight network that learned to run an agent harness, research, shadow-only](https://github.com/zodagent/zod-blind-controller)
 - [This website](https://github.com/zodagent/zod-website)
 - [All repositories](https://github.com/zodagent)

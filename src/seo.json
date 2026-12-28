@@ -90,5 +90,13 @@
   "/product/systems": {
     "title": "Zod System 1, 2 and 3: a decision model, your chat model and an on-device watcher",
     "description": "How Zod runs an agent with three systems: a small decision model chooses each step, your chat model writes the words, and Zod's own small network on your device keeps watch. Fewer tokens for the expensive model, with the numbers and their catches."
+  },
+  "/product/system-3": {
+    "title": "Zod System 3: an open on-device model that learns from points",
+    "description": "Zod System 3 is Zod's own small model: it watches a run and chooses what happens next. Open simulator, training lab, model file and results. See how it works, how to train your own and what you can do with it."
+  },
+  "/product/daemon": {
+    "title": "The Zod daemon: an MCP server for your Chrome, files, terminal and routines",
+    "description": "One small open source Go program that gives Claude Code, Cursor and Zod your own Chrome, your files, a terminal, web search and scheduled JavaScript routines. Install it in one line."
   }
 }
