@@ -103,6 +103,7 @@ const pages = {
   // Product
   product: 'product/index.html',
   'product-web': 'product/web.html',
+  'product-systems': 'product/systems.html',
   'product-extension': 'product/extension.html',
   'product-features': 'product/features.html',
   'book-a-demo': 'book-a-demo.html',

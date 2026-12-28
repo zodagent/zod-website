@@ -10,6 +10,7 @@
 - [Docs](https://www.zodagent.com/resources/docs)
 - [The daemon (MCP server, routines, connectors)](https://www.zodagent.com/resources/docs/daemon)
 - [Chrome extension](https://www.zodagent.com/resources/docs/extension)
+- [Three systems: a decision model, your chat model and an on-device watcher](https://www.zodagent.com/product/systems)
 - [Copyable prompts: set Zod up with your agent, use your browser, build a website](https://www.zodagent.com/resources/prompts)
 - [Download, and every repository](https://www.zodagent.com/resources/download#repositories)
 

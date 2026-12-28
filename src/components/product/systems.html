@@ -1,0 +1,203 @@
+<main id="main">
+
+<!-- Hero -->
+<section class="px-g2 pt-10 pb-4 bg-theme-bg text-theme-text">
+  <div class="w-full mx-auto px-g2 max-w-[1200px] text-left">
+    <h1 class="text-2xl md:text-5xl font-normal tracking-tight leading-[1.15] mb-4 mt-6">Three systems, one agent.</h1>
+    <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-2xl">Zod does not hand every step to one big model. A small decision model chooses each step, your chat model writes the words, and Zod&rsquo;s own small network, on your device, keeps watch and is built to run all the time. We call them System 1, System 2 and Zod System 3. Fewer tokens go to the expensive model, and you can see which system did what in every run.</p>
+    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-start items-stretch sm:items-center max-w-xs sm:max-w-none">
+      <a href="https://zodagent.github.io/zod-pwa/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">Try it now</a>
+      <a href="#numbers" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">See the numbers</a>
+    </div>
+  </div>
+</section>
+
+<!-- The three systems -->
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-3 items-stretch">
+      <div class="bg-theme-card-hex rounded-lg p-6 md:p-8 flex flex-col">
+        <p class="text-xs font-semibold uppercase tracking-wider text-theme-text-sec/70 mb-v0.5">System 1</p>
+        <h2 class="text-lg font-semibold tracking-tight leading-snug mb-v0.5">The decision model</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">A small, fast model on a Decisions API (Jev, by default, with an OpenRouter key). It picks each next step from a closed list, with a probability for each choice: which tool, whether the job is done, whether a change is safe.</p>
+        <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-relaxed space-y-1 mt-auto">
+          <li>About 0.1 seconds a decision</li>
+          <li>$0.02 per 1,000 decisions, against $4.95 to $18.00 for frontier chat models (Vals AI)</li>
+          <li>Closed choices only; a doubtful answer is never acted on</li>
+        </ul>
+      </div>
+      <div class="bg-theme-card-hex rounded-lg p-6 md:p-8 flex flex-col">
+        <p class="text-xs font-semibold uppercase tracking-wider text-theme-text-sec/70 mb-v0.5">System 2</p>
+        <h2 class="text-lg font-semibold tracking-tight leading-snug mb-v0.5">Your chat model</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Any OpenAI-compatible model you link: OpenRouter, OpenAI, Ollama, LM Studio. It does what only a language model can: write the words, draft tool arguments and do the hard thinking.</p>
+        <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-relaxed space-y-1 mt-auto">
+          <li>Called when words are needed, not for every step</li>
+          <li>Your key stays in your browser</li>
+          <li>With no decision model set, it decides too, as in any agent</li>
+        </ul>
+      </div>
+      <div class="bg-theme-card-hex rounded-lg p-6 md:p-8 flex flex-col">
+        <p class="text-xs font-semibold uppercase tracking-wider text-accent mb-v0.5">Zod System 3</p>
+        <h2 class="text-lg font-semibold tracking-tight leading-snug mb-v0.5">The watcher, on your device</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Zod&rsquo;s own small neural network (1,420 weights in the current version). It does not do the work. It watches the state of a run and chooses whether to carry on, hand a step to System 2 or, behind a separate switch, end the run.</p>
+        <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-relaxed space-y-1 mt-auto">
+          <li>Runs in your browser: no network call, nothing sent</li>
+          <li>Small enough to stay on all the time</li>
+          <li>Shows in the chat as &ldquo;Zod System 3&rdquo;, with its version</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">The names borrow from the idea of fast and slow thinking, and from an architecture in AI research where a small &ldquo;metacognitive&rdquo; part decides which solver handles a problem. They are an analogy for a division of labour in software, not a claim about brains. <a class="text-accent underline" href="https://github.com/zodagent/zod-pwa/blob/main/research/NAMING.md" rel="noopener">Where the names come from, and where they stop fitting</a>.</p>
+  </div>
+</section>
+
+<!-- Jev is System 1, Zod System 3 is Zod's own -->
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Jev is System 1. Zod System 3 is Zod&rsquo;s own.</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">Both are small decision-makers that answer in numbers, not words. They differ in whose they are, where they run, and what they look at.</p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left border-collapse min-w-[640px]">
+        <thead><tr class="border-b border-theme-border-02 text-theme-text"><th class="py-2 pr-4 font-medium"></th><th class="py-2 pr-4 font-medium">System 1: Jev</th><th class="py-2 font-medium text-accent">Zod System 3</th></tr></thead>
+        <tbody class="text-theme-text-sec align-top">
+          <tr class="border-b border-theme-border-02"><td class="py-2 pr-4 text-theme-text">Whose</td><td class="py-2 pr-4">TypeSafe&rsquo;s hosted decision model, used through a Decisions API</td><td class="py-2">Zod&rsquo;s own model, trained in the open</td></tr>
+          <tr class="border-b border-theme-border-02"><td class="py-2 pr-4 text-theme-text">Where it runs</td><td class="py-2 pr-4">On a provider&rsquo;s server, one short request per decision</td><td class="py-2">On your device, in your browser: no request at all</td></tr>
+          <tr class="border-b border-theme-border-02"><td class="py-2 pr-4 text-theme-text">Cost of a decision</td><td class="py-2 pr-4">$0.02 per 1,000 (Vals AI)</td><td class="py-2">None: it is arithmetic on your own computer</td></tr>
+          <tr class="border-b border-theme-border-02"><td class="py-2 pr-4 text-theme-text">What it looks at</td><td class="py-2 pr-4">A short slice of the conversation and a closed list of choices</td><td class="py-2">The state of the run, not the words: in our research controllers, the budget left, how full the context is, what was tried and how it went, and what is waiting</td></tr>
+          <tr class="border-b border-theme-border-02"><td class="py-2 pr-4 text-theme-text">What it decides</td><td class="py-2 pr-4">The next step: which tool, is it done, is it safe</td><td class="py-2">How the run itself goes: carry on, hand a step to System 2, stay quiet, or (behind a separate switch) end it</td></tr>
+          <tr class="border-b border-theme-border-02"><td class="py-2 pr-4 text-theme-text">Size</td><td class="py-2 pr-4">A language model, hosted</td><td class="py-2">1,420 weights: a few thousand numbers (our 931-weight pack is 48.7 KB, test vectors included)</td></tr>
+          <tr><td class="py-2 pr-4 text-theme-text">Can you train your own?</td><td class="py-2 pr-4">No: you use the one the provider runs</td><td class="py-2">Yes: the simulator, the training lab and the file format are open (below)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">Think of System 1 as a quick specialist you rent by the decision, and System 3 as the one on your own desk who watches the whole job and never charges you.</p>
+  </div>
+</section>
+
+<!-- What Zod can do with it -->
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">What Zod can do with System 3</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">A watcher that costs nothing and never sleeps changes what an agent can afford to do.</p>
+    </div>
+    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-stretch">
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Run all the time</h3><p class="text-sm text-theme-text-sec leading-relaxed">Events arrive on their own and most are nothing. System 3 stays quiet, for free, when nothing is going on, and acts when something is. In simulation it was quiet 64 to 68% of the time.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Spend the big model carefully</h3><p class="text-sm text-theme-text-sec leading-relaxed">It chooses whether a step needs System 2 at all, whether to ask the cheap decision model first, and when to tidy the context while nothing is happening, so the expensive model is called less.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Catch real work early</h3><p class="text-sm text-theme-text-sec leading-relaxed">In the simulation it accepted real tasks sooner than a tuned rule-based player, and missed 0.39 tasks a run against 1.14. The price: more false alarms.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Stay inside the rules</h3><p class="text-sm text-theme-text-sec leading-relaxed">It only proposes. Ordinary code reads each order first: legal orders only, no finishing without evidence, a cap on large-model calls, and a watchdog on anything that repeats without working.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Show its work</h3><p class="text-sm text-theme-text-sec leading-relaxed">Each decision appears in the chat as a row named &ldquo;Zod System 3&rdquo; with its version, its choice, its margin and its time, next to System 1&rsquo;s and System 2&rsquo;s.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Learn in shadow first</h3><p class="text-sm text-theme-text-sec leading-relaxed">A new model can run beside the agent and only record what it would have done, so you can compare it with what happened before you trust it with anything.</p></div>
+    </div>
+    <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">Today the app runs System 3 as an observer. The always-on behaviour and the cost figures above come from our simulator, and wiring it into real runs comes after it has been watched in shadow. We would rather you read that here than discover it.</p>
+  </div>
+</section>
+
+<!-- Why: cost -->
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Why three, and what it saves</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">Most agents let one big model both think and act, and pay big-model prices for every small step. Zod gives each kind of work to the cheapest thing that can do it.</p>
+    </div>
+    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-3 items-stretch">
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Small choices go to System 1</h3><p class="text-sm text-theme-text-sec leading-relaxed">Every step of an agent is a small choice. A decision costs a fraction of a cent, so the expensive model runs for far fewer tokens, and you get a visible &ldquo;Decided: &hellip;&rdquo; line for each step.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Words go to System 2</h3><p class="text-sm text-theme-text-sec leading-relaxed">Your chat model is kept for the writing and the hard thinking. Choose a cheap one for everyday work and a strong one when it matters.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Quiet costs nothing</h3><p class="text-sm text-theme-text-sec leading-relaxed">System 3 runs on your device, so watching a run, and doing nothing, costs no tokens at all. In simulation it spends about two thirds of its time quiet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- The numbers -->
+<section id="numbers" class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text scroll-mt-20">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">The numbers, and what they are</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">Two kinds of evidence, kept apart: an independent test of System 1, and our own simulation of an always-on System 3. We do not claim a saving for a whole Zod run, because it depends on how much of the run is decisions and which chat model you use.</p>
+    </div>
+    <div class="grid gap-10 md:grid-cols-2">
+      <div>
+        <h3 class="text-base font-medium mb-3">System 1, tested by someone else (Vals AI)</h3>
+        <dl class="text-sm">
+          <div class="flex justify-between border-t border-theme-border-02 py-2"><dt class="text-theme-text">Jev, per 1,000 decisions</dt><dd class="text-accent font-medium">$0.02</dd></div>
+          <div class="flex justify-between border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Claude Sonnet 5.5</dt><dd class="text-theme-text-sec">$4.95</dd></div>
+          <div class="flex justify-between border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Claude Opus 5.5</dt><dd class="text-theme-text-sec">$9.64</dd></div>
+          <div class="flex justify-between border-t border-b border-theme-border-02 py-2"><dt class="text-theme-text-sec">GPT-6 Astra</dt><dd class="text-theme-text-sec">$18.00</dd></div>
+        </dl>
+        <p class="mt-3 text-sm leading-relaxed text-theme-text-sec text-pretty">More than 99% cheaper per decision than a frontier chat model, on claim verification, where it ties the best for accuracy (0.975). It is weak at hard reasoning, which is why it only gets closed choices. Against small, cheap chat models the saving is far smaller. <a class="text-accent underline" href="https://www.vals.ai/blogs/independent-evaluation-of-jev" target="_blank" rel="noopener">The evaluation</a>.</p>
+      </div>
+      <div>
+        <h3 class="text-base font-medium mb-3">An always-on System 3, in simulation</h3>
+        <dl class="text-sm">
+          <div class="flex justify-between gap-6 border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">One continuous run, memory never reset</dt><dd class="text-theme-text text-right">200,000 ticks</dd></div>
+          <div class="flex justify-between gap-6 border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Reward per 240 ticks, in four windows</dt><dd class="text-theme-text text-right">44.7, 40.3, 42.1, 42.7</dd></div>
+          <div class="flex justify-between gap-6 border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Ticks spent quiet (free)</dt><dd class="text-theme-text text-right">64 to 68%</dd></div>
+          <div class="flex justify-between gap-6 border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Tasks done, against a tuned rule-based player</dt><dd class="text-theme-text text-right">90.5% against 80.0%</dd></div>
+          <div class="flex justify-between gap-6 border-t border-theme-border-02 py-2"><dt class="text-theme-text-sec">Tasks missed per run</dt><dd class="text-theme-text text-right">0.39 against 1.14</dd></div>
+          <div class="flex justify-between gap-6 border-t border-b border-theme-border-02 py-2"><dt class="text-theme-text-sec">Model-call units per run</dt><dd class="text-theme-text text-right">7.6 against 8.5</dd></div>
+        </dl>
+        <p class="mt-3 text-sm leading-relaxed text-theme-text-sec text-pretty">No drift or breakage over the 200,000 ticks, and four refused orders in all. Its catches: it wakes the agent for false alarms more often (2.00 a run against 0.29), the game, the rates and the prices are our own assumptions, and it says nothing yet about real use. <a class="text-accent underline" href="https://github.com/zodagent/zod-pwa/blob/main/research/full-harness/ALWAYS_ON_CONTROLLER.md" rel="noopener">The full write-up</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Where it stands -->
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Where each system stands</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">We keep this honest: what you get today, and what is still research.</p>
+    </div>
+    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-3 items-stretch">
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">System 1: in the app</h3><p class="text-sm text-theme-text-sec leading-relaxed">With an OpenRouter key Zod uses Jev by default. In <em>Settings, Models, Test</em> you can measure your own setup, and without a decision model the chat model decides.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">System 2: in the app</h3><p class="text-sm text-theme-text-sec leading-relaxed">Any OpenAI-compatible model, linked in Settings. It is the model that writes your answers.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">System 3: watching, not driving</h3><p class="text-sm text-theme-text-sec leading-relaxed">It runs on your device and shows its rows in the chat, but it only observes: it acts only if you switch &ldquo;model in charge&rdquo; on, and its safety is not proven. The always-on version and its 24/7 results are simulation so far, and the model pack is downloaded and run in shadow, behind a setting.</p></div>
+    </div>
+    <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">Fixed rules always sit in front of all three: secrets, destructive commands and long query strings always ask you, and text from outside is treated as data, never as orders. The model proposes; ordinary code decides what is allowed.</p>
+  </div>
+</section>
+
+<!-- Train your own -->
+<section id="train" class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text scroll-mt-20">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Train your own System 3</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">A System 3 is a small file of numbers, and everything that makes one is open: the simulator it learns in, the competitors it is measured against, the training lab and the file format. You do not need a GPU, a dataset or a teacher. It learns from points.</p>
+    </div>
+    <div class="space-y-3 max-w-3xl">
+      <div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">1</div><div><h3 class="text-sm font-semibold text-theme-text mb-1">Get the lab</h3><p class="text-xs text-theme-text-sec">You need <a class="text-accent underline" href="https://bun.sh" rel="noopener">Bun</a>. <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">git clone https://github.com/zodagent/zod-blind-controller</code> and open the folder. Check it works: <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">bun test tests/unit</code> (42 tests).</p></div></div>
+      <div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">2</div><div><h3 class="text-sm font-semibold text-theme-text mb-1">Train one, from random weights</h3><p class="text-xs text-theme-text-sec"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">bun run buildScripts/blind/train-run.mjs --variant S-core --method evolution --seed 1 --scale 0.03 --dir my-run</code> trains a 931-weight network in about nine seconds on a laptop and reports its score on held-out scenarios (ours scored 0.52, where the best hand-tuned controller scores 0.61 and a random one 0.07). Leave out <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">--scale</code> for a full run of about eight minutes.</p></div></div>
+      <div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">3</div><div><h3 class="text-sm font-semibold text-theme-text mb-1">Change what it learns</h3><p class="text-xs text-theme-text-sec">Pick another shape (<code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">--variant</code>: with or without memory, four sets of senses, three sizes), another seed, or edit the simulator&rsquo;s levels and prices so it learns your budget and your kind of work. Train many seeds: in our 45 runs, 4 collapsed to doing nothing.</p></div></div>
+      <div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">4</div><div><h3 class="text-sm font-semibold text-theme-text mb-1">Measure it honestly</h3><p class="text-xs text-theme-text-sec">The lab can play your model against hand-written competitors on scenarios it never saw, stress-test it for rule violations, and check it against ten gates written down in advance. A model that only matches a good rule is a finding, not a failure; ours does.</p></div></div>
+      <div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">5</div><div><h3 class="text-sm font-semibold text-theme-text mb-1">Package it, run it in shadow</h3><p class="text-xs text-theme-text-sec">A model ships as a <em>model pack</em>: one JSON file of data, never code, specified in <a class="text-accent underline" href="https://github.com/zodagent/zod-blind-controller/blob/main/MODEL_PACK.md" rel="noopener">MODEL_PACK.md</a>, checked by a hash and 24 test vectors before a runtime accepts it, and run beside the agent, recording only.</p></div></div>
+    </div>
+    <div class="mt-g1.5 max-w-3xl rounded-sm border border-accent/30 bg-theme-card-hex p-4 text-sm text-theme-text-sec leading-relaxed"><strong class="text-theme-text">Where it stands.</strong> Training, comparing and studying your own models works today, in the open lab. Loading your own pack into the app is not a button yet: the pack builder is tied to our pre-registered champion (a pack of your own needs its own pre-registration, or a small change to the script), the web app downloads from Zod&rsquo;s repository address, and the daemon&rsquo;s <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">model</code> command, which can read a pack from a folder you host, is not in a release yet. If you train one, we would like to see it: open an issue on the repository.</div>
+    <div class="mt-g1.5 flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-xs sm:max-w-none">
+      <a href="https://github.com/zodagent/zod-blind-controller" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">Open the lab</a>
+      <a href="/resources/prompts#setup-train-your-own-system-3-with-your-agent" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">Copy a prompt that trains one</a>
+    </div>
+  </div>
+</section>
+
+<!-- Read more -->
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Read the research</h2>
+    <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v1 max-w-2xl">Everything is public: the simulators, the logs, the gates a controller must pass, and the ones it fails.</p>
+    <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-relaxed space-y-1 mb-v2">
+      <li><a class="text-accent underline" href="https://github.com/zodagent/zod-pwa/blob/main/research/NAMING.md" rel="noopener">Naming the three layers</a></li>
+      <li><a class="text-accent underline" href="https://github.com/zodagent/zod-pwa/blob/main/research/full-harness/ALWAYS_ON_CONTROLLER.md" rel="noopener">The always-on controller</a></li>
+      <li><a class="text-accent underline" href="https://github.com/zodagent/zod-blind-controller" rel="noopener">The blind controller: 931 weights, no teacher</a></li>
+      <li><a class="text-accent underline" href="/resources/research">Research and engineering notes</a></li>
+    </ul>
+    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-xs sm:max-w-none">
+      <a href="https://zodagent.github.io/zod-pwa/" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">Try it now</a>
+      <a href="/resources/download#repositories" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">All repositories</a>
+    </div>
+  </div>
+</section>
+
+</main>

@@ -176,6 +176,27 @@ Do this: write the file, run it once by hand, show me the output, and only then 
           <a href="#setup-write-a-routine-that-runs-on-a-schedule" class="text-xs text-theme-text-sec hover:text-theme-text no-underline" aria-label="Link to this prompt">Link</a>
         </div>
       </article>
+
+      <article id="setup-train-your-own-system-3-with-your-agent" class="bg-theme-card-hex rounded-lg p-6 md:p-8 flex flex-col" x-data="{ done: false }">
+        <h3 class="text-lg font-semibold tracking-tight leading-snug mb-v0.5">Train your own System 3 with your agent</h3>
+        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Trains a small controller in the open lab and measures it. Takes a few minutes. Nothing leaves your computer.</p>
+        <pre x-ref="p" class="text-[13px] leading-relaxed bg-theme-bg border border-theme-border-02 rounded-sm p-4 overflow-auto max-h-80 whitespace-pre-wrap break-words m-0 mb-v1 font-mono text-theme-text">Help me train my own Zod System 3 model in the open blind-controller lab, and tell me honestly how good it is.
+
+1. Check Bun is installed (`bun --version`, version 1.4 or newer). If it is not, tell me and stop; do not install anything without asking.
+2. Clone the lab: git clone https://github.com/zodagent/zod-blind-controller, and run `bun test tests/unit`. It should report 42 passing tests.
+3. Train a quick one (about ten seconds) into a folder of its own:
+   bun run buildScripts/blind/train-run.mjs --variant S-core --method evolution --seed 1 --scale 0.03 --dir my-run
+   Report the validation score it prints. For reference, the best hand-tuned controller scores about 0.61 and a random one far lower.
+4. Train three more seeds (2, 3, 4) the same way and tell me the spread. Some runs collapse to doing nothing, so report that if it happens.
+5. If I say so, run a full-size training (leave out --scale; about eight minutes) for the best seed.
+6. Read MODEL_CARD.md and research/blind-controller/EXPERIMENT_NOTES.md and tell me what the result does and does not show.
+
+Rules: work only inside the cloned folder, do not change any existing file, and do not claim a model is good unless it beat the hand-tuned reference on scenarios it did not train on.</pre>
+        <div class="mt-auto flex items-center gap-4">
+          <button type="button" class="inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-bg-hover" @click="navigator.clipboard &amp;&amp; navigator.clipboard.writeText($refs.p.textContent).then(() => { done = true; setTimeout(() => done = false, 1800) })" x-text="done ? 'Copied' : 'Copy prompt'">Copy prompt</button>
+          <a href="#setup-train-your-own-system-3-with-your-agent" class="text-xs text-theme-text-sec hover:text-theme-text no-underline" aria-label="Link to this prompt">Link</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>

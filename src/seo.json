@@ -86,5 +86,9 @@
   "/resources/prompts": {
     "title": "Zod prompts: set up your agent, use your browser, build a website",
     "description": "Copyable prompts for Claude Code, Cursor and any MCP client: install Zod, connect your agent, put your own Chrome to work, and build or audit a website."
+  },
+  "/product/systems": {
+    "title": "Zod System 1, 2 and 3: a decision model, your chat model and an on-device watcher",
+    "description": "How Zod runs an agent with three systems: a small decision model chooses each step, your chat model writes the words, and Zod's own small network on your device keeps watch. Fewer tokens for the expensive model, with the numbers and their catches."
   }
 }

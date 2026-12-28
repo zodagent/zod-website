@@ -79,6 +79,20 @@
   </div>
 </section>
 
+<!-- Three systems -->
+<section class="px-6 py-16 bg-theme-bg text-theme-text" id="systems">
+  <div class="mx-auto max-w-[1200px]">
+    <h2 class="text-2xl md:text-3xl tracking-tight font-medium mb-3">Three systems, one agent.</h2>
+    <p class="max-w-2xl text-base text-theme-text-sec text-pretty mb-8">Zod does not hand every step to one big model. Each kind of work goes to the cheapest thing that can do it, and you can see which one did what.</p>
+    <div class="grid gap-8 md:grid-cols-3">
+      <div class="border-t border-theme-border-02 pt-5"><p class="text-xs uppercase tracking-wider text-theme-text-tertiary mb-1">System 1</p><h3 class="text-base font-medium">A decision model chooses each step</h3><p class="mt-2 text-sm leading-relaxed text-theme-text-sec text-pretty">Small, fast and cheap: about 0.1 seconds and $0.02 per 1,000 decisions in an independent test. It only picks from a closed list.</p></div>
+      <div class="border-t border-theme-border-02 pt-5"><p class="text-xs uppercase tracking-wider text-theme-text-tertiary mb-1">System 2</p><h3 class="text-base font-medium">Your chat model writes the words</h3><p class="mt-2 text-sm leading-relaxed text-theme-text-sec text-pretty">Any OpenAI-compatible model you link. It runs for the writing and the hard thinking, not for every small step.</p></div>
+      <div class="border-t border-theme-border-02 pt-5"><p class="text-xs uppercase tracking-wider text-accent mb-1">Zod System 3</p><h3 class="text-base font-medium">A small network on your device keeps watch</h3><p class="mt-2 text-sm leading-relaxed text-theme-text-sec text-pretty">Zod&rsquo;s own model, built to run all the time at no token cost. It observes today and acts only if you let it.</p></div>
+    </div>
+    <p class="mt-6 text-sm"><a href="/product/systems" class="text-accent font-medium hover:opacity-80 no-underline">How the three systems work, with the numbers and their catches &rarr;</a></p>
+  </div>
+</section>
+
 <!-- What a decision costs -->
 <section class="px-6 py-16 bg-theme-bg text-theme-text" id="cost">
   <div class="mx-auto max-w-[1200px]">
@@ -161,11 +175,9 @@
     <div class="relative overflow-hidden rounded-xl ring-1 ring-white/10 shadow-2xl bg-black aspect-video">
       <template x-if="!play">
         <button type="button" @click="play = true" aria-label="Play the Zod demo video" class="group absolute inset-0 w-full h-full p-0 border-0 cursor-pointer bg-transparent">
-          <img src="/images/screens/v3/chat-allow.webp" alt="" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy"/>
-          <span class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></span>
-          <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center px-5 py-2 text-accent bg-black/60 transition-colors group-hover:bg-black/75">
-            <span class="text-sm font-medium">Play</span>
-          </span>
+          <img src="/images/video/iH--kruBEF0.jpg" width="1280" height="720" alt="" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy"/>
+          <span class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></span>
+          <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true"><svg viewBox="0 0 68 48" class="w-16 md:w-20 h-auto drop-shadow-lg"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3S12.8.3 7.5 1.7a8.5 8.5 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#f00" class="opacity-90 group-hover:opacity-100 transition-opacity"/><path d="M27 34.5 45 24 27 13.5z" fill="#fff"/></svg></span>
         </button>
       </template>
       <template x-if="play">
