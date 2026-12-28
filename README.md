@@ -15,7 +15,7 @@ A fast, static site: plain HTML partials, Tailwind and Alpine, built with Vite, 
 
 </div>
 
-Zod is a local-first AI agent workspace: a web app, a Chrome extension and a small daemon, all open source. This repository is the website that explains it and hands out the downloads. It has **68 pages** and no application code: every page is HTML, assembled from shared partials at build time, so the whole site is readable, fast and cheap to host.
+Zod is a local-first AI agent workspace: a web app, a Chrome extension and a small daemon, all open source. This repository is the website that explains it and hands out the downloads. It has about **60 pages** and no application code: every page is HTML, assembled from shared partials at build time, so the whole site is readable, fast and cheap to host.
 
 ## The site
 
@@ -43,9 +43,9 @@ Dark theme, too: the site follows your system, or the *System / Light / Dark* sw
 | Section | Pages |
 |---|---|
 | **Home** | `/` |
-| **Product** | `/product`, `/product/features`, `/product/web`, `/product/extension`, `/product/enterprise` |
+| **Product** | `/product` (the workspace), `/product/features`, `/product/extension`, `/product/daemon` (including self-hosting), `/product/systems` (including Zod System 3 in depth), `/product/enterprise` |
 | **Docs** | `/resources/docs` and 13 guides: getting started, model, chat, agents, routines, search, tools, connectors, extension, daemon, vaults, shortcuts, troubleshooting |
-| **Resources** | download, changelog, blog, learn, marketplace, research, usecases, workshops, community, forum, help, status, future |
+| **Resources** | download, changelog, blog, learn (docs, exercises and use cases), marketplace, prompts, research, community, help, status and roadmap |
 | **Company** | brand, students, careers, investors (the pitch, one slide per page) |
 | **Legal** | terms of service, privacy, cookie policy, data use, acceptable use, security, DMCA, disclaimer, imprint |
 | **Machine-readable** | `sitemap.xml`, `robots.txt`, `llms.txt`, a web manifest, an Open Graph image |
@@ -106,6 +106,10 @@ Marketing pages use `src/partials/header.html`; docs pages use `src/partials/res
 ## The marketplace
 
 The Marketplace page reads `/marketplace/connectors.json` and `routines.json`, which are copies kept in `src/assets/marketplace/`, so it does not depend on another repository being public. Refresh them from a checkout of the marketplace with `npm run marketplace` (it expects `../zod-marketplace`, or pass a path), then commit.
+
+## Old addresses
+
+Pages that were merged still answer at their old address and send the visitor on, with a plain `<meta http-equiv="refresh">` page kept in `src/assets/` (for example `/product/web`, `/product/system-3`, `/resources/forum`, `/resources/future`, `/resources/workshops`, `/resources/usecases`). They are left out of the sitemap.
 
 ## Layout
 

@@ -3,10 +3,6 @@
     "title": "The Zod workspace: an open source AI agent you run in your browser",
     "description": "Chat with an AI agent, search everything, run routines and connect MCP tools. Open source, local-first, works with any OpenAI-compatible model."
   },
-  "/product/web": {
-    "title": "Zod in your browser: open source AI agent workspace, no server",
-    "description": "Run Zod in your browser: an open source AI agent workspace with no server and no account. Add the daemon for files, a terminal and scheduled routines."
-  },
   "/product/extension": {
     "title": "Zod Chrome extension: AI agent and browser automation in your own Chrome",
     "description": "A side-panel AI chat and browser automation in your own logged-in Chrome, with MCP tools. Open source (MIT); it asks before it acts."
@@ -88,15 +84,19 @@
     "description": "Copyable prompts for Claude Code, Cursor and any MCP client: install Zod, connect your agent, put your own Chrome to work, and build or audit a website."
   },
   "/product/systems": {
-    "title": "Zod System 1, 2 and 3: a decision model, your chat model and an on-device watcher",
-    "description": "How Zod runs an agent with three systems: a small decision model chooses each step, your chat model writes the words, and Zod's own small network on your device keeps watch. Fewer tokens for the expensive model, with the numbers and their catches."
-  },
-  "/product/system-3": {
-    "title": "Zod System 3: an open on-device model that learns from points",
-    "description": "Zod System 3 is Zod's own small model: it watches a run and chooses what happens next. Open simulator, training lab, model file and results. See how it works, how to train your own and what you can do with it."
+    "title": "Zod System 1, 2 and 3: a decision model, your chat model and an open on-device model",
+    "description": "How Zod runs an agent with three systems, and an in-depth look at Zod System 3, its own open on-device model: how it works, the results and their catches, how to train your own and what you can do with it."
   },
   "/product/daemon": {
-    "title": "The Zod daemon: an MCP server for your Chrome, files, terminal and routines",
-    "description": "One small open source Go program that gives Claude Code, Cursor and Zod your own Chrome, your files, a terminal, web search and scheduled JavaScript routines. Install it in one line."
+    "title": "The Zod daemon: an MCP server for your Chrome, files, terminal and routines, self-hostable",
+    "description": "One small open source Go program that gives Claude Code, Cursor and Zod your own Chrome, your files, a terminal, web search and scheduled routines. Install it in one line, or self-host it in Docker for a team."
+  },
+  "/resources/status": {
+    "title": "Zod status and roadmap",
+    "description": "What is running today and what is next for Zod: the daemon, the Chrome extension, self-hosting, the website and docs, plus the roadmap."
+  },
+  "/resources/learn": {
+    "title": "Learn Zod: documentation, exercises and use cases",
+    "description": "Learn how Zod works: the documentation, short hands-on exercises you can do in the app, and practical things to use it for."
   }
 }

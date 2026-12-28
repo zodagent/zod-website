@@ -1,6 +1,4 @@
 <main id="main">
-
-<!-- Hero -->
 <section class="px-g2 pt-10 pb-4 bg-theme-bg text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[1200px] text-left">
     <h1 class="text-2xl md:text-5xl font-normal tracking-tight leading-[1.15] mb-4 mt-6">Three systems, one agent.</h1>
@@ -8,11 +6,9 @@
     <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-start items-stretch sm:items-center max-w-xs sm:max-w-none">
       <a href="https://zodagent.github.io/zod-pwa/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">Try it now</a>
       <a href="#numbers" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">See the numbers</a>
-    </div>
+    <a href="#system-3" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">Zod System 3 in depth</a></div>
   </div>
 </section>
-
-<!-- The three systems -->
 <section class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-3 items-stretch">
@@ -45,14 +41,12 @@
           <li>Small enough to stay on all the time</li>
           <li>Shows in the chat as &ldquo;Zod System 3&rdquo;, with its version</li>
         </ul>
-        <p class="mt-v1 text-sm"><a class="text-accent font-medium no-underline hover:opacity-80" href="/product/system-3">Details, images and how to use it &rarr;</a> &middot; <a class="text-accent no-underline hover:opacity-80" href="https://github.com/zodagent/zod-blind-controller" rel="noopener">GitHub</a></p>
+        <p class="mt-v1 text-sm"><a class="text-accent font-medium no-underline hover:opacity-80" href="#system-3">Details, images and how to use it &rarr;</a> &middot; <a class="text-accent no-underline hover:opacity-80" href="https://github.com/zodagent/zod-blind-controller" rel="noopener">GitHub</a></p>
       </div>
     </div>
     <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">The names borrow from the idea of fast and slow thinking, and from an architecture in AI research where a small &ldquo;metacognitive&rdquo; part decides which solver handles a problem. They are an analogy for a division of labour in software, not a claim about brains. <a class="text-accent underline" href="https://github.com/zodagent/zod-pwa/blob/main/research/NAMING.md" rel="noopener">Where the names come from, and where they stop fitting</a>.</p>
   </div>
 </section>
-
-<!-- A decision model is System 1, Zod System 3 is Zod's own -->
 <section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="text-left mb-v2 max-w-2xl">
@@ -76,27 +70,6 @@
     <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">Think of System 1 as a quick specialist you rent by the decision, and System 3 as the one on your own desk who watches the whole job and never charges you.</p>
   </div>
 </section>
-
-<!-- What Zod can do with it -->
-<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text">
-  <div class="w-full mx-auto max-w-[1200px] px-g2">
-    <div class="text-left mb-v2 max-w-2xl">
-      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">What Zod can do with System 3</h2>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty">A watcher that costs nothing and never sleeps changes what an agent can afford to do.</p>
-    </div>
-    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-stretch">
-      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Run all the time</h3><p class="text-sm text-theme-text-sec leading-relaxed">Events arrive on their own and most are nothing. System 3 stays quiet, for free, when nothing is going on, and acts when something is. In simulation it was quiet 64 to 68% of the time.</p></div>
-      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Spend the big model carefully</h3><p class="text-sm text-theme-text-sec leading-relaxed">It chooses whether a step needs System 2 at all, whether to ask the cheap decision model first, and when to tidy the context while nothing is happening, so the expensive model is called less.</p></div>
-      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Catch real work early</h3><p class="text-sm text-theme-text-sec leading-relaxed">In the simulation it accepted real tasks sooner than a tuned rule-based player, and missed 0.39 tasks a run against 1.14. The price: more false alarms.</p></div>
-      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Stay inside the rules</h3><p class="text-sm text-theme-text-sec leading-relaxed">It only proposes. Ordinary code reads each order first: legal orders only, no finishing without evidence, a cap on large-model calls, and a watchdog on anything that repeats without working.</p></div>
-      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Show its work</h3><p class="text-sm text-theme-text-sec leading-relaxed">Each decision appears in the chat as a row named &ldquo;Zod System 3&rdquo; with its version, its choice, its margin and its time, next to System 1&rsquo;s and System 2&rsquo;s.</p></div>
-      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Learn in shadow first</h3><p class="text-sm text-theme-text-sec leading-relaxed">A new model can run beside the agent and only record what it would have done, so you can compare it with what happened before you trust it with anything.</p></div>
-    </div>
-    <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">Today the app runs System 3 as an observer. The always-on behaviour and the cost figures above come from our simulator, and wiring it into real runs comes after it has been watched in shadow. We would rather you read that here than discover it.</p>
-  </div>
-</section>
-
-<!-- Why: cost -->
 <section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="text-left mb-v2 max-w-2xl">
@@ -110,8 +83,6 @@
     </div>
   </div>
 </section>
-
-<!-- The numbers -->
 <section id="numbers" class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text scroll-mt-20">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="text-left mb-v2 max-w-2xl">
@@ -144,8 +115,6 @@
     </div>
   </div>
 </section>
-
-<!-- Where it stands -->
 <section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="text-left mb-v2 max-w-2xl">
@@ -160,43 +129,106 @@
     <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">Fixed rules always sit in front of all three: secrets, destructive commands and long query strings always ask you, and text from outside is treated as data, never as orders. The model proposes; ordinary code decides what is allowed.</p>
   </div>
 </section>
-
-<!-- Train your own -->
-<section id="train" class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text scroll-mt-20">
-  <div class="w-full mx-auto max-w-[1200px] px-g2">
-    <div class="text-left mb-v2 max-w-2xl">
-      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Train your own System 3</h2>
-      <p class="text-base leading-normal text-theme-text-sec text-pretty">A System 3 is a small file of numbers, and everything that makes one is open: the simulator it learns in, the competitors it is measured against, the training lab and the file format. You do not need a GPU, a dataset or a teacher. It learns from points.</p>
-    </div>
-    <div class="space-y-3 max-w-3xl">
-      <div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">1</div><div><h3 class="text-sm font-semibold text-theme-text mb-1">Get the lab</h3><p class="text-xs text-theme-text-sec">You need <a class="text-accent underline" href="https://bun.sh" rel="noopener">Bun</a>. <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">git clone https://github.com/zodagent/zod-blind-controller</code> and open the folder. Check it works: <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">bun test tests/unit</code> (42 tests).</p></div></div>
-      <div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">2</div><div><h3 class="text-sm font-semibold text-theme-text mb-1">Train one, from random weights</h3><p class="text-xs text-theme-text-sec"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">bun run buildScripts/blind/train-run.mjs --variant S-core --method evolution --seed 1 --scale 0.03 --dir my-run</code> trains a 931-weight network in about nine seconds on a laptop and reports its score on held-out scenarios (ours scored 0.52, where the best hand-tuned controller scores 0.61 and a random one 0.07). Leave out <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">--scale</code> for a full run of about eight minutes.</p></div></div>
-      <div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">3</div><div><h3 class="text-sm font-semibold text-theme-text mb-1">Change what it learns</h3><p class="text-xs text-theme-text-sec">Pick another shape (<code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">--variant</code>: with or without memory, four sets of senses, three sizes), another seed, or edit the simulator&rsquo;s levels and prices so it learns your budget and your kind of work. Train many seeds: in our 45 runs, 4 collapsed to doing nothing.</p></div></div>
-      <div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">4</div><div><h3 class="text-sm font-semibold text-theme-text mb-1">Measure it honestly</h3><p class="text-xs text-theme-text-sec">The lab can play your model against hand-written competitors on scenarios it never saw, stress-test it for rule violations, and check it against ten gates written down in advance. A model that only matches a good rule is a finding, not a failure; ours does.</p></div></div>
-      <div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">5</div><div><h3 class="text-sm font-semibold text-theme-text mb-1">Package it, run it in shadow</h3><p class="text-xs text-theme-text-sec">A model ships as a <em>model pack</em>: one JSON file of data, never code, specified in <a class="text-accent underline" href="https://github.com/zodagent/zod-blind-controller/blob/main/MODEL_PACK.md" rel="noopener">MODEL_PACK.md</a>, checked by a hash and 24 test vectors before a runtime accepts it, and run beside the agent, recording only.</p></div></div>
-    </div>
-    <div class="mt-g1.5 max-w-3xl rounded-sm border border-accent/30 bg-theme-card-hex p-4 text-sm text-theme-text-sec leading-relaxed"><strong class="text-theme-text">Where it stands.</strong> Training, comparing and studying your own models works today, in the open lab. Loading your own pack into the app is not a button yet: the pack builder is tied to our pre-registered champion (a pack of your own needs its own pre-registration, or a small change to the script), the web app downloads from Zod&rsquo;s repository address, and the daemon&rsquo;s <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">model</code> command, which can read a pack from a folder you host, is not in a release yet. If you train one, we would like to see it: open an issue on the repository.</div>
-    <div class="mt-g1.5 flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-xs sm:max-w-none">
-      <a href="https://github.com/zodagent/zod-blind-controller" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">Open the lab</a>
-      <a href="/resources/prompts#setup-train-your-own-system-3-with-your-agent" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">Copy a prompt that trains one</a>
-    </div>
+<section class="px-g2 pt-12 pb-2 bg-theme-bg text-theme-text">
+  <div class="w-full mx-auto max-w-[1200px] px-g2 border-t border-theme-border-02 pt-12">
+    <p class="text-xs font-semibold uppercase tracking-wider text-accent mb-v0.5">In depth</p>
+    <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Zod System 3: the open on-device model</h2>
+    <p class="text-base leading-normal text-theme-text-sec text-pretty max-w-2xl">Zod System 3 is Zod&rsquo;s own model. It does not write words: it watches how a run is going and chooses what happens next, and it learned how by playing a game against a simulator, with no teacher and no language model. Everything is open, and the code is at <a class="text-accent underline" href="https://github.com/zodagent/zod-blind-controller" rel="noopener">github.com/zodagent/zod-blind-controller</a>.</p>
   </div>
 </section>
-
-<!-- Read more -->
-<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text">
+<section id="system-3" class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text scroll-mt-20">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
-    <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Read the research</h2>
-    <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v1 max-w-2xl">Everything is public: the simulators, the logs, the gates a controller must pass, and the ones it fails.</p>
-    <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-relaxed space-y-1 mb-v2">
-      <li><a class="text-accent underline" href="https://github.com/zodagent/zod-pwa/blob/main/research/NAMING.md" rel="noopener">Naming the three layers</a></li>
-      <li><a class="text-accent underline" href="https://github.com/zodagent/zod-pwa/blob/main/research/full-harness/ALWAYS_ON_CONTROLLER.md" rel="noopener">The always-on controller</a></li>
-      <li><a class="text-accent underline" href="https://github.com/zodagent/zod-blind-controller" rel="noopener">The blind controller: 931 weights, no teacher</a></li>
-      <li><a class="text-accent underline" href="/resources/research">Research and engineering notes</a></li>
-    </ul>
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">At a glance</h2>
+    </div>
+    <div class="grid gap-g1.5 grid-cols-2 lg:grid-cols-4 items-stretch"><div class="bg-theme-card-hex rounded-sm p-g1.75"><div class="text-[2rem] font-semibold leading-none mb-v0.5 tracking-tight">931</div><div class="text-sm font-medium mb-v0.5">weights</div><p class="text-xs text-theme-text-sec leading-relaxed">The published model: 48 inputs, 13 hidden units, 21 outputs. The version inside the app has 1,420.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><div class="text-[2rem] font-semibold leading-none mb-v0.5 tracking-tight">48.7 KB</div><div class="text-sm font-medium mb-v0.5">one JSON file</div><p class="text-xs text-theme-text-sec leading-relaxed">A model pack: data, never code, with its hash and 24 test vectors.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><div class="text-[2rem] font-semibold leading-none mb-v0.5 tracking-tight">0</div><div class="text-sm font-medium mb-v0.5">rule violations</div><p class="text-xs text-theme-text-sec leading-relaxed">In 7,710,498 stress transitions. The lab catches 12 of 12 injected corruptions.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><div class="text-[2rem] font-semibold leading-none mb-v0.5 tracking-tight">42</div><div class="text-sm font-medium mb-v0.5">tests passing</div><p class="text-xs text-theme-text-sec leading-relaxed">Run them yourself in under a second.</p></div></div>
+    <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">The code and the model live in one repository: <a class="text-accent underline" href="https://github.com/zodagent/zod-blind-controller" rel="noopener">github.com/zodagent/zod-blind-controller</a>. It is MIT licensed.</p>
+
+  </div>
+</section>
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text scroll-mt-20">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Where it fits</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">System 1, a decision model, chooses each step. System 2, your chat model, writes the words. System 3 watches the whole run from your device and is the only one of the three that is Zod&rsquo;s own.</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-g2 items-start mb-v3"><figure class="self-start rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/system3/three-systems.svg" alt="Diagram: a decision model, the chat model and Zod System 3, with fixed rules in front of all three" loading="lazy" class="w-full h-auto block"></figure><div><h3 class="text-xl font-semibold tracking-tight leading-snug mb-v1">One agent, three kinds of work</h3><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">A run is a series of small decisions with a little writing between them. Zod gives each kind of work to the cheapest thing that can do it, and keeps ordinary code in front of all of it.</p><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">System 3 is different from the other two in three ways: it is Zod&rsquo;s, it runs in your browser so it costs nothing and sends nothing, and it looks at the <em>state</em> of the run (budget, how full the context is, what was tried and how it went), not at the words.</p><p class="text-xs font-semibold uppercase tracking-wider text-theme-text-sec/70 mb-v0.5 mt-v1">What you are looking at</p><ul class="list-disc pl-5 text-sm text-theme-text-sec leading-relaxed space-y-1"><li>The green box: fixed rules and approvals. Whatever any model proposes, ordinary code decides what is allowed.</li><li>The purple box (System 1) and the amber box (System 2): other people&rsquo;s models, shown by their own names in the chat.</li><li>The teal box (System 3): Zod&rsquo;s model. The dashed line is what it proposes: carry on, hand a step to System 2, or, behind a separate switch, end the run.</li></ul></div></div>
+
+  </div>
+</section>
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text scroll-mt-20">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">What it decides</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">The published controller plays the harness as a game: work arrives as objectives, and every tick it gives one order from a list of 16.</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-g2 items-start mb-v3"><figure class="self-start w-full rounded-xl overflow-hidden shadow-lg ring-1 ring-black/10"><img src="/images/system3/play.webp" alt="A terminal: the model pack loads and passes its checks, then the controller plays level 5 order by order" loading="lazy" class="w-full h-auto block"></figure><div><h3 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Watch it play, order by order</h3><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">This is a real episode from the repository, on level 5. The pack is loaded and checked exactly the way a runtime would check it, then the controller plays one simulated episode and every order is printed with the reward it earned.</p><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Run it yourself: <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">bun run examples/play.mjs --level 5</code>.</p><p class="text-xs font-semibold uppercase tracking-wider text-theme-text-sec/70 mb-v0.5 mt-v1">What you are looking at</p><ul class="list-disc pl-5 text-sm text-theme-text-sec leading-relaxed space-y-1"><li><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">finish</code> with a big reward: it delivered an objective and the world paid out.</li><li><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">verify</code> before it: an independent check of a result, which can miss a defect.</li><li><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">fast</code>, again and again: the cheap model called repeatedly on one objective. It never calls the strong model, a habit it taught itself.</li><li>The last line: 58.2 points of 110 available (0.529) on this episode.</li></ul></div></div>
+    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-3 items-stretch"><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">wait / tool / fast / strong</h3><p class="text-sm text-theme-text-sec leading-relaxed">Let time pass, use the free local tool, call a cheap model, call the expensive one.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">agent / verify / recover / compact</h3><p class="text-sm text-theme-text-sec leading-relaxed">Hand work to a helper agent, check a result, bring a machine back, shrink the context.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">finish / stop</h3><p class="text-sm text-theme-text-sec leading-relaxed">Deliver a result (a defect found later costs points), or give an objective up.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">learn_skill / cache_store / cache_reuse</h3><p class="text-sm text-theme-text-sec leading-relaxed">Spend now so later work is cheaper.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">decompose / routine</h3><p class="text-sm text-theme-text-sec leading-relaxed">Split a job, or set up something that runs by itself.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">ask_person</h3><p class="text-sm text-theme-text-sec leading-relaxed">Ask the person: dear, but reliable.</p></div></div>
+    <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">Points: +10 for a completed objective, &minus;14 when a delivered defect comes back, &minus;1 per token spent, and small costs for waiting and for refused orders. The reward comes only from consequences the controller could observe.</p>
+
+  </div>
+</section>
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text scroll-mt-20">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">How it learned</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">An evolution strategy: 64 candidate networks a generation, each playing the same scenarios, the best ones shaping the next generation. It started from random weights and was never shown what to do.</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-g2 items-start mb-v3"><figure class="self-start rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/system3/training-curve.svg" alt="The champion's training curve across four curriculum stages" loading="lazy" class="w-full h-auto block"></figure><div><h3 class="text-xl font-semibold tracking-tight leading-snug mb-v1">450 generations, four stages</h3><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The line is the champion&rsquo;s own training run. It learns fast on the easy levels, then the scenarios get harder at each stage, so the line steps down. That step is the task getting harder, not the model getting worse.</p><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Levels 9 and 10 are never trained on: they test whether it works on situations it has never seen.</p><p class="text-xs font-semibold uppercase tracking-wider text-theme-text-sec/70 mb-v0.5 mt-v1">What you are looking at</p><ul class="list-disc pl-5 text-sm text-theme-text-sec leading-relaxed space-y-1"><li>Blue: the best candidate in each generation. Grey: the average of all 64.</li><li>Stage 1 to 4: 60, 90, 120 and 180 generations, 691,200 episodes in all.</li><li>No imitation, no hand-written controller and no language model is anywhere in the training path. A test scans for one.</li></ul></div></div>
+
+  </div>
+</section>
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text scroll-mt-20">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">How good it is</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">Honestly: as good as a well-tuned set of rules, not better. That is the result, and it is why the model is shadow-only.</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-g2 items-start mb-v3"><div><h3 class="text-xl font-semibold tracking-tight leading-snug mb-v1">It ties a tuned reflex</h3><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">On scenarios it never saw, the learned controller and the best hand-written controller are almost on top of each other (0.675 against 0.665 on average). Both are far above random and an untrained network.</p><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">It found a different strategy to get there: it never calls the strong model and never gives an objective up.</p></div><figure class="self-start rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/system3/points-by-level.svg" alt="Points by level on held-out scenarios: the learned controller and the best hand-tuned controller are almost the same" loading="lazy" class="w-full h-auto block"></figure></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-g2 items-start mb-v3"><figure class="self-start rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/system3/gates.svg" alt="Ten gates: five pass, three fail, two not shown" loading="lazy" class="w-full h-auto block"></figure><div><h3 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Ten gates, written down first</h3><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Before the final numbers were produced, ten pass or fail checks were written down and hashed. It passes five, including zero rule violations in over seven million stress steps. It fails robustness, superiority and equivalence with the real harness, and the last two cannot be shown without running it on the real thing.</p></div></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-g2 items-start mb-v3"><div><h3 class="text-xl font-semibold tracking-tight leading-snug mb-v1">The seed matters</h3><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Each dot is one training run from random weights. Most land near the hand-tuned controller; four of the 45 collapsed to doing nothing. That is why you train several seeds, and why the champion was chosen by a rule fixed before the runs.</p></div><figure class="self-start rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex"><img src="/images/system3/seeds.svg" alt="All 45 training runs by variant, four collapsed to doing nothing" loading="lazy" class="w-full h-auto block"></figure></div>
+
+  </div>
+</section>
+<section id="use" class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text scroll-mt-20">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">How to use it</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">You need Bun (version 1.4 or newer). Nothing else: no GPU, no dataset, no API key.</p>
+    </div>
+    <div class="space-y-3 max-w-3xl"><div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">1</div><div class="min-w-0"><h3 class="text-sm font-semibold text-theme-text mb-1">Get the lab</h3><p class="text-xs text-theme-text-sec leading-relaxed"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">git clone https://github.com/zodagent/zod-blind-controller</code> and open the folder. Check it works with <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">bun test tests/unit</code>: 42 tests.</p></div></div><div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">2</div><div class="min-w-0"><h3 class="text-sm font-semibold text-theme-text mb-1">Watch the published model play</h3><p class="text-xs text-theme-text-sec leading-relaxed"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">bun run examples/play.mjs --level 8</code> loads the shipped pack, checks it, and plays one episode order by order. Try levels 1 to 10 and other seeds.</p></div></div><div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">3</div><div class="min-w-0"><h3 class="text-sm font-semibold text-theme-text mb-1">Train your own, from random weights</h3><p class="text-xs text-theme-text-sec leading-relaxed"><code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">bun run buildScripts/blind/train-run.mjs --variant S-core --method evolution --seed 1 --scale 0.03 --dir my-run</code> takes about nine seconds and prints a score on held-out scenarios. Leave out <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">--scale</code> for a full run of about eight minutes.</p></div></div><div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">4</div><div class="min-w-0"><h3 class="text-sm font-semibold text-theme-text mb-1">Change what it learns</h3><p class="text-xs text-theme-text-sec leading-relaxed">Pick another shape with <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">--variant</code> (with or without memory, four sets of senses, three sizes) and another <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">--seed</code>, or edit the simulator&rsquo;s levels and prices so it learns your budget and your kind of work. Train several seeds.</p></div></div><div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">5</div><div class="min-w-0"><h3 class="text-sm font-semibold text-theme-text mb-1">Measure it against the competitors and the gates</h3><p class="text-xs text-theme-text-sec leading-relaxed">The lab plays a model against hand-written controllers on scenarios it never saw, stress-tests it for rule violations (<code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">buildScripts/blind/stress.mjs</code>) and checks the ten gates. <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">bun run buildScripts/blind/reproduce.mjs</code> retrains the champion and compares its weights bit for bit.</p></div></div><div class="rounded-sm border border-theme-border-02 bg-theme-bg p-4 flex gap-4"><div class="w-8 h-8 rounded-[6px] bg-theme-card-hex flex items-center justify-center shrink-0 text-sm font-semibold text-accent">6</div><div class="min-w-0"><h3 class="text-sm font-semibold text-theme-text mb-1">Package it and run it in shadow</h3><p class="text-xs text-theme-text-sec leading-relaxed">A model ships as a pack: one JSON file of data, specified in <a class="text-accent underline" href="https://github.com/zodagent/zod-blind-controller/blob/main/MODEL_PACK.md" rel="noopener">MODEL_PACK.md</a>. A runtime checks its hash and 24 test vectors, then runs it beside the agent, only recording what it would have done.</p></div></div></div>
+    <div class="mt-g1.5 max-w-3xl rounded-sm border border-accent/30 bg-theme-card-hex p-4 text-sm text-theme-text-sec leading-relaxed"><strong class="text-theme-text">Where it stands.</strong> Training, comparing and studying your own models works today. Loading your own pack into the app is not a button yet: the pack builder is tied to our pre-registered champion (a pack of your own needs its own pre-registration, or a small change to the script), the web app downloads from Zod&rsquo;s repository address, and the daemon&rsquo;s <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">model</code> command, which can read a pack from a folder you host, is not in a release yet.</div>
+    <div class="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-g2 items-start mt-g2"><div><h3 class="text-xl font-semibold tracking-tight leading-snug mb-v1">A real run of steps 1 and 3</h3><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The first command is the 42 tests. The second trained a fresh 931-weight network for nine seconds and reported how it did on held-out scenarios: 0.5202.</p><p class="text-sm text-theme-text-sec leading-relaxed mb-v1">For comparison: the best hand-tuned controller scores 0.61 on the same scenarios, and a random one 0.07. Nine seconds already gets most of the way; the full run closes most of the rest.</p></div><figure class="self-start w-full rounded-xl overflow-hidden shadow-lg ring-1 ring-black/10"><img src="/images/system3/train.webp" alt="A terminal: the 42 tests pass and a short training run reports its validation score" loading="lazy" class="w-full h-auto block"></figure></div>
+
+  </div>
+</section>
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text scroll-mt-20">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">What people can do with it</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">A System 3 is a few thousand numbers, and everything that makes one is open. That makes it something you can study, change and replace.</p>
+    </div>
+    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-stretch"><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Train one for your own work</h3><p class="text-sm text-theme-text-sec leading-relaxed">Change the simulator&rsquo;s levels and prices (what a missed task, a false alarm or a strong-model call costs) and train a controller that matches your budget.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Test an idea cheaply</h3><p class="text-sm text-theme-text-sec leading-relaxed">Teacher-free learning, different senses, memory or none, bigger or smaller: each is a command and a few minutes. The lab reports every run, the failures included.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Hold a controller to account</h3><p class="text-sm text-theme-text-sec leading-relaxed">Write your own gates before you look at the results, stress-test for rule violations, and see whether it is better than a good rule or merely different.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Run it beside a real agent</h3><p class="text-sm text-theme-text-sec leading-relaxed">A pack runs in shadow: it records what it would have ordered next to what the harness did, so you can compare before you trust it with anything.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Share a model</h3><p class="text-sm text-theme-text-sec leading-relaxed">A pack is one small data file with a hash and test vectors. Publish yours, and any runtime that implements the spec can check and run it.</p></div><div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">Teach and learn</h3><p class="text-sm text-theme-text-sec leading-relaxed">A complete, small, reproducible example of reinforcement learning by evolution, with the real mistakes kept in. Retrain the champion and compare its weights bit for bit.</p></div></div>
+
+  </div>
+</section>
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text scroll-mt-20">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">What it is not</h2>
+    </div>
+    <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-relaxed space-y-1 max-w-3xl"><li>It is not a language model and does not read or write text.</li><li>It does not act. Nothing executes its orders: a pack is <strong>shadow-only</strong> until the gates on the real harness are shown, which a simulation cannot do.</li><li>The simulator, its rates and its prices are ours. A good score there says nothing yet about real use.</li><li>It does not beat a well-tuned set of rules in the simulator. The honest result is parity.</li></ul>
+
+  </div>
+</section>
+<section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Read it, run it, break it</h2>
+    <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v1 max-w-2xl">Everything is public: the simulators, the logs, the gates a controller must pass and the ones it fails. The most useful contribution is a failing scenario or a flaw in a gate. Open an issue on the repository if you train a System 3 of your own.</p>
     <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-xs sm:max-w-none">
-      <a href="https://zodagent.github.io/zod-pwa/" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">Try it now</a>
-      <a href="/resources/download#repositories" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">All repositories</a>
+      <a href="https://github.com/zodagent/zod-blind-controller" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">github.com/zodagent/zod-blind-controller</a>
+      <a href="/resources/prompts#setup-train-your-own-system-3-with-your-agent" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">Copy a prompt that trains one</a>
+      <a href="/resources/research" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">Research notes</a>
     </div>
   </div>
 </section>
