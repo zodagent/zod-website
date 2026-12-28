@@ -111,6 +111,12 @@ const pages = {
   // Resources
   changelog: 'resources/changelog.html',
   blog: 'resources/blog.html',
+  'blog-what-asks-first-means': 'resources/blog/what-asks-first-means.html',
+  'blog-why-local-first-matters-for-ai-agents': 'resources/blog/why-local-first-matters-for-ai-agents.html',
+  'blog-connecting-an-mcp-server': 'resources/blog/connecting-an-mcp-server.html',
+  'blog-reading-the-routines-calendar': 'resources/blog/reading-the-routines-calendar.html',
+  'blog-making-your-first-routine': 'resources/blog/making-your-first-routine.html',
+  'blog-running-zod-with-ollama': 'resources/blog/running-zod-with-ollama.html',
   research: 'resources/research.html',
   download: 'resources/download.html',
   marketplace: 'resources/marketplace.html',

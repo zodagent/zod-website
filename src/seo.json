@@ -98,5 +98,29 @@
   "/resources/learn": {
     "title": "Learn Zod: documentation, exercises and use cases",
     "description": "Learn how Zod works: the documentation, short hands-on exercises you can do in the app, and practical things to use it for."
+  },
+  "/resources/blog/what-asks-first-means": {
+    "title": "What “asks first” means in Zod: approvals for an AI agent",
+    "description": "How Zod’s agent asks before it changes anything: the Allow and Deny card, the second safety check, the rules that always ask, and what Auto mode turns off."
+  },
+  "/resources/blog/why-local-first-matters-for-ai-agents": {
+    "title": "Why local-first matters for AI agents | Zod",
+    "description": "An AI agent can reach your files, terminal and browser. Why Zod keeps your chats, notes and key on your own computer, and exactly what still leaves it."
+  },
+  "/resources/blog/connecting-an-mcp-server": {
+    "title": "Connect an MCP server to Zod and set what its tools may do",
+    "description": "Add an MCP server as a Zod connector by asking in the chat, then set each of its tools to off, ask or allow. Also: using Zod itself as an MCP server."
+  },
+  "/resources/blog/reading-the-routines-calendar": {
+    "title": "Reading the Zod routines calendar: what ran, what will, what failed",
+    "description": "How to read the Routines page in Zod: the month calendar, Explore and Mine, the latest runs, and what happens when a routine fails."
+  },
+  "/resources/blog/making-your-first-routine": {
+    "title": "Make your first routine in Zod: AI tasks that run on a schedule",
+    "description": "Describe a job in one sentence and Zod runs it on a schedule, even with the page closed. How a routine is made, what grants are, and how to call one by name."
+  },
+  "/resources/blog/running-zod-with-ollama": {
+    "title": "Run Zod with a local model: Ollama and LM Studio setup",
+    "description": "Link Ollama or LM Studio to Zod so the chat model runs on your own computer. Set the origin, test the connection and pick a model."
   }
 }

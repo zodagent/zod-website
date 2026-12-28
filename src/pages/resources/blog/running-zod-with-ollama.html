@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <!-- @import "./src/partials/head.html" -->
+        <title>Running Zod against a local model with Ollama | Zod</title>
+    </head>
+    <body>
+        <!-- @import "./src/partials/header.html" -->
+<main id="main">
+
+<section class="px-g2 py-[2.5rem] bg-theme-bg text-theme-text">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <a class="text-sm text-theme-text-mid hover:text-accent transition-colors duration-150" href="/resources/blog">&larr; Blog</a>
+    <div class="text-left mt-v1 mb-v1 max-w-2xl">
+      <div class="flex items-center gap-x-2 text-xs text-theme-text-mid mb-v0.5">
+        <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card text-accent">Guide</span>
+        <time datetime="2026-07-18">July 18, 2026</time>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Running Zod against a local model with Ollama</h1>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty max-w-lg">Zod works with any OpenAI-compatible model, including one running on your own computer. Then your messages never leave it.</p>
+    </div>
+  </div>
+</section>
+
+<article class="px-g2 py-[2.5rem] bg-theme-bg text-theme-text">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="max-w-2xl">
+      <h2 class="text-xl font-semibold tracking-tight leading-snug text-theme-text mt-v2 mb-v1">Before you start</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v1">Install and start Ollama (or LM Studio) and download a model there. A local server needs no key.</p>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug text-theme-text mt-v2 mb-v1">Let Zod reach it</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v1">Because the Zod web app runs in your browser, the local server has to allow the site that serves it. For Ollama this is the <code class="text-sm bg-theme-card px-1.5 py-0.5 rounded-sm">OLLAMA_ORIGINS</code> setting: allow the address you open Zod from. LM Studio has a similar origin setting for its server.</p>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug text-theme-text mt-v2 mb-v1">Link it in Zod</h2>
+      <ul class="list-disc pl-6 text-base leading-normal text-theme-text-sec mb-v1"><li class="mb-1">Open Settings with <code class="text-sm bg-theme-card px-1.5 py-0.5 rounded-sm">⌘,</code> or type <code class="text-sm bg-theme-card px-1.5 py-0.5 rounded-sm">in:model</code> in the search bar.</li><li class="mb-1">Choose Ollama or LM Studio from the searchable provider list. For another server, open Advanced and type any OpenAI-compatible address.</li><li class="mb-1">Press <strong>Test connection</strong>. Zod fetches the server’s model list. If it fails, the message says why: a wrong key, an unreachable address or a rate limit.</li><li class="mb-1">Pick a model from the list, or type its name.</li></ul>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug text-theme-text mt-v2 mb-v1">Switch models any time</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v1">The model chip at the right of the composer opens a searchable list of the provider’s models. Choosing another changes it for new messages.</p>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug text-theme-text mt-v2 mb-v1">Good to know</h2>
+      <ul class="list-disc pl-6 text-base leading-normal text-theme-text-sec mb-v1"><li class="mb-1">A small local model writes the words and arguments. A separate decision model for choosing steps is optional, and without one the chat model decides.</li><li class="mb-1">If the model does not answer, Zod says so in plain words and keeps your message.</li><li class="mb-1">Routines whose steps are written in the Zod language still run with no model at all.</li></ul>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v1">Why you might want this: <a class="text-accent" href="/resources/blog/why-local-first-matters-for-ai-agents">Why local-first matters for AI agents</a>.</p>
+    </div>
+  </div>
+</article>
+
+<section class="px-g2 bg-theme-card text-theme-text py-28 md:py-36">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-center mx-auto max-w-prose-medium-wide">
+      <h2 class="text-4xl md:text-7xl font-normal tracking-tighter text-balance mx-auto mb-v2">Try Zod.</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty mb-v2 max-w-lg mx-auto">Open the web app, link a model and start chatting. No account needed.</p>
+      <div class="flex justify-center gap-x-g3 items-center">
+        <a class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg" href="https://zodagent.github.io/zod-pwa/">Try now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+        <!-- @import "./src/partials/footer.html" -->
+    </body>
+</html>
