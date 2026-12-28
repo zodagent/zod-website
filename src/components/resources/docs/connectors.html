@@ -81,7 +81,7 @@
 
         <div class="rounded-sm border border-theme-border-02 p-5 bg-theme-bg space-y-3">
         <h2 class="text-base font-semibold text-theme-text mb-3 mt-2">Zod as an MCP server</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Zod serves MCP at <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">/mcp</code> so tools like Claude Code can operate it. Reads are free, a change needs <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">confirm: true</code>, and a connection over a network is read-only.</p>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Zod serves MCP at <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">/mcp</code> so tools like Claude Code can operate it. The client decides what to approve (Claude Code asks before it runs a tool). The daemon adds switches of its own: <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon access</code> turns file, shell and computer access on or off, and <code class="font-mono text-[13px] bg-theme-card-hex px-1.5 py-0.5 rounded">zod-daemon pause</code> switches every tool off at once.</p>
         <div class="bg-theme-card-hex rounded-sm p-4"><pre class="text-sm overflow-x-auto"><code>claude mcp add --scope user zod-daemon -- zod-daemon mcp</code></pre></div>
         </div>
 
