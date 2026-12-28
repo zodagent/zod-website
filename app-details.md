@@ -1,6 +1,6 @@
 # Zod: what the product is (internal source of truth, not site copy)
 
-Written from the Zod repository (`zodagent/zodagent`) as of November 2026. When this and the app disagree, the app is right: fix this file.
+Written from the Zod app as of November 2026 (it was in `zodagent/zodagent`, now archived; the app is `zodagent/zod-pwa`, with the daemon in `zodagent/zod-daemon` and the Chrome extension in `zodagent/zod-browser-extension`). When this and the app disagree, the app is right: fix this file.
 The earlier version of this file described a browser-only app that kept everything in `localStorage`; that Zod no longer exists.
 
 ## What it is
