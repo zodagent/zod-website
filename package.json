@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prompts": "node scripts/prompts.mjs",
+    "marketplace": "node scripts/sync-marketplace.mjs",
     "dev": "vite",
-    "build": "node scripts/sitemap.mjs && vite build && cp -r dist/src/pages/* dist/ && rm -rf dist/src",
+    "build": "node scripts/sitemap.mjs && node scripts/prompts.mjs && vite build && cp -r dist/src/pages/* dist/ && rm -rf dist/src",
     "preview": "vite preview",
     "serve": "node scripts/preview.mjs 4173"
   },

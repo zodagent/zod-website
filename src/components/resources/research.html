@@ -26,8 +26,8 @@
         <div class="flex items-center gap-x-2 text-xs text-theme-text-mid mb-v0.5">
           <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card text-accent">Architecture</span>
         </div>
-        <h2 class="text-base font-semibold mb-v0.5">One agent, run by the server on your computer</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">The window is only a renderer. When you send a message, the app server on your computer runs the agent: it builds the history, calls the model you linked with the tool definitions, runs each requested tool here, feeds the results back and repeats until the job is done. Anything that writes, deletes, installs or schedules stops at an Allow and Deny card first. The same agent serves the app, the Chrome extension&rsquo;s side panel and MCP clients, so there is one agent and one set of approvals, however you reach it.</p>
+        <h2 class="text-base font-semibold mb-v0.5">One agent, in your browser</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed">Zod is a static website: there is no Zod server. The agent runs in your browser. When you send a message it builds the history, calls the model you linked and runs each tool the model asks for. An optional small decision model chooses each next step from a closed list, with probabilities, while the chat model only writes the words; without one, the chat model decides. In Ask mode anything that changes something stops at an Allow card, and a second check (safe, risk, on task) sends doubtful changes to you. With the daemon next to it, the same agent can also use your files, a terminal, routines, MCP connectors and your own Chrome, and the daemon is an MCP server for other agents too.</p>
       </div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75">
         <div class="flex items-center gap-x-2 text-xs text-theme-text-mid mb-v0.5">
@@ -45,10 +45,19 @@
       </div>
       <div class="bg-theme-card-hex rounded-sm p-g1.75">
         <div class="flex items-center gap-x-2 text-xs text-theme-text-mid mb-v0.5">
-          <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card text-accent">Durability</span>
+          <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card text-accent">Research</span>
         </div>
-        <h2 class="text-base font-semibold mb-v0.5">Runs that survive a stop</h2>
-        <p class="text-sm text-theme-text-sec leading-relaxed">Routines are stored as a schedule that may run a set of steps, and every run is recorded as it happens, on the server, so a chat or a run is still there after a restart. A run cut off by a stop is reported as cut off and is not repeated, so a routine never does the same thing twice by accident. Each run keeps its result and notifies you when it finishes or fails.</p>
+        <h2 class="text-base font-semibold mb-v0.5">The blind controller: 931 weights, no teacher</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">A tiny neural network that learned by trial and error, in a simulator, to run an agent harness like a strategy game: which tool, model or helper agent to use on which job, when to verify, when to finish. No teacher, no language model and no hidden state. It matches the best hand-tuned controller and does not beat it: it passes five of ten pre-registered gates, fails three, and cannot show the last two without the real harness. That is why it is <strong>shadow-only</strong>: it may be run beside a harness to record what it would have done, and must not act. The simulator, every log, the model pack and the verdict, including the gates it fails, are public.</p>
+        <figure class="rounded-sm overflow-hidden border border-theme-border-02 bg-theme-card-hex mb-v1"><img src="/images/research/points-by-level.svg" alt="Points by level: the learned controller and the best hand-tuned controller are almost on top of each other." loading="lazy" class="w-full h-auto block"><figcaption class="text-xs text-theme-text-sec px-3 py-2">Held-out results, simulator only: the learner ties the tuned reflex.</figcaption></figure>
+        <p class="text-sm"><a class="text-accent underline" href="https://github.com/zodagent/zod-blind-controller" rel="noopener">Repository</a> &middot; <a class="text-accent underline" href="https://github.com/zodagent/zod-blind-controller/blob/main/MODEL_CARD.md" rel="noopener">Model card</a> &middot; <a class="text-accent underline" href="https://github.com/zodagent/zod-blind-controller/blob/main/research/blind-controller/EXPERIMENT_NOTES.md" rel="noopener">Experiment notes</a></p>
+      </div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75">
+        <div class="flex items-center gap-x-2 text-xs text-theme-text-mid mb-v0.5">
+          <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card text-accent">Routines</span>
+        </div>
+        <h2 class="text-base font-semibold mb-v0.5">Routines that keep to their schedule</h2>
+        <p class="text-sm text-theme-text-sec leading-relaxed">With the daemon, a routine runs on its schedule even when the page is closed. A routine that is still running is not started twice, and at most four run at once. One missed because the daemon was off runs once when it is back, and while the daemon is paused nothing starts. Each runs in its own process and is stopped, with everything it started, at its timeout. Its output and history are kept per routine.</p>
       </div>
     </div>
   </div>

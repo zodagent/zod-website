@@ -28,11 +28,10 @@ Alpine.data('nav', () => ({
   closeMobile() { this.mobileOpen = false },
 }))
 
-// The connectors marketplace (resources/marketplace.html): the list lives in the public repo zodagent/marketplace and is read here
-// when the page opens; the page says so when it cannot be reached.
+// The connectors marketplace (resources/marketplace.html): the lists are copied into the site (src/assets/marketplace, refreshed by
+// scripts/sync-marketplace.mjs) and read here when the page opens; the page says so when it cannot be reached.
 Alpine.data('marketplace', () => ({
-  base: 'https://raw.githubusercontent.com/zodagent/marketplace/main',
-  repo: 'https://github.com/zodagent/marketplace',
+  base: '/marketplace',
   tab: 'connectors',
   routines: { categories: [], schedules: [], flows: [] },
   rcat: 'All',
@@ -149,7 +148,7 @@ Alpine.data('download', () => ({
   releases: 'https://github.com/zodagent/zod-daemon/releases',
   items: [
     { id: 'app', name: 'The Zod app',
-      note: 'Open it in your browser: nothing to install and no server. Your chats and settings stay in this browser, and your model key never leaves it. Use the Install icon in Chrome or Edge to keep it as an app. It updates itself, and offers Update now. Public to read, all rights reserved.',
+      note: 'Open it in your browser: nothing to install and no server. Your chats and settings stay in this browser, and your model key never leaves it. Use the Install icon in Chrome or Edge to keep it as an app. It updates itself, and offers Update now. Open source (MIT).',
       variants: [
         { label: 'Open the web app', url: 'https://zodagent.github.io/zod-pwa/', meta: 'zodagent.github.io/zod-pwa' },
         { label: 'Source on GitHub', url: 'https://github.com/zodagent/zod-pwa', meta: 'zodagent/zod-pwa' },

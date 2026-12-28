@@ -116,6 +116,7 @@ const pages = {
   download: 'resources/download.html',
   future: 'resources/future.html',
   marketplace: 'resources/marketplace.html',
+  prompts: 'resources/prompts.html',
   docs: 'resources/docs/index.html',
   'docs-getting-started': 'resources/docs/getting-started.html',
   'docs-model': 'resources/docs/model.html',

@@ -50,12 +50,74 @@
       </template>
     </div>
 
-    <p class="text-xs text-theme-text-sec mt-g1.5 max-w-prose">The earlier desktop installers are retired and no longer offered; older builds stay on <a class="text-accent underline" href="https://github.com/zodagent/zod-releases/releases" rel="noopener">GitHub</a>. Sources: <a class="text-accent underline" href="https://github.com/zodagent/zod-pwa" rel="noopener">zod-pwa</a>, <a class="text-accent underline" href="https://github.com/zodagent/zod-browser-extension" rel="noopener">zod-browser-extension</a> and <a class="text-accent underline" href="https://github.com/zodagent/zod-daemon" rel="noopener">zod-daemon</a>.</p>
+    <p class="text-xs text-theme-text-sec mt-g1.5 max-w-prose">The earlier desktop installers are retired and no longer offered. All the sources are listed <a class="text-accent underline" href="#repositories">below</a>.</p>
   </div>
 </section>
 </div>
 
 <!-- First run -->
+<!-- Every public repository -->
+<section id="repositories" class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text scroll-mt-20 border-t border-theme-border-02">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">All repositories</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">Everything Zod publishes is on GitHub, under the <a class="text-accent underline" href="https://github.com/zodagent" rel="noopener">zodagent</a> organization. Each repository has its own README, issues and license.</p>
+    </div>
+    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-stretch">
+      <div class="bg-theme-card-hex rounded-lg p-6 flex flex-col">
+        <h3 class="text-base font-semibold tracking-tight leading-snug mb-v0.5">The Zod app</h3>
+        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The chat, agent, memory, routines and settings. A static web app that runs in your browser.</p>
+        <p class="text-xs text-theme-text-sec mb-v1"><a class="text-accent underline" href="https://github.com/zodagent/zod-pwa" rel="noopener">github.com/zodagent/zod-pwa</a></p>
+        <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a class="text-accent font-medium hover:opacity-80 no-underline" href="https://zodagent.github.io/zod-pwa/" rel="noopener">Open the app &rarr;</a>
+          <a class="text-theme-text-sec hover:text-theme-text no-underline" href="https://github.com/zodagent/zod-pwa/issues" rel="noopener">Issues</a>
+          <a class="text-theme-text-sec hover:text-theme-text no-underline" href="https://github.com/zodagent/zod-pwa/blob/main/LICENSE" rel="noopener">License</a>
+        </div>
+      </div>
+      <div class="bg-theme-card-hex rounded-lg p-6 flex flex-col">
+        <h3 class="text-base font-semibold tracking-tight leading-snug mb-v0.5">The Zod daemon</h3>
+        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">One small Go program: the MCP server, your files, a terminal, the web, connectors and routines.</p>
+        <p class="text-xs text-theme-text-sec mb-v1"><a class="text-accent underline" href="https://github.com/zodagent/zod-daemon" rel="noopener">github.com/zodagent/zod-daemon</a></p>
+        <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a class="text-accent font-medium hover:opacity-80 no-underline" href="https://github.com/zodagent/zod-daemon/releases/latest" rel="noopener">Latest release &rarr;</a>
+          <a class="text-theme-text-sec hover:text-theme-text no-underline" href="https://github.com/zodagent/zod-daemon/issues" rel="noopener">Issues</a>
+          <a class="text-theme-text-sec hover:text-theme-text no-underline" href="https://github.com/zodagent/zod-daemon/blob/main/LICENSE" rel="noopener">License</a>
+        </div>
+      </div>
+      <div class="bg-theme-card-hex rounded-lg p-6 flex flex-col">
+        <h3 class="text-base font-semibold tracking-tight leading-snug mb-v0.5">The Chrome extension</h3>
+        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The agent&rsquo;s hands in your own Chrome, plus the chat side panel.</p>
+        <p class="text-xs text-theme-text-sec mb-v1"><a class="text-accent underline" href="https://github.com/zodagent/zod-browser-extension" rel="noopener">github.com/zodagent/zod-browser-extension</a></p>
+        <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a class="text-accent font-medium hover:opacity-80 no-underline" href="https://github.com/zodagent/zod-browser-extension/releases/latest" rel="noopener">Latest release &rarr;</a>
+          <a class="text-theme-text-sec hover:text-theme-text no-underline" href="https://github.com/zodagent/zod-browser-extension/issues" rel="noopener">Issues</a>
+          <a class="text-theme-text-sec hover:text-theme-text no-underline" href="https://github.com/zodagent/zod-browser-extension/blob/main/LICENSE" rel="noopener">License</a>
+        </div>
+      </div>
+      <div class="bg-theme-card-hex rounded-lg p-6 flex flex-col">
+        <h3 class="text-base font-semibold tracking-tight leading-snug mb-v0.5">The blind controller</h3>
+        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">A 931-weight network that learned to run an agent harness by trial and error. Research, shadow-only. Simulator, evidence and model pack.</p>
+        <p class="text-xs text-theme-text-sec mb-v1"><a class="text-accent underline" href="https://github.com/zodagent/zod-blind-controller" rel="noopener">github.com/zodagent/zod-blind-controller</a></p>
+        <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a class="text-accent font-medium hover:opacity-80 no-underline" href="https://github.com/zodagent/zod-blind-controller/blob/main/MODEL_CARD.md" rel="noopener">Read the model card &rarr;</a>
+          <a class="text-theme-text-sec hover:text-theme-text no-underline" href="https://github.com/zodagent/zod-blind-controller/issues" rel="noopener">Issues</a>
+          <a class="text-theme-text-sec hover:text-theme-text no-underline" href="https://github.com/zodagent/zod-blind-controller/blob/main/LICENSE" rel="noopener">License</a>
+        </div>
+      </div>
+      <div class="bg-theme-card-hex rounded-lg p-6 flex flex-col">
+        <h3 class="text-base font-semibold tracking-tight leading-snug mb-v0.5">This website</h3>
+        <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The source of zodagent.com: the pages, the docs and the build.</p>
+        <p class="text-xs text-theme-text-sec mb-v1"><a class="text-accent underline" href="https://github.com/zodagent/zod-website" rel="noopener">github.com/zodagent/zod-website</a></p>
+        <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a class="text-accent font-medium hover:opacity-80 no-underline" href="https://github.com/zodagent/zod-website#readme" rel="noopener">Read how it is built &rarr;</a>
+          <a class="text-theme-text-sec hover:text-theme-text no-underline" href="https://github.com/zodagent/zod-website/issues" rel="noopener">Issues</a>
+                  </div>
+      </div>
+    </div>
+    <p class="text-xs text-theme-text-sec mt-g1.5 max-w-prose">Want to try an agent with Zod right now? <a class="text-accent underline" href="/resources/prompts">Copy a prompt</a>. Docs: <a class="text-accent underline" href="/resources/docs">documentation</a>, <a class="text-accent underline" href="/resources/docs/daemon">the daemon</a>, <a class="text-accent underline" href="/resources/docs/extension">the extension</a>.</p>
+  </div>
+</section>
+
 <section class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text">
   <div class="w-full mx-auto max-w-[1200px] px-g2">
     <div class="text-left mb-v2">

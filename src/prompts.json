@@ -1,0 +1,125 @@
+{
+  "groups": [
+    {
+      "id": "setup",
+      "title": "Set Zod up with your agent",
+      "intro": "Paste one of these into Claude Code, Cursor, Claude Desktop or any agent that can run commands. Each one tells the agent what to do, what to check, and where to stop and ask you.",
+      "prompts": [
+        {
+          "title": "Install the daemon and connect this agent",
+          "use": "Linux and macOS. The agent installs the Zod daemon, connects itself to it, and checks that it works.",
+          "text": "Set up the Zod daemon on this computer and connect yourself to it.\n\n1. Run `zod-daemon status`. If the command is not found, tell me you are about to install it, then run:\n   curl -fsSL https://github.com/zodagent/zod-daemon/releases/latest/download/install.sh | sh\n   (It downloads the daemon, checks its SHA-256, installs it in ~/.local/bin, starts it and sets it to start at login.)\n2. Run `zod-daemon status` again. It must say \"running\".\n3. Register the daemon as an MCP server, once:\n   - Claude Code: claude mcp add --scope user zod-browser -- zod-daemon mcp\n   - Any other client: add a stdio MCP server with the command `zod-daemon` and the argument `mcp` (use the full path from `which zod-daemon` if the client does not find it).\n4. Tell me to start a new session of this agent, because MCP servers are read at the start.\n5. In the new session, call the tool `browser_status` and report what it says.\n\nRules: do not change anything else on this computer. Show me each command before you run it. If a step fails, stop and tell me the exact error."
+        },
+        {
+          "title": "Install the daemon on Windows",
+          "use": "Windows (PowerShell).",
+          "text": "Set up the Zod daemon on this Windows computer and connect yourself to it.\n\n1. Run `zod-daemon status`. If it is not found, tell me, then run in PowerShell:\n   irm https://github.com/zodagent/zod-daemon/releases/latest/download/install.ps1 | iex\n   (It installs to %LOCALAPPDATA%\\zod-daemon, starts the daemon and sets it to start at login. Windows may show a SmartScreen warning, because the binaries are not signed yet.)\n2. Run `zod-daemon status`: it must say \"running\".\n3. Register it as an MCP server: add a stdio server with the command `zod-daemon` and the argument `mcp`. For Claude Code: claude mcp add --scope user zod-browser -- zod-daemon mcp\n4. Ask me to start a new session, then call `browser_status` and tell me the result.\n\nShow me each command before you run it, and stop and ask if anything fails."
+        },
+        {
+          "title": "Load the Chrome extension",
+          "use": "After the daemon runs. The agent does everything Chrome allows a program to do; the last two clicks are yours.",
+          "text": "Help me install the Zod Browser Chrome extension.\n\n1. Run `zod-daemon extension install`. It downloads the extension, opens chrome://extensions and copies the folder path.\n2. Tell me exactly what to click, because Chrome does not let any program do this part: switch on Developer mode, press Load unpacked, and choose the folder the command named.\n3. When I say it is done, run `zod-daemon status` and check that it says Chrome is connected. If it does not, tell me what the popup of the extension shows.\n\nDo not try to click inside chrome://extensions yourself, and do not change anything else."
+        },
+        {
+          "title": "Connect Cursor or Claude Desktop",
+          "use": "Any MCP client that reads a JSON config.",
+          "text": "Add the Zod daemon as an MCP server to this client.\n\nFind this client's MCP configuration file (ask me if you are not sure where it is), and add this server, keeping every other server already in the file:\n\n{\n  \"mcpServers\": {\n    \"zod\": {\n      \"command\": \"zod-daemon\",\n      \"args\": [\"mcp\"]\n    }\n  }\n}\n\nIf the client cannot find `zod-daemon` on its PATH, replace \"zod-daemon\" with the full path that `which zod-daemon` prints (on Windows: `where zod-daemon`).\nThen tell me to restart the client, and after the restart list the Zod tools you can see. There should be 41 (browser, file, shell and web tools)."
+        },
+        {
+          "title": "Check that everything works, and fix what does not",
+          "use": "Something is not connecting.",
+          "text": "Diagnose my Zod setup. Work through this list and report each line as OK or not OK, with the exact output:\n\n1. `zod-daemon status`: is it running, on which port, is it paused, is Chrome connected?\n2. If it is paused: tell me, and run `zod-daemon resume` only after I say yes.\n3. If it is not running: `zod-daemon start`, then check again.\n4. If Chrome is not connected: Chrome must be open, the Zod Browser extension must be loaded and switched on at chrome://extensions, and its popup must show the switch \"Agents can use this Chrome\" on. Ask me to check these; do not guess.\n5. `zod-daemon extension status`: is a newer extension available?\n6. `zod-daemon update --check`: is a newer daemon available?\n7. Call the tool `browser_status`.\n\nEnd with one sentence saying what is wrong and the one thing I should do next."
+        },
+        {
+          "title": "Give any agent the full Zod browser instructions",
+          "use": "This is the text the extension's popup copies for \"Other agents\". Paste it into an agent that does not know Zod yet.",
+          "text": "# Zod Browser: let an AI agent use this Chrome\n\nThe Zod Browser extension lets an agent read and act in the person's real Chrome, logged in as them. An agent reaches it through the Zod daemon, a small program on this computer that is the MCP server (and also gives files, a terminal and web search). Nothing leaves this computer: the daemon listens on 127.0.0.1 only.\n\n## Connect\n\n1. The daemon. Check with: zod-daemon status. Not found? Install it (it also starts it and keeps it running at login):\n   curl -fsSL https://github.com/zodagent/zod-daemon/releases/latest/download/install.sh | sh\n2. Tell the MCP client about it, once. Claude Code:\n   claude mcp add --scope user zod-browser -- zod-daemon mcp\n   Any other MCP client: add a stdio MCP server with the command `zod-daemon` and the argument `mcp`.\n3. Start a new session of the agent. The extension joins the daemon by itself.\n\n## Check that it works\n\nCall browser_status. If Chrome is not connected: Chrome must be open, the extension's popup must show the daemon and have its switch on, and `zod-daemon status` must say the daemon runs.\n\n## How to work in the browser\n\n- You have a browser window of your own, opened without taking the focus, and your own current tab. Other agents have theirs. Open a page with browser_open { url }. The person's own tabs and focus are never touched. browser_open { foreground: true } opens it in the person's window, only when they want to watch.\n- Look before you act: browser_snapshot lists the page's text and its numbered elements (refs). Then use browser_click { ref }, browser_fill, browser_type, browser_press, browser_select and browser_scroll. An action answers with what the page looks like afterwards. Use browser_wait_for for content that arrives late, and browser_screenshot to see the page.\n- browser_tabs lists the tabs; the ones with yours: true are yours. browser_navigate goes to an address, back, forward or reload.\n- You are signed in as the person. Ask them before anything that sends, pays, deletes or posts.\n- browser_activate and the windows tools bring things to the front: use them only when the person asks."
+        },
+        {
+          "title": "Write a routine that runs on a schedule",
+          "use": "The daemon runs JavaScript with its own tools at hand, even when nothing else is open.",
+          "text": "Write a Zod daemon routine, and schedule it.\n\nWhat it should do: [describe it, for example: every morning at 9:00, list my open tabs and write their titles and addresses to ~/tabs-today.md].\n\nHow routines work:\n- A routine is a .js, .mjs or .ts file, run by the daemon with Bun on a schedule.\n- It imports the helper by name: import { tool, tools, log } from 'zod-daemon'\n- `await tool('browser_tabs')` calls a daemon tool (any of the browser, fs_, shell_ and web_ tools); `log(...)` writes to the routine's output.\n- Add it:  zod-daemon task add <name> ./file.js --every 30m   (or --daily 09:30)\n- Try it now:  zod-daemon task run <name>   then  zod-daemon task logs <name>\n- If Bun is not installed yet: zod-daemon runtime install\n\nDo this: write the file, run it once by hand, show me the output, and only then schedule it. A routine can use every tool the daemon has, so keep it as small as possible and tell me exactly what it can change."
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "title": "Work in your browser",
+      "intro": "These assume Zod is connected (see above), so the agent can use your own, logged-in Chrome in a window of its own. They are written to look first, change little, and ask before anything that cannot be undone.",
+      "prompts": [
+        {
+          "title": "Research a topic and give me the sources",
+          "use": "Read-only. The agent works in its own window and never touches your tabs.",
+          "text": "Using the Zod browser tools, research: [your question].\n\nWork in your own browser window (browser_open), not mine. Open at least five different sources, read each with browser_snapshot, and do not rely on search snippets.\n\nGive me:\n1. A direct answer in three to five sentences.\n2. The evidence: one line per source with its address, and what it says.\n3. Where the sources disagree, and which one you trust more and why.\n4. What you could not find.\n\nDo not click anything that signs in, subscribes, buys or posts."
+        },
+        {
+          "title": "Fill in a form, but let me press submit",
+          "use": "The agent does the typing; you keep the decision.",
+          "text": "Open [address of the form] in your own browser window and fill it in with these details:\n\n[name, email, dates, anything else]\n\nRead the page with browser_snapshot first, fill the fields with browser_fill, then take a screenshot and show me what you entered. Check every field against what I gave you. Do NOT press the submit or send button: stop and ask me. If a field needs something I did not give you, ask instead of guessing."
+        },
+        {
+          "title": "Tidy my tabs into groups",
+          "use": "Chrome's own tab groups. Nothing is closed.",
+          "text": "Look at my open tabs with browser_tabs and propose a grouping by topic, using Chrome tab groups (browser_tab_groups).\n\nStep one: show me the plan as a list: group name, colour, and the tabs in it. Step two: only after I say yes, create the groups.\n\nRules: do not close any tab, do not navigate any tab, do not touch pinned tabs, and leave tabs you cannot place in a group called \"Other\". Tell me at the end how many tabs went where."
+        },
+        {
+          "title": "Find that page I visited",
+          "use": "Uses your history and bookmarks. Read-only.",
+          "text": "Help me find a page I visited. What I remember: [topic, rough time, anything on the page].\n\nSearch my browser history (browser_history, with days and a limit) and my bookmarks (browser_bookmarks) using several different words, not just one. Show me up to five candidates, each with its title, address and when I visited it. Open the best one in your own window and tell me whether it matches. Do not delete anything from my history."
+        },
+        {
+          "title": "Compare options across several sites",
+          "use": "Products, plans, flights, anything with a page per option.",
+          "text": "Compare [the options, for example three project management tools] for [my use case].\n\nOpen each one's pricing and features pages in your own window, read them with browser_snapshot, and give me a table: what it costs, what is included, what is missing for my use case, and the page each fact came from. Say clearly when a price or a feature is not shown on the page instead of guessing. End with a recommendation and the one thing that would change it. Do not sign up for anything."
+        },
+        {
+          "title": "Test my website like a first-time visitor",
+          "use": "For something you are building. Works on localhost.",
+          "text": "Test my website at [http://localhost:3000] like a first-time visitor, in your own browser window.\n\n1. Open it, read it with browser_snapshot and take a screenshot.\n2. Follow every link in the main navigation and the footer. Report any that fail, redirect somewhere unexpected, or lead to a page with no way back.\n3. Try the main thing a visitor should be able to do ([for example: sign up, search, add to cart]) and report each step that was confusing, slow or broken.\n4. Use browser_eval to check the page for images without alt text and for headings that skip a level.\n\nReport: what works, what is broken (with the page and the step), and what is confusing. Do not submit real data and do not change any file."
+        },
+        {
+          "title": "Read my dashboard and tell me what changed",
+          "use": "A page you are already signed in to. Read-only.",
+          "text": "Open [address of the dashboard or inbox] in your own browser window. You are signed in as me.\n\nRead it with browser_snapshot, scrolling as needed. Tell me: what needs my attention today, what changed since [yesterday / last Friday] if the page shows dates, and anything that looks wrong or unusual. Quote the exact text you rely on.\n\nThis is read-only: do not click anything that sends, deletes, archives, pays or changes a setting. If something needs an action, tell me and wait."
+        }
+      ]
+    },
+    {
+      "id": "website",
+      "title": "Build and improve a website",
+      "intro": "Prompts for an AI to design and build websites, written the way this site is built: static, fast, readable, and honest about what the product does. Replace the [brackets].",
+      "prompts": [
+        {
+          "title": "Write the brief before any code",
+          "use": "The most useful first step. A site is easier to build once the answers are written down.",
+          "text": "I want a website for [what it is]. Before you design or write any code, interview me. Ask me up to ten questions, one at a time, and wait for each answer:\n\n- Who is it for, and what are they trying to do when they arrive?\n- What is the one thing a visitor should do (the one call to action)?\n- What can we prove (numbers, screenshots, real examples) and what must we not claim?\n- What pages are needed, and what is each page for?\n- Which sites do I like the look of, and which do I dislike?\n\nWhen I have answered, write a one-page brief: audience, goal, page list with one sentence each, tone of voice, and a list of claims we may make. Then stop and wait for me to approve it."
+        },
+        {
+          "title": "Build a fast static landing page",
+          "use": "Plain HTML and CSS, no framework, no build step.",
+          "text": "Build a landing page for [product] as one HTML file with inline CSS. No frameworks, no external fonts, no JavaScript unless something truly needs it.\n\nStructure: a headline that says what the product does in plain words; one sentence under it; one primary button; a real screenshot or example (use a placeholder box I can replace); three short benefits; how it works in three steps; a question-and-answer block with five honest questions; a footer with links.\n\nRequirements: it must work on a phone first, support light and dark mode with prefers-color-scheme, reach 100 on Lighthouse accessibility (real headings, alt text, visible focus, contrast), and every claim must be something I told you. Do not invent testimonials, numbers or logos. Show me the file and explain any choice that a reader might disagree with."
+        },
+        {
+          "title": "Build a documentation site",
+          "use": "Docs that a person can actually follow.",
+          "text": "Plan and build a documentation site for [product] as static HTML pages: a getting-started page, one page per feature, a troubleshooting page and a reference page.\n\nRules: every page opens with what it is for in one sentence; every step is a single action; every command is in a copyable code block; every page ends with a link to the next page. Put a short \"If it does not work\" section on each task page. A left-hand navigation lists all pages and marks the current one. Write only what is true of the product as I describe it, and mark anything you are unsure of with [CHECK] so I can verify it.\n\nStart by listing the pages and what each one covers, and wait for my approval."
+        },
+        {
+          "title": "Audit a website for clarity, accessibility and SEO",
+          "use": "Pair it with the browser tools: the agent can open the real site.",
+          "text": "Audit [address of the site] in your own browser window. For each of its main pages, report:\n\n1. Clarity: can a first-time visitor say what this is and what to do, within five seconds? Quote the headline and the button.\n2. Accessibility: headings in order, images with alt text, buttons and links with names, colour contrast, keyboard focus, and form labels.\n3. SEO: the title and meta description (are they unique and accurate?), one h1, canonical address, sitemap and robots.txt, and any page that returns an error.\n4. Honesty: any claim on the page that the page itself does not back up.\n\nGive me the ten changes that matter most, in order, each with the page, what is wrong, and the exact fix. Do not change the site."
+        },
+        {
+          "title": "Rewrite my page copy so it is clear and true",
+          "use": "Fewer words, no hype, no invented claims.",
+          "text": "Here is the text of my page:\n\n[paste the text]\n\nRewrite it. Rules: say what the product does in the first sentence, in words a stranger would use; cut every adjective that is not a fact; replace every vague claim (\"powerful\", \"seamless\", \"next-generation\") with what actually happens; keep every number exactly as I wrote it; never add a claim, a number or a customer that is not in my text. Use short sentences and active verbs.\n\nGive me the rewrite, then a list of every sentence you removed and why, and a list of questions where my text was too vague to rewrite honestly."
+        },
+        {
+          "title": "Build a site like zodagent.com",
+          "use": "The stack and approach of this website, as a starting prompt.",
+          "text": "Set up a static website project the way zodagent.com is built:\n\n- Vite for the build, with a small plugin that expands HTML partials written as <!-- @import \"./src/partials/head.html\" -->.\n- Tailwind v4 for styles, Alpine.js for the few interactive parts, Lucide for icons.\n- One thin HTML file per page in src/pages that imports shared partials (head, header, footer) and one component from src/components that holds the page's content.\n- No client-side router: every page is pre-rendered to a static HTML file, so it works without JavaScript.\n- A script that writes sitemap.xml from the pages, a seo.json with a title and description for each route, and a robots.txt and llms.txt.\n- A GitHub Actions workflow that runs npm ci and npm run build and publishes dist/ to GitHub Pages.\n- Light and dark themes that follow the system, with a switch in the footer.\n\nCreate the project, the three partials, a home page and one docs page, make `npm run build` work, and show me the folder tree. Then wait for my instructions for the real content."
+        }
+      ]
+    }
+  ]
+}

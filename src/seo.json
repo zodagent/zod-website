@@ -82,5 +82,9 @@
   "/legal/security": {
     "title": "Zod data security: where your data lives and what the agent can do",
     "description": "Where Zod keeps your data, what leaves your browser, how the agent is kept in check, how the daemon is secured, and how to report a vulnerability."
+  },
+  "/resources/prompts": {
+    "title": "Zod prompts: set up your agent, use your browser, build a website",
+    "description": "Copyable prompts for Claude Code, Cursor and any MCP client: install Zod, connect your agent, put your own Chrome to work, and build or audit a website."
   }
 }

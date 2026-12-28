@@ -93,11 +93,19 @@ A page is a thin file in `src/pages` that stitches together shared partials and 
 **To add a page:**
 
 1. Add `src/pages/<section>/<name>.html` like the one above, and its content in `src/components/<section>/<name>.html`.
-2. Add its title and description to `src/seo.json`.
+2. Add it to the `pages` list in `vite.config.js` (Vite builds only the pages listed there), and its title and description to `src/seo.json`.
 3. Link it from the header, the footer or a docs index. The sitemap picks it up by itself (redirects, the investor pitch and careers are left out on purpose).
 4. `npm run build && npm run serve`, and click through.
 
 Marketing pages use `src/partials/header.html`; docs pages use `src/partials/resource-header.html`.
+
+## The prompts page
+
+`/resources/prompts` holds copyable prompts: setting Zod up with an agent, using your browser, and building a website. Edit them in one plain file, `src/prompts.json`; `npm run build` (or `npm run prompts`) writes `src/components/resources/prompts.html` from it, with a Copy button on each.
+
+## The marketplace
+
+The Marketplace page reads `/marketplace/connectors.json` and `routines.json`, which are copies kept in `src/assets/marketplace/`, so it does not depend on another repository being public. Refresh them from a checkout of the marketplace with `npm run marketplace` (it expects `../zod-marketplace`, or pass a path), then commit.
 
 ## Layout
 
@@ -111,9 +119,12 @@ src/
   app.js                  -- main script: Alpine.js, Lucide icons, provider names
   logoMorph.js, favicon.js, pageNav.js
   seo.json                -- title and description for each route
+  prompts.json            -- the copyable prompts
   assets/                 -- fonts, images, logos, llms.txt, manifest
 scripts/
   sitemap.mjs             -- writes the sitemap from src/pages
+  prompts.mjs             -- writes the prompts page from src/prompts.json
+  sync-marketplace.mjs    -- copies the marketplace lists into src/assets/marketplace
   preview.mjs             -- serves dist/ like the live host
 docs/                     -- the pictures in this README
 .github/workflows/deploy.yml  -- build and publish to GitHub Pages on every push to main

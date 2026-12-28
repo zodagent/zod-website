@@ -10,8 +10,13 @@
 - [Docs](https://www.zodagent.com/resources/docs)
 - [The daemon (MCP server, routines, connectors)](https://www.zodagent.com/resources/docs/daemon)
 - [Chrome extension](https://www.zodagent.com/resources/docs/extension)
+- [Copyable prompts: set Zod up with your agent, use your browser, build a website](https://www.zodagent.com/resources/prompts)
+- [Download, and every repository](https://www.zodagent.com/resources/download#repositories)
 
 ## Source (MIT)
 - [App](https://github.com/zodagent/zod-pwa)
 - [Daemon](https://github.com/zodagent/zod-daemon)
 - [Chrome extension](https://github.com/zodagent/zod-browser-extension)
+- [Blind controller: a 931-weight network that learned to run an agent harness, research, shadow-only](https://github.com/zodagent/zod-blind-controller)
+- [This website](https://github.com/zodagent/zod-website)
+- [All repositories](https://github.com/zodagent)

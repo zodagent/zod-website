@@ -20,6 +20,143 @@
 
 <section class="px-g2 pt-[4.2rem] pb-g2 bg-theme-card text-theme-text" x-data="changelog">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
+
+    <div class="bg-theme-card-hex rounded-sm p-g1.75 mb-v2">
+      <div class="flex items-center gap-g1 mb-v1">
+        <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-03-hex text-theme-text-sec">Extension 1.18.1</span>
+        <span class="text-xs text-theme-text-sec">Chrome extension</span>
+      </div>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">No strip over the side panel</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The side panel is the Zod web app, full height. How the daemon stands is now the web app&rsquo;s own connection icon in its header.</p>
+      <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-0.5">
+        <li>The thin strip above the panel (&ldquo;Zod daemon &middot; 127.0.0.1:8780&rdquo;, Pair again) is gone.</li>
+        <li>The connection icon is green when the daemon and Chrome are connected, amber when half-way and red when the daemon is not running. Pressing it files the answer as a notification and, when the app is not paired, asks the panel to pair again by itself.</li>
+      </ul>
+    </div>
+
+    <div class="bg-theme-card-hex rounded-sm p-g1.75 mb-v2">
+      <div class="flex items-center gap-g1 mb-v1">
+        <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-03-hex text-theme-text-sec">Extension 1.18</span>
+        <span class="text-xs text-theme-text-sec">Chrome extension</span>
+      </div>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">The daemon is the host, and the extension offers to install it</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">The extension has one job, the agent&rsquo;s hands inside Chrome. Reaching it is the daemon&rsquo;s job, and the chat is the web app&rsquo;s.</p>
+      <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-0.5">
+        <li>No more bridge script in the extension: the Zod daemon is the MCP server (<code>claude mcp add --scope user zod-browser -- zod-daemon mcp</code>). The wire protocol is written down in PROTOCOL.md, so other hosts are still possible.</li>
+        <li>With no daemon running, the popup and the side panel show the one-line install command for your computer, and a setup page opens the first time the extension is installed. They connect by themselves within seconds of the daemon starting.</li>
+        <li>The side panel is the Zod web app, paired with the daemon with nothing to type (daemon 0.8.2 or newer).</li>
+        <li>A new popup: one status line, the master switch, Connect an agent, Chat with Zod, and everything else folded into Settings.</li>
+        <li>Updates are visible: the daemon keeps a copy of the extension current, Settings says how the two compare, and a banner offers <em>Reload the extension now</em>.</li>
+        <li>Sharing the page with the side-panel chat is a switch (on, as before).</li>
+        <li><code>browser_navigate</code> back and forward now work for agents, it waits for the new page to load, local addresses such as <code>localhost:3000</code> open as http, and a tab opened by a link is the agent&rsquo;s own.</li>
+      </ul>
+    </div>
+
+    <div class="bg-theme-card-hex rounded-sm p-g1.75 mb-v2">
+      <div class="flex items-center gap-g1 mb-v1">
+        <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-03-hex text-theme-text-sec">Extension 1.17</span>
+        <span class="text-xs text-theme-text-sec">Chrome extension</span>
+      </div>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">A space, typing into a canvas page, and pictures when Chrome is behind</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1"></p>
+      <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-0.5">
+        <li><code>browser_press</code> with a space now presses the space bar; before, a bare space was trimmed away, so a sentence typed key by key became one word.</li>
+        <li><code>browser_type</code> with no <code>ref</code> types into whatever has the keyboard focus, and a page drawn on a canvas gets the keys one by one.</li>
+        <li><code>browser_screenshot</code> of a window behind others works when <em>Pictures when Chrome is behind</em> is on in the popup (it uses the debugger permission, which Chrome cannot make optional).</li>
+      </ul>
+    </div>
+
+    <div class="bg-theme-card-hex rounded-sm p-g1.75 mb-v2">
+      <div class="flex items-center gap-g1 mb-v1">
+        <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-03-hex text-theme-text-sec">Web app 3.3.17</span>
+        <span class="text-xs text-theme-text-sec">Beta</span>
+      </div>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Changes in 3.3.17</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Released 2026-12-22.</p>
+      <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-0.5">
+        <li>The decisions Zod's decision model makes now show in the chat as steps ("Decided: use zod_setting · 92%"), with the reason and the time when you open one</li>
+        <li>A used-up daily limit on the free model is said plainly, with what to do, and is no longer retried</li>
+        <li>When a screen was shown, Zod says "Here it is." at once instead of waiting for a writing model</li>
+      </ul>
+    </div>
+
+    <div class="bg-theme-card-hex rounded-sm p-g1.75 mb-v2">
+      <div class="flex items-center gap-g1 mb-v1">
+        <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-03-hex text-theme-text-sec">Web app 3.3.16</span>
+        <span class="text-xs text-theme-text-sec">Beta</span>
+      </div>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Changes in 3.3.16</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Released 2026-12-22.</p>
+      <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-0.5">
+        <li>The agent answers faster: it no longer asks the model for notes it can write itself, writes a plain tool's arguments from a short prompt, and runs simple read-only steps (a setting, the notifications, the page) at once</li>
+        <li>The desktop window opens maximized, remembers its restored size and position, and is kept on screen; drag the top bar to move it, double-click to maximize, drag an edge to resize</li>
+        <li>The text you type in the message box and its hint no longer fade in on every key</li>
+      </ul>
+    </div>
+
+    <div class="bg-theme-card-hex rounded-sm p-g1.75 mb-v2">
+      <div class="flex items-center gap-g1 mb-v1">
+        <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-03-hex text-theme-text-sec">Web app 3.3.15</span>
+        <span class="text-xs text-theme-text-sec">Beta</span>
+      </div>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Changes in 3.3.15</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Released 2026-12-22.</p>
+      <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-0.5">
+        <li>The agent works in a chat that has only just started: a screen it was asked to show (notifications, wallpapers, settings) no longer fails with "does not exist"</li>
+        <li>A message you send while Zod is still answering shows in the chat, marked Waiting, with a button to take it back</li>
+        <li>The agent finds Zod's calls from a plain list grouped by purpose, can search it in words, and is shown the real name when it guesses a wrong one</li>
+        <li>The agent can start a chat, write in a chat, switch between your folders and check for an update; the working folder is now yours alone to change</li>
+        <li>Browser extension 1.17: the space key works, typing needs no target, and pictures can be taken while Chrome is behind (an optional permission you switch on in its popup)</li>
+      </ul>
+    </div>
+
+    <div class="bg-theme-card-hex rounded-sm p-g1.75 mb-v2">
+      <div class="flex items-center gap-g1 mb-v1">
+        <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-03-hex text-theme-text-sec">Web app 3.3.14</span>
+        <span class="text-xs text-theme-text-sec">Beta</span>
+      </div>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Changes in 3.3.14</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Released 2026-12-22.</p>
+      <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-0.5">
+        <li>The agent can show any screen of Zod in the chat, and it stays there: ask for your wallpapers, routines or settings in words</li>
+        <li>The agent can change any setting (a custom colour theme no longer blocks it), set the desktop wallpaper, read and clear notifications, search, run the Git backup and, for the first time, list, add, switch and remove connectors (adding one always asks you)</li>
+        <li>Feedback now goes to the notifications, which you can filter, page, mark read and clear, instead of cards in your chat</li>
+        <li>Only one Zod backs your folder up at a time, which ends the endless "could not run" notices</li>
+        <li>A busy or rate-limited model provider is tried again twice before Zod gives up</li>
+        <li>Ready-made routine ideas (morning briefing, health check, connector watch, weekly review, search) work again</li>
+      </ul>
+    </div>
+
+    <div class="bg-theme-card-hex rounded-sm p-g1.75 mb-v2">
+      <div class="flex items-center gap-g1 mb-v1">
+        <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-03-hex text-theme-text-sec">Web app 3.3.13</span>
+        <span class="text-xs text-theme-text-sec">Beta</span>
+      </div>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Changes in 3.3.13</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Released 2026-12-22.</p>
+      <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-0.5">
+        <li>Browser extension 1.15: one click in its popup copies the setup for any other agent (Claude Code, Cursor, Claude Desktop)</li>
+        <li>The extension no longer fills its error log when the app refuses its saved token, and no longer opens two connections to one app</li>
+        <li>When your extension is older than Zod, Zod refreshes the extension folder and tells you to press reload</li>
+        <li>This also restores the wallpaper hearts and desktop buttons and the several-Chrome-profiles work, which a mistaken earlier 3.3.12 build left out</li>
+      </ul>
+    </div>
+
+    <div class="bg-theme-card-hex rounded-sm p-g1.75 mb-v2">
+      <div class="flex items-center gap-g1 mb-v1">
+        <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-full bg-theme-card-03-hex text-theme-text-sec">Web app 3.3.12</span>
+        <span class="text-xs text-theme-text-sec">Beta</span>
+      </div>
+      <h2 class="text-xl font-semibold tracking-tight leading-snug mb-v1">Changes in 3.3.12</h2>
+      <p class="text-sm text-theme-text-sec leading-relaxed mb-v1">Released 2026-12-22.</p>
+      <ul class="list-disc pl-5 text-sm text-theme-text-sec leading-[1.8] space-y-0.5">
+        <li>Wallpaper pictures get a heart, a Set as app and a Set as desktop button, and the picker has numbered pages</li>
+        <li>Favourite wallpapers and a Both choice for app and desktop</li>
+        <li>The browser extension works in several Chrome profiles at once: name each profile in its popup and an agent can read in one while it works in another</li>
+        <li>The extension tells you which copy is old, and one click copies the setup for another agent</li>
+        <li>Zod can check on itself and tidy old notifications and records, and other agents can act through it when you allow it</li>
+      </ul>
+    </div>
     <div class="mb-v2">
       <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] mb-v1">Releases</h2>
       <p class="text-sm text-theme-text-sec">The Zod daemon, read live from <a class="text-accent" :href="releases" rel="noopener">GitHub</a>: every version, as it is published. The web app updates itself (see its <a class="text-accent" href="https://github.com/zodagent/zod-pwa/commits/main" rel="noopener">commits</a>) and the <a class="text-accent" href="https://github.com/zodagent/zod-browser-extension/releases" rel="noopener">Chrome extension</a> has its own releases.</p>
@@ -39,13 +176,14 @@
         <p class="mt-v1 text-xs"><a class="text-accent" :href="r.url" rel="noopener"><span x-show="r.more" x-text="'And ' + r.more + ' more. '"></span>Open this release on GitHub</a></p>
       </div>
     </template>
-    <h2 class="text-xl font-semibold tracking-tight leading-snug mt-v3 mb-v1 text-theme-text-sec" x-show="!loading">Earlier changes</h2>
+    <h2 class="text-xl font-semibold tracking-tight leading-snug mt-v3 mb-v1 text-theme-text-sec" x-show="!loading">The app and the extension</h2>
   </div>
 </section>
 
 <section class="px-g2 pt-0 pb-[4.2rem] bg-theme-card text-theme-text">
   <div class="w-full mx-auto px-g2 max-w-[720px]">
 
+    <h3 class="text-sm font-semibold tracking-tight leading-snug mt-v3 mb-v1 text-theme-text-sec">Earlier changes</h3>
     <div class="bg-theme-card-hex rounded-sm p-g1.75 mb-v2">
       <div class="flex items-center gap-g1 mb-v1">
         <span class="inline-flex text-xs font-medium px-2 py-0.5 rounded-sm bg-theme-card-03-hex text-theme-text-sec">2.4 to 2.6</span>
