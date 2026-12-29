@@ -6,7 +6,7 @@
     <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-start items-stretch sm:items-center max-w-xs sm:max-w-none">
       <a href="https://zodagent.github.io/zod-pwa/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-button-bg text-theme-button-text border border-theme-button-bg hover:bg-theme-button-hover-bg hover:border-theme-button-hover-bg">Try it now</a>
       <a href="#numbers" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">See the numbers</a>
-    <a href="#system-3" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">Zod System 3 in depth</a></div>
+    <a href="#system-3" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">Zod System 3 in depth</a><a href="#direction" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-normal leading-none whitespace-nowrap no-underline cursor-pointer transition-all duration-150 ease-out bg-theme-card-03-hex text-theme-text border border-theme-border-01 hover:bg-theme-card-04-hex">Where it is going</a></div>
   </div>
 </section>
 <section class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text">
@@ -129,6 +129,38 @@
     <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">Fixed rules always sit in front of all three: secrets, destructive commands and long query strings always ask you, and text from outside is treated as data, never as orders. The model proposes; ordinary code decides what is allowed.</p>
   </div>
 </section>
+<section id="your-model" class="px-g2 py-12 md:py-[4.2rem] bg-theme-bg text-theme-text scroll-mt-20">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Your model writes the words, always</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">Zod never brings a language model of its own. Whoever uses Zod brings theirs, and Zod supplies the tools and the small decision models.</p>
+    </div>
+    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-3 items-stretch">
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">In Zod</h3><p class="text-sm text-theme-text-sec leading-relaxed">Zod uses the chat model you configured (System 2) to write the words and the tool arguments. You choose it, you pay for it, and your key stays in your browser.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">From another agent</h3><p class="text-sm text-theme-text-sec leading-relaxed">Claude Code, Cursor and other MCP clients use the daemon over MCP, and their own model does the writing. Today the daemon gives them tools and never calls a model of its own.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">What Zod adds</h3><p class="text-sm text-theme-text-sec leading-relaxed">The decision models: System 1 chooses each step and Zod System 3 watches the run. They choose, they never write what you read.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="direction" class="px-g2 py-12 md:py-[4.2rem] bg-theme-card text-theme-text scroll-mt-20">
+  <div class="w-full mx-auto max-w-[1200px] px-g2">
+    <div class="text-left mb-v2 max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-wider text-accent mb-v0.5">Planned, not built yet</p>
+      <h2 class="text-2xl md:text-4xl font-normal tracking-tight leading-[1.15] text-balance mb-v1">Where this is going: the daemon as the hub</h2>
+      <p class="text-base leading-normal text-theme-text-sec text-pretty">Today the loop that chooses each step runs in the web app, so only Zod&rsquo;s own chat gets System 1 and System 3. The direction is to move that loop into the daemon, so every MCP client can use it, and to make the web app a front end for it.</p>
+    </div>
+    <div class="grid gap-g1.5 grid-cols-1 md:grid-cols-2 items-stretch">
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">One hub, every client</h3><p class="text-sm text-theme-text-sec leading-relaxed">The harness loop, the System 1 and System 3 decisions, chat sessions and their state would live in the daemon, probably as a small sidecar. Claude Code, Cursor and the rest would benefit, not just Zod&rsquo;s own app.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">The web app as the interface</h3><p class="text-sm text-theme-text-sec leading-relaxed">The app would be all interface: it shows the sessions the daemon holds, or reads a backup folder. It would stay a static website with no Zod server.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">The caller&rsquo;s model, still</h3><p class="text-sm text-theme-text-sec leading-relaxed">A third-party agent would keep using its own model for the words and tool arguments, through MCP sampling when its client supports it and through a &ldquo;next step&rdquo; tool when it does not.</p></div>
+      <div class="bg-theme-card-hex rounded-sm p-g1.75"><h3 class="text-base font-semibold mb-v0.5">You can see all of it</h3><p class="text-sm text-theme-text-sec leading-relaxed">A Zod chat session would show everything System 1 and System 3 did, plus a summary of what a third-party agent did through MCP.</p></div>
+    </div>
+    <p class="mt-g1.5 max-w-2xl text-sm leading-relaxed text-theme-text-sec text-pretty">None of this is built yet, and the design is not final. It changes where things run, not the rules: Zod asks before it changes anything, keeps your data with you, and stays open source. The privacy and security pages will be updated when it ships.</p>
+    <p class="mt-3 text-sm"><a class="text-accent underline" href="/resources/status#roadmap">See it on the roadmap</a></p>
+  </div>
+</section>
+
 <section class="px-g2 pt-12 pb-2 bg-theme-bg text-theme-text">
   <div class="w-full mx-auto max-w-[1200px] px-g2 border-t border-theme-border-02 pt-12">
     <p class="text-xs font-semibold uppercase tracking-wider text-accent mb-v0.5">In depth</p>
